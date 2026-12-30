@@ -3,8 +3,11 @@
  *
  * วิธีตั้งค่าใช้งานจริงกับ Firebase Console (https://console.firebase.google.com/):
  * 1. สร้างโปรเจกต์ใหม่ -> เพิ่ม Web App (</>) -> คัดลอกค่า firebaseConfig มาวางแทนที่ด้านล่าง
- * 2. ไปที่เมนู Authentication > Sign-in method -> เปิดใช้งาน "Google" และ "Email/Password"
- * 3. ไปที่เมนู Firestore Database -> กด Create database และวางกฎความปลอดภัย (Rules) ชุดเดียวครบทุกฟีเจอร์ดังนี้:
+ * 2. ไปที่เมนู Authentication > Sign-in method -> เปิดใช้งาน "Google", "GitHub" และ "Email/Password"
+ *    - สำหรับ GitHub: สร้าง OAuth App ที่ https://github.com/settings/developers แล้วนำ Authorization callback URL
+ *      จาก Firebase (https://YOUR_PROJECT_ID.firebaseapp.com/__/auth/handler) ไปใส่ จากนั้นนำ Client ID / Client Secret กลับมาใส่ใน Firebase
+ * 3. ไปที่ Authentication > Settings > Authorized domains -> เพิ่มโดเมนจริงของคุณ เช่น dulyapungronsang.github.io
+ * 4. ไปที่เมนู Firestore Database -> กด Create database และวางกฎความปลอดภัย (Rules) ชุดเดียวครบทุกฟีเจอร์ดังนี้:
  *
  *    rules_version = '2';
  *    service cloud.firestore {
@@ -166,8 +169,22 @@ function translateFirebaseError(err) {
     return 'อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
   }
   if (code.includes('email-already-in-use')) return 'อีเมลนี้ถูกใช้งานแล้ว กรุณาเข้าสู่ระบบแทนการสมัครใหม่';
+  if (code.includes('account-exists-with-different-credential')) {
+    return 'อีเมลนี้เคยลงทะเบียนไว้ด้วยวิธีอื่นแล้ว (เช่น Google หรือ GitHub) กรุณาเข้าสู่ระบบด้วยวิธีเดิม';
+  }
+  if (code.includes('operation-not-allowed')) {
+    return 'ยังไม่ได้เปิดใช้งานผู้ให้บริการล็อกอินนี้ใน Firebase Console (Authentication > Sign-in method)';
+  }
+  if (code.includes('unauthorized-domain')) {
+    return 'โดเมนนี้ยังไม่ได้เพิ่มใน Authorized domains ของ Firebase Console';
+  }
+  if (code.includes('popup-blocked')) {
+    return 'เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป กรุณาอนุญาต Pop-up แล้วลองใหม่อีกครั้ง';
+  }
   if (code.includes('weak-password')) return 'รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร';
-  if (code.includes('popup-closed-by-user')) return 'ยกเลิกการเข้าสู่ระบบด้วย Google';
+  if (code.includes('popup-closed-by-user') || code.includes('cancelled-popup-request')) {
+    return 'ยกเลิกการเข้าสู่ระบบ';
+  }
   if (code.includes('network-request-failed')) return 'เชื่อมต่ออินเทอร์เน็ตไม่สำเร็จ กรุณาตรวจสอบสัญญาณแล้วลองใหม่';
   if (code.includes('too-many-requests')) return 'มีการพยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่';
   return err?.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อระบบยืนยันตัวตน';
@@ -374,8 +391,9 @@ const PunPlookFirebase = (() => {
       try {
         await applyFirebasePersistence(rememberMe);
         const provider = new sdk.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
         await sdk.signInWithPopup(auth, provider);
-        return { ok: true };
+        return { ok: true, provider: 'google.com' };
       } catch (err) {
         return { ok: false, error: translateFirebaseError(err) };
       }
@@ -386,7 +404,7 @@ const PunPlookFirebase = (() => {
     const accounts = readDemo(DEMO_ACCOUNTS_STORAGE_KEY, {});
     const existing = accounts['student@punplookloma.edu'];
     const demoUser = {
-      uid: 'demo_student_01',
+      uid: 'demo_student_google',
       displayName: existing?.displayName || 'นักเรียนตัวอย่าง (Google)',
       email: 'student@punplookloma.edu',
       photoURL: '',
@@ -395,7 +413,38 @@ const PunPlookFirebase = (() => {
     };
     persistDemoSession(demoUser, rememberMe);
     notifyListeners(demoUser);
-    return { ok: true };
+    return { ok: true, provider: 'google.com', isDemo: true };
+  }
+
+  async function loginWithGithub(rememberMe = true) {
+    if (IS_FIREBASE_CONFIGURED && auth && sdk) {
+      try {
+        await applyFirebasePersistence(rememberMe);
+        const provider = new sdk.GithubAuthProvider();
+        provider.addScope('read:user');
+        provider.addScope('user:email');
+        await sdk.signInWithPopup(auth, provider);
+        return { ok: true, provider: 'github.com' };
+      } catch (err) {
+        return { ok: false, error: translateFirebaseError(err) };
+      }
+    }
+
+    // โหมดทดลอง GitHub Login
+    ensureDemoHistorySeeded();
+    const accounts = readDemo(DEMO_ACCOUNTS_STORAGE_KEY, {});
+    const existing = accounts['github-student@punplookloma.dev'];
+    const demoUser = {
+      uid: 'demo_student_github',
+      displayName: existing?.displayName || 'นักเรียนตัวอย่าง (GitHub)',
+      email: 'github-student@punplookloma.dev',
+      photoURL: '',
+      providerId: 'github.com',
+      isDemo: true,
+    };
+    persistDemoSession(demoUser, rememberMe);
+    notifyListeners(demoUser);
+    return { ok: true, provider: 'github.com', isDemo: true };
   }
 
   async function loginAsGuest() {
@@ -1288,6 +1337,7 @@ const PunPlookFirebase = (() => {
     init,
     onAuthChange,
     loginWithGoogle,
+    loginWithGithub,
     loginAsGuest,
     loginWithEmail,
     registerWithEmail,

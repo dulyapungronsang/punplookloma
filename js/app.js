@@ -2144,18 +2144,31 @@ function initEvents() {
     });
   });
 
-  document.getElementById('googleLoginBtn')?.addEventListener('click', async () => {
+  const handleOAuthLogin = async (provider) => {
     const remember = document.getElementById('authRememberMe')?.checked !== false;
-    const btn = document.getElementById('googleLoginBtn');
-    btn.disabled = true;
-    const res = await PunPlookFirebase.loginWithGoogle(remember);
-    btn.disabled = false;
-    if (!res.ok) showAuthError(res.error);
-    else {
+    const gBtn = document.getElementById('googleLoginBtn');
+    const ghBtn = document.getElementById('githubLoginBtn');
+    if (gBtn) gBtn.disabled = true;
+    if (ghBtn) ghBtn.disabled = true;
+    const res = provider === 'github'
+      ? await PunPlookFirebase.loginWithGithub(remember)
+      : await PunPlookFirebase.loginWithGoogle(remember);
+    if (gBtn) gBtn.disabled = false;
+    if (ghBtn) ghBtn.disabled = false;
+    if (!res.ok) {
+      showAuthError(res.error);
+    } else {
       closeAuthModal();
-      showToast('เข้าสู่ระบบด้วย Google สำเร็จ', 'success');
+      const label = provider === 'github' ? 'GitHub' : 'Google';
+      showToast(
+        res.isDemo ? `เข้าสู่ระบบด้วย ${label} สำเร็จ (โหมดทดลอง)` : `เข้าสู่ระบบด้วย ${label} สำเร็จ`,
+        'success'
+      );
     }
-  });
+  };
+
+  document.getElementById('googleLoginBtn')?.addEventListener('click', () => handleOAuthLogin('google'));
+  document.getElementById('githubLoginBtn')?.addEventListener('click', () => handleOAuthLogin('github'));
 
   document.getElementById('guestQuickLoginBtn')?.addEventListener('click', async () => {
     const btn = document.getElementById('guestQuickLoginBtn');
