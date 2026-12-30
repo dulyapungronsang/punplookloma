@@ -35,89 +35,88 @@
     };
   </script>
 
-  <!-- Component classes อยู่ใน @layer components เพื่อให้ utility ของ Tailwind (เช่น hidden, w-auto) override ได้เสมอ -->
+  <!-- Component classes ใช้ CSS Variables เพื่อให้เปลี่ยนสีตามโหมดสว่าง/โหมดมืดได้ 100% ไม่ทับกัน -->
   <style type="text/tailwindcss">
     @layer components {
-      .card { background: #fff; border: 1px solid rgb(226 232 240 / 0.9); border-radius: 0.5rem; }
-      .card-lift { transition: border-color 180ms ease, box-shadow 180ms ease; }
-      .card-lift:hover { border-color: #d4bfea; box-shadow: 0 4px 14px rgb(104 31 122 / 0.10); }
+      .card { background: var(--bg-card); border: 1px solid var(--border-main); border-radius: 0.75rem; box-shadow: var(--shadow-card); }
+      .card-lift { transition: border-color 150ms ease, box-shadow 150ms ease; }
+      .card-lift:hover { border-color: var(--primary); box-shadow: var(--shadow-hover); }
 
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-        min-height: 44px; padding: 0 1.125rem; border-radius: 0.5rem;
+        min-height: 44px; padding: 0 1.125rem; border-radius: 0.625rem;
         font-family: 'Prompt', sans-serif; font-size: 0.9375rem; font-weight: 500;
-        white-space: nowrap; cursor: pointer; transition: all 180ms ease;
+        white-space: nowrap; cursor: pointer; transition: all 150ms ease;
       }
       .btn:disabled { opacity: 0.45; pointer-events: none; }
-      .btn-primary { background: #681F7A; color: #fff; }
-      .btn-primary:hover { background: #7d2591; }
-      .btn-accent { background: #515FE0; color: #fff; font-weight: 500; }
-      .btn-accent:hover { background: #404ec8; }
-      .btn-ghost { background: #fff; color: #1A202C; border: 1px solid rgb(226 232 240); }
-      .btn-ghost:hover { background: #F7FAFC; border-color: #c5a3e6; color: #681F7A; }
-      .btn-quiet { background: transparent; color: #475569; padding: 0 0.75rem; }
-      .btn-quiet:hover { background: #f1f5f9; color: #1A202C; }
+      .btn-primary { background: var(--primary); color: #ffffff; }
+      .btn-primary:hover { background: var(--primary-hover); }
+      .btn-accent { background: var(--accent); color: #ffffff; font-weight: 500; }
+      .btn-accent:hover { background: var(--accent-hover); }
+      .btn-ghost { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-main); }
+      .btn-ghost:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-text); }
+      .btn-quiet { background: transparent; color: var(--text-muted); padding: 0 0.75rem; }
+      .btn-quiet:hover { background: var(--bg-subtle); color: var(--text-main); }
 
-      .link-btn { font-family: 'Prompt', sans-serif; color: #681F7A; font-weight: 500; text-underline-offset: 3px; cursor: pointer; transition: color 150ms ease; }
-      .link-btn:hover { color: #515FE0; text-decoration: underline; }
+      .link-btn { font-family: 'Prompt', sans-serif; color: var(--primary-text); font-weight: 600; text-underline-offset: 3px; cursor: pointer; transition: opacity 150ms ease; }
+      .link-btn:hover { opacity: 0.85; text-decoration: underline; }
 
       .input {
-        width: 100%; min-height: 44px; padding: 0 0.875rem; border-radius: 0.5rem;
-        border: 1px solid rgb(226 232 240); background: #fff; color: #1A202C; font-size: 0.9375rem;
+        width: 100%; min-height: 44px; padding: 0 0.875rem; border-radius: 0.625rem;
+        border: 1.5px solid var(--border-main); background: var(--bg-input); color: var(--text-main); font-size: 0.95rem;
         transition: border-color 150ms ease, box-shadow 150ms ease;
       }
-      .input::placeholder { color: #94a3b8; }
-      .input:focus { outline: none; border-color: #681F7A; box-shadow: 0 0 0 3px rgb(104 31 122 / 0.12); }
+      .input::placeholder { color: var(--text-muted); opacity: 0.75; }
+      .input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
 
       .pill {
-        display: inline-flex; align-items: center; gap: 0.375rem; min-height: 40px; padding: 0 0.95rem;
-        border-radius: 9999px; border: 1px solid rgb(226 232 240); background: #fff; color: #334155;
-        font-family: 'Prompt', sans-serif; font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 0.375rem; min-height: 40px; padding: 0 1rem;
+        border-radius: 9999px; border: 1.5px solid var(--border-main); background: var(--bg-card); color: var(--text-main);
+        font-family: 'Prompt', sans-serif; font-size: 0.875rem; font-weight: 500; white-space: nowrap; cursor: pointer;
         transition: all 150ms ease; flex-shrink: 0;
       }
-      .pill:hover { border-color: #c5a3e6; color: #681F7A; }
-      .pill.is-active { background: #681F7A; border-color: #681F7A; color: #fff; }
-      .pill-count { font-size: 0.72rem; padding: 0 0.4rem; border-radius: 9999px; background: #F3ECFA; color: #681F7A; }
-      .pill.is-active .pill-count { background: rgb(255 255 255 / 0.22); color: #fff; }
+      .pill:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-text); }
+      .pill.is-active { background: var(--primary); border-color: var(--primary); color: #ffffff; font-weight: 600; }
+      .pill-count { font-size: 0.74rem; padding: 0.05rem 0.45rem; border-radius: 9999px; background: var(--bg-subtle); color: var(--text-muted); }
+      .pill.is-active .pill-count { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
 
-      .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 0.5rem; background: #f1f5f9; border: 1px solid rgb(226 232 240 / 0.8); }
+      .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 0.625rem; background: var(--bg-subtle); border: 1px solid var(--border-main); }
       .seg-btn {
-        min-height: 40px; padding: 0 0.9rem; border-radius: 0.375rem; color: #475569; white-space: nowrap;
-        font-family: 'Prompt', sans-serif; font-size: 0.875rem; cursor: pointer; transition: all 150ms ease;
+        min-height: 40px; padding: 0 0.95rem; border-radius: 0.5rem; color: var(--text-muted); white-space: nowrap;
+        font-family: 'Prompt', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 150ms ease;
       }
-      .seg-btn:hover { color: #1A202C; }
-      .seg-btn.is-active { background: #ffffff; color: #681F7A; font-weight: 600; box-shadow: 0 1px 3px rgb(15 23 42 / 0.1); }
-      .posn-hero-band .seg { background: rgb(255 255 255 / 0.14); border-color: rgb(255 255 255 / 0.24); }
-      .posn-hero-band .seg-btn { color: rgb(255 255 255 / 0.86); }
-      .posn-hero-band .seg-btn:hover { color: #ffffff; background: rgb(255 255 255 / 0.1); }
-      .posn-hero-band .seg-btn.is-active { background: #ffffff; color: #681F7A; }
+      .seg-btn:hover { color: var(--text-main); }
+      .seg-btn.is-active { background: var(--bg-card); color: var(--primary-text); font-weight: 600; box-shadow: var(--shadow-card); }
+      .posn-hero-band .seg { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); }
+      .posn-hero-band .seg-btn { color: rgba(255, 255, 255, 0.9); }
+      .posn-hero-band .seg-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+      .posn-hero-band .seg-btn.is-active { background: #ffffff; color: #4c1d95; }
 
       .tab-underline {
         display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; margin-bottom: -1px;
-        border-bottom: 2px solid transparent; color: #64748b; white-space: nowrap; cursor: pointer;
+        border-bottom: 2px solid transparent; color: var(--text-muted); white-space: nowrap; cursor: pointer;
         font-family: 'Prompt', sans-serif; font-size: 0.9375rem; transition: color 150ms ease, border-color 150ms ease;
       }
-      .tab-underline:hover { color: #1A202C; }
-      .tab-underline.is-active { color: #681F7A; border-color: #681F7A; font-weight: 600; }
+      .tab-underline:hover { color: var(--text-main); }
+      .tab-underline.is-active { color: var(--primary-text); border-color: var(--primary); font-weight: 600; }
 
       .badge {
-        display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.55rem; border-radius: 9999px;
-        font-family: 'Prompt', sans-serif; font-size: 0.75rem; font-weight: 500; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.6rem; border-radius: 9999px;
+        font-family: 'Prompt', sans-serif; font-size: 0.76rem; font-weight: 600; white-space: nowrap;
       }
-      .badge-sky { background: #F3ECFA; color: #681F7A; }
+      .badge-sky { background: var(--primary-soft); color: var(--primary-text); }
 
-      .notice { display: flex; gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.9375rem; line-height: 1.6; }
-      .notice-sky { background: #F3ECFA; border: 1px solid rgb(104 31 122 / 0.25); color: #1A202C; }
-      .notice-emerald { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
-      .notice-amber { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+      .notice { display: flex; gap: 0.75rem; align-items: center; padding: 0.85rem 1rem; border-radius: 0.625rem; font-size: 0.9375rem; line-height: 1.6; }
+      .notice-sky { background: var(--primary-soft); border: 1px solid var(--primary); color: var(--text-main); }
+      .notice-emerald { background: #ecfdf5; border: 1px solid #34d399; color: #065f46; }
+      .notice-amber { background: #fffbeb; border: 1px solid #fbbf24; color: #78350f; }
 
       .streak-pill {
         display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; padding: 0 0.75rem;
-        border-radius: 9999px; background: #F3ECFA; color: #681F7A; cursor: pointer;
+        border-radius: 9999px; background: var(--primary-soft); color: var(--primary-text); cursor: pointer;
         font-family: 'Prompt', sans-serif; font-size: 0.875rem; font-weight: 600; transition: all 150ms ease;
       }
-      .streak-pill:hover { box-shadow: 0 0 0 3px rgb(104 31 122 / 0.14); }
-      .streak-pill.is-goal-met { background: #FACC15; color: #1A202C; }
+      .streak-pill.is-goal-met { background: #facc15; color: #0f172a; }
     }
   </style>
   <link rel="stylesheet" href="./css/styles.css" />
@@ -293,19 +292,19 @@
          VIEW: คลังข้อสอบ (POSN Examination UI/UX Layout)
          =================================================================== -->
     <div id="landingView">
-      <!-- POSN-style Academic Header Banner -->
+      <!-- Clean Compact Header Banner -->
       <section class="posn-hero-band">
-        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-8 sm:pt-12 sm:pb-10">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
-            <div class="flex items-start gap-4">
-              <img src="./assets/logo.png" alt="PunPlookLoma ปันปลูกโลมา" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover shadow-md ring-2 ring-white/30 shrink-0 mt-0.5" />
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="flex items-center gap-4">
+              <img src="./assets/logo.png" alt="PunPlookLoma ปันปลูกโลมา" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover shadow-md ring-2 ring-white/30 shrink-0" />
               <div>
-                <p id="landingGreeting" class="text-xs sm:text-sm text-purple-200 font-heading tracking-wide">คลังข้อสอบและระบบซ้อมทำแบบทดสอบออนไลน์</p>
-                <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white leading-tight mt-1">
+                <p id="landingGreeting" class="text-xs text-purple-200 font-heading">คลังข้อสอบและสนามซ้อมทำโจทย์ออนไลน์</p>
+                <h1 class="font-heading text-2xl sm:text-3xl font-bold text-white leading-tight mt-0.5">
                   PunPlookLoma ปันปลูกโลมา
                 </h1>
-                <p class="text-sm sm:text-[15px] text-purple-100/95 mt-2 max-w-2xl leading-relaxed">
-                  คลังรวบรวมข้อสอบฝึกจับเวลาออนไลน์พร้อมเฉลยละเอียด และคลังไฟล์ข้อสอบเก่าฉบับจริงกว่า 3,505 ไฟล์ (สอวน., IJSO, A-Level, TGAT/TPAT, NETSAT, SAT, IELTS, BMAT, AP)
+                <p class="text-sm text-purple-100/90 mt-1">
+                  ซ้อมจับเวลาออนไลน์พร้อมเฉลยละเอียดทุกข้อ และคลังข้อสอบเก่า 3,505 ไฟล์
                 </p>
               </div>
             </div>
@@ -324,10 +323,10 @@
         </div>
       </section>
 
-      <!-- Main Examination Search + Results + Category Collections (posn.or.th/examination/ structure) -->
+      <!-- Main Examination Search + Results + Category Collections -->
       <section id="examListSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
         <!-- แถบกู้คืนข้อสอบที่ทำค้างไว้ (Auto-Save Draft) -->
-        <div id="resumeDraftBanner" class="hidden rounded-lg bg-amber-50 border border-amber-200 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="resumeDraftBanner" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="text-sm text-amber-950">
             <span class="font-heading font-semibold">มีข้อสอบที่ทำค้างไว้อยู่:</span>
             <span id="resumeDraftTitle" class="ml-1"></span>
@@ -338,7 +337,7 @@
           </div>
         </div>
 
-        <!-- POSN Horizontal Search & Filter Bar (.posn-search-filters) -->
+        <!-- Clean 2-Row Search & Subject Filter Card -->
         <form id="posnSearchForm" class="posn-search-filters space-y-4" onsubmit="return false;">
           <div class="posn-filter-row">
             <div class="posn-filter-group">
@@ -346,73 +345,68 @@
               <div class="relative">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                 <input type="search" id="landingSearchInput" aria-label="ค้นหาข้อสอบ..."
-                  placeholder="ค้นหาข้อสอบ... เช่น คณิตศาสตร์, ฟิสิกส์, สอวน., A-Level"
+                  placeholder="พิมพ์ชื่อวิชาหรือหัวข้อที่ต้องการค้นหา เช่น ฟิสิกส์, เคมี, ดาราศาสตร์, สอวน."
                   class="js-exam-search input pl-10" />
               </div>
             </div>
 
-            <!-- Interactive mode quick selects -->
-            <div id="interactiveFilterControls" class="flex flex-wrap gap-2.5 flex-1 min-w-[240px]">
+            <div class="posn-filter-actions">
+              <button type="submit" id="posnApplyFilterBtn" class="btn btn-primary !min-h-[44px] px-5">ค้นหา</button>
+              <button type="button" id="posnResetFilterBtn" class="btn btn-ghost !min-h-[44px] px-4">ล้างค่า</button>
+              <button type="button" id="posnNotifyBtn" class="btn btn-ghost !min-h-[44px] px-3.5 text-sm hidden sm:inline-flex" title="เปิดการแจ้งเตือนข้อสอบและเวลาฝึก">
+                🔔 แจ้งเตือน
+              </button>
+            </div>
+          </div>
+
+          <div id="subjectChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="เลือกวิชา"></div>
+
+          <!-- Archive mode extra selects (shown only in Archive tab) -->
+          <div id="archiveFilterControls" class="hidden flex-wrap gap-2.5 pt-1 border-t border-slate-200/80">
+            <label for="realArchiveCatSelect" class="sr-only">เลือกหมวดสนามสอบ</label>
+            <select id="realArchiveCatSelect" class="input flex-1 min-w-[200px] text-sm"></select>
+            <label for="realArchiveTypeSelect" class="sr-only">ประเภทไฟล์</label>
+            <select id="realArchiveTypeSelect" class="input w-auto min-w-[160px] text-sm">
+              <option value="all">ข้อสอบ + เฉลยทั้งหมด</option>
+              <option value="exam">เฉพาะตัวข้อสอบ</option>
+              <option value="solution">เฉพาะไฟล์ที่มีเฉลย / Key</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- PANEL A: ซ้อมทำข้อสอบจับเวลา -->
+        <div id="interactiveExamsPanel" class="space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">ชุดข้อสอบฝึกจับเวลาออนไลน์</h2>
+              <p id="examResultCount" class="text-sm text-slate-500 mt-0.5"></p>
+            </div>
+
+            <div id="interactiveFilterControls" class="flex flex-wrap items-center gap-2">
               <label class="sr-only" for="examLevelFilter">ระดับชั้น / หมวดหมู่</label>
-              <select id="examLevelFilter" class="input flex-1 min-w-[140px]">
-                <option value="all">หมวดหมู่ทั้งหมด</option>
-                <option value="junior">ระดับ ม.ต้น</option>
-                <option value="senior">ระดับ ม.ปลาย</option>
-                <option value="alevel">ข้อสอบ A-Level / เข้ามหาวิทยาลัย</option>
-                <option value="posn">ข้อสอบคัดเลือก สอวน.</option>
+              <select id="examLevelFilter" class="input w-auto !min-h-[40px] text-sm">
+                <option value="all">ทุกระดับชั้น</option>
+                <option value="junior">ม.ต้น</option>
+                <option value="senior">ม.ปลาย</option>
+                <option value="alevel">A-Level</option>
+                <option value="posn">สอวน.</option>
               </select>
               <label class="sr-only" for="examDifficultyFilter">ความยาก</label>
-              <select id="examDifficultyFilter" class="input w-auto min-w-[120px]">
-                <option value="all">ทุกระดับความยาก</option>
+              <select id="examDifficultyFilter" class="input w-auto !min-h-[40px] text-sm">
+                <option value="all">ทุกความยาก</option>
                 <option value="easy">ง่าย</option>
                 <option value="medium">ปานกลาง</option>
                 <option value="hard">ยาก</option>
               </select>
               <label class="sr-only" for="examSortSelect">เรียงลำดับ</label>
-              <select id="examSortSelect" class="input w-auto min-w-[130px]">
-                <option value="recommended">เรียงตามยอดนิยม</option>
-                <option value="unattempted">ยังไม่ได้ทำก่อน</option>
-                <option value="shortest">เวลาสั้นที่สุด</option>
-                <option value="most_questions">จำนวนข้อมากที่สุด</option>
+              <select id="examSortSelect" class="input w-auto !min-h-[40px] text-sm">
+                <option value="recommended">ยอดนิยม</option>
+                <option value="unattempted">ยังไม่ได้ทำ</option>
+                <option value="shortest">เวลาสั้นสุด</option>
+                <option value="most_questions">ข้อเยอะสุด</option>
               </select>
-            </div>
-
-            <!-- Archive mode category select (shown when archive tab is active) -->
-            <div id="archiveFilterControls" class="hidden flex-wrap gap-2.5 flex-1 min-w-[240px]">
-              <label for="realArchiveCatSelect" class="sr-only">เลือกหมวดสนามสอบ</label>
-              <select id="realArchiveCatSelect" class="input flex-1 min-w-[180px] text-sm"></select>
-              <label for="realArchiveTypeSelect" class="sr-only">ประเภทไฟล์</label>
-              <select id="realArchiveTypeSelect" class="input w-auto min-w-[140px] text-sm">
-                <option value="all">ข้อสอบ + เฉลยทั้งหมด</option>
-                <option value="exam">เฉพาะตัวข้อสอบ</option>
-                <option value="solution">เฉพาะไฟล์ที่มีเฉลย / Key</option>
-              </select>
-            </div>
-
-            <!-- POSN Action Buttons: ค้นหา / รีเซ็ต / รับการแจ้งเตือน -->
-            <div class="posn-filter-actions">
-              <button type="submit" id="posnApplyFilterBtn" class="btn btn-primary !min-h-[44px] px-5">ค้นหา</button>
-              <button type="button" id="posnResetFilterBtn" class="btn btn-ghost !min-h-[44px] px-4">รีเซ็ต</button>
-              <button type="button" id="posnNotifyBtn" class="btn btn-ghost !min-h-[44px] px-3.5 text-sm" title="เปิดการแจ้งเตือนข้อสอบและเวลาฝึก">
-                <svg class="w-4 h-4 text-dolphin" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.17V11a6 6 0 00-5-5.91V4a1 1 0 10-2 0v1.09A6 6 0 006 11v3.17c0 .53-.21 1.04-.59 1.43L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
-                <span class="hidden sm:inline">รับการแจ้งเตือน</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="subjectChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pt-1" aria-label="เลือกวิชา"></div>
-        </form>
-
-        <!-- PANEL A: ซ้อมทำข้อสอบจับเวลา (Interactive Mock Exams — POSN 3-Column Grid) -->
-        <div id="interactiveExamsPanel" class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="font-heading text-xl font-semibold title-gradient inline-block">รายการชุดข้อสอบฝึกจับเวลาออนไลน์</h2>
-              <p id="examResultCount" class="text-sm text-slate-500 mt-0.5"></p>
-            </div>
-            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500">
-              <button type="button" id="heroQuickStartBtn" class="link-btn">เริ่มชุดแนะนำ 5 ข้อ (15 นาที) →</button>
-              <button type="button" id="openToolkitFromHomeBtn" class="link-btn">คำนวณคะแนน กสพท/TCAS →</button>
+              <button type="button" id="heroQuickStartBtn" class="hidden">เริ่มชุดแนะนำ</button>
+              <button type="button" id="openToolkitFromHomeBtn" class="btn btn-ghost !min-h-[40px] !px-3 text-xs">คำนวณคะแนน กสพท</button>
             </div>
           </div>
 
