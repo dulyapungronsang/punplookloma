@@ -80,41 +80,47 @@ function buildArchiveBookmarkPayload(item) {
 }
 
 function setCatalogMode(mode) {
-  archiveState.catalogMode = mode === 'archive' ? 'archive' : 'interactive';
-  const isArchive = archiveState.catalogMode === 'archive';
+  const valid = mode === 'archive' || mode === 'physics20' ? mode : 'interactive';
+  archiveState.catalogMode = valid;
+  const isInteractive = valid === 'interactive';
+  const isPhysics20 = valid === 'physics20';
+  const isArchive = valid === 'archive';
 
-  document.getElementById('interactiveExamsPanel')?.classList.toggle('hidden', isArchive);
+  document.getElementById('interactiveExamsPanel')?.classList.toggle('hidden', !isInteractive);
+  document.getElementById('physics20Panel')?.classList.toggle('hidden', !isPhysics20);
   document.getElementById('realArchivePanel')?.classList.toggle('hidden', !isArchive);
-  document.getElementById('subjectChips')?.classList.toggle('hidden', isArchive);
+  document.getElementById('subjectChips')?.classList.toggle('hidden', !isInteractive);
 
-  const interCtrl = document.getElementById('interactiveFilterControls');
   const archCtrl = document.getElementById('archiveFilterControls');
-  if (interCtrl) {
-    interCtrl.classList.toggle('hidden', isArchive);
-    interCtrl.classList.toggle('flex', !isArchive);
-  }
   if (archCtrl) {
     archCtrl.classList.toggle('hidden', !isArchive);
     archCtrl.classList.toggle('flex', isArchive);
   }
 
   document.querySelectorAll('.js-catalog-mode').forEach((btn) => {
-    const active = btn.dataset.catalogMode === archiveState.catalogMode;
+    const active = btn.dataset.catalogMode === valid;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-selected', String(active));
   });
 
   const searchInput = document.getElementById('landingSearchInput');
   if (searchInput) {
-    searchInput.placeholder = isArchive
-      ? 'ค้นหาในข้อสอบจริง 3,505 ไฟล์ เช่น สอวน ฟิสิกส์ 2566, TPAT1, A-Level, BMAT, SAT…'
-      : 'ค้นหาข้อสอบ... เช่น คณิตศาสตร์, ฟิสิกส์, สอวน., A-Level';
+    if (isArchive) {
+      searchInput.placeholder = 'ค้นหาในข้อสอบจริง 3,505 ไฟล์ เช่น สอวน ฟิสิกส์ 2566, TPAT1, A-Level, BMAT, SAT…';
+    } else if (isPhysics20) {
+      searchInput.placeholder = 'ค้นหาบทฟิสิกส์ ม.ปลาย เช่น การเคลื่อนที่แนวตรง, ไฟฟ้าสถิต, คลื่น, อะตอม, โกเอก…';
+    } else {
+      searchInput.placeholder = 'พิมพ์ชื่อวิชาหรือหัวข้อที่ต้องการค้นหา เช่น ฟิสิกส์, เคมี, ดาราศาสตร์, สอวน.';
+    }
   }
 
   if (isArchive) {
     archiveState.searchQuery = searchInput?.value || '';
     archiveState.currentPage = 1;
     renderRealArchive();
+  } else if (isPhysics20) {
+    archiveState.searchQuery = searchInput?.value || '';
+    renderPhysics20View();
   }
 }
 
@@ -385,6 +391,9 @@ function initRealArchiveEvents() {
       archiveState.searchQuery = q;
       archiveState.currentPage = 1;
       renderRealArchive();
+    } else if (archiveState.catalogMode === 'physics20') {
+      archiveState.searchQuery = q;
+      renderPhysics20View();
     } else if (typeof renderExamList === 'function') {
       state.searchQuery = q;
       renderExamList();
@@ -395,6 +404,8 @@ function initRealArchiveEvents() {
     document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
     if (archiveState.catalogMode === 'archive') {
       document.getElementById('realArchiveResetBtn')?.click();
+    } else if (archiveState.catalogMode === 'physics20') {
+      document.getElementById('physics20ResetBtn')?.click();
     } else {
       document.getElementById('examEmptyResetBtn')?.click();
     }
@@ -405,6 +416,14 @@ function initRealArchiveEvents() {
   });
 
   // POSN Category Card Collections: คลิกการ์ดหมวดหมู่ด้านล่างเพื่อกรองและเลื่อนขึ้นไปดูรายการทันที
+  document.querySelectorAll('[data-posn-jump-physics20]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      physics20State.grade = btn.dataset.posnJumpPhysics20 || 'all';
+      setCatalogMode('physics20');
+      document.getElementById('examListSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   document.querySelectorAll('[data-posn-jump-subject]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const subj = btn.dataset.posnJumpSubject;
@@ -462,6 +481,221 @@ function initRealArchiveEvents() {
 
   // --- Built-in PDF Exam Timer & Digital OMR Answer Sheet + Auto-Grader ---
   initPdfTimerAndOmrTools();
+
+  // --- Physics 20 Chapters (168 PDFs: 78 Summaries + 90 Exams) ---
+  initPhysics20Events();
+}
+
+// ============================================================================
+// PHYSICS 20 CHAPTERS VAULT (สรุปเนื้อหา + ข้อสอบแยกครบ 20 บท ม.4–ม.6)
+// ============================================================================
+const physics20State = {
+  grade: 'all', // 'all' | 'ม.4' | 'ม.5' | 'ม.6' | 'รวม ม.4–ม.6'
+  type: 'all',  // 'all' | 'summary' | 'exam'
+};
+
+function isHostedOnline() {
+  const h = window.location.hostname || '';
+  return Boolean(h && h !== 'localhost' && h !== '127.0.0.1' && !h.startsWith('192.168.'));
+}
+
+function getPhysicsPdfUrls(fileObj) {
+  const localUrl = encodeRelativeFileUrl(fileObj.relPath);
+  const online = fileObj.onlineUrl || localUrl;
+  if (!isHostedOnline()) {
+    return { viewUrl: localUrl, downloadUrl: localUrl, openUrl: localUrl };
+  }
+  // เมื่อเปิดบน GitHub Pages ให้ใช้ลิงก์ออนไลน์ที่ฝังอ่านได้จริงใน iframe + ดาวน์โหลดตรงได้
+  const driveMatch = online.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveMatch) {
+    const id = driveMatch[1];
+    return {
+      viewUrl: `https://drive.google.com/file/d/${id}/preview`,
+      downloadUrl: `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`,
+      openUrl: online,
+    };
+  }
+  const cleanDirect = online.replace(/\?dl=1$/, '?dl=0');
+  const dlDirect = online.includes('dropbox.com') ? online.replace(/\?dl=0$/, '?dl=1') : online;
+  return {
+    viewUrl: online.includes('dropbox.com')
+      ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(dlDirect)}`
+      : `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(online)}`,
+    downloadUrl: dlDirect,
+    openUrl: cleanDirect,
+  };
+}
+
+function renderPhysics20View() {
+  const listEl = document.getElementById('physics20ChaptersList');
+  const booksEl = document.getElementById('physicsIpstBooksGrid');
+  const emptyEl = document.getElementById('physics20Empty');
+  const countEl = document.getElementById('physics20CountText');
+  if (!listEl || typeof PHYSICS_20_CHAPTERS === 'undefined') return;
+
+  // Render 6 IPST textbooks
+  if (booksEl && typeof PHYSICS_IPST_BOOKS !== 'undefined' && !booksEl.dataset.rendered) {
+    booksEl.dataset.rendered = '1';
+    booksEl.innerHTML = PHYSICS_IPST_BOOKS.map((b, i) => `
+      <a href="${escapeHtml(b.url)}" target="_blank" rel="noopener"
+        class="btn btn-ghost !min-h-[42px] !px-2.5 text-xs flex-col !gap-0.5 text-center">
+        <span class="font-semibold">ฟิสิกส์ เล่ม ${i + 1}</span>
+        <span class="text-[11px] text-slate-500">${b.sizeMB} MB ↗</span>
+      </a>
+    `).join('');
+  }
+
+  document.querySelectorAll('.js-p20-grade').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.p20Grade === physics20State.grade);
+  });
+  document.querySelectorAll('.js-p20-type').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.p20Type === physics20State.type);
+  });
+
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const showSum = physics20State.type === 'all' || physics20State.type === 'summary';
+  const showExam = physics20State.type === 'all' || physics20State.type === 'exam';
+
+  let matchedFiles = 0;
+  let matchedChapters = 0;
+  const htmlBlocks = [];
+
+  for (const ch of PHYSICS_20_CHAPTERS) {
+    if (physics20State.grade !== 'all' && ch.grade !== physics20State.grade) continue;
+
+    const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+    const sums = ch.summaries.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+    const exams = ch.exams.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+
+    const visibleCount = (showSum ? sums.length : 0) + (showExam ? exams.length : 0);
+    if (q && visibleCount === 0) continue;
+
+    matchedChapters += 1;
+    matchedFiles += visibleCount;
+
+    const renderList = (arr, kind) => {
+      if (!arr.length) return '<p class="text-xs text-slate-500 italic py-2">ไม่มีไฟล์ในหมวดนี้</p>';
+      return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
+        const urls = getPhysicsPdfUrls(f);
+        return `
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-p20-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">เปิดอ่าน</button>
+              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์ PDF">⬇</a>
+            </div>
+          </li>`;
+      }).join('')}</ul>`;
+    };
+
+    htmlBlocks.push(`
+      <article class="card overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
+            <span class="badge bg-emerald-50 text-emerald-700">สรุป ${ch.summaries.length}</span>
+            <span class="badge bg-amber-50 text-amber-800">ข้อสอบ ${ch.exams.length}</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+          ${showSum ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-dolphin uppercase tracking-wide">📄 01. สรุปเนื้อหาและเอกสารประกอบการเรียน (${sums.length} ไฟล์)</p>
+              ${renderList(sums, 'summary')}
+            </div>` : ''}
+          ${showExam ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-amber-700 uppercase tracking-wide">📝 02. ข้อสอบแยกบท แบบฝึกหัด และเฉลย (${exams.length} ไฟล์)</p>
+              ${renderList(exams, 'exam')}
+            </div>` : ''}
+        </div>
+      </article>
+    `);
+  }
+
+  if (countEl) {
+    countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ PDF (เปิดอ่านพร้อมจับเวลาและกระดาษคำตอบได้ทุกไฟล์)`;
+  }
+
+  listEl.innerHTML = htmlBlocks.join('');
+  emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
+}
+
+function openPhysics20Pdf(chNum, kind, idx) {
+  if (typeof PHYSICS_20_CHAPTERS === 'undefined') return;
+  const ch = PHYSICS_20_CHAPTERS.find((c) => c.ch === Number(chNum));
+  if (!ch) return;
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+  const srcArr = kind === 'summary' ? ch.summaries : ch.exams;
+  const filteredArr = srcArr.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+  const f = filteredArr[Number(idx)];
+  if (!f) return;
+
+  const urls = getPhysicsPdfUrls(f);
+  archiveState.activePdfItem = {
+    id: `p20_${chNum}_${kind}_${f.fileName}`,
+    relPath: f.relPath,
+    title: f.title,
+    catShort: ch.book,
+    ext: 'pdf',
+    sizeKB: f.sizeKB,
+    isSolution: kind === 'exam',
+  };
+
+  document.getElementById('pdfModalCatBadge').textContent = `${ch.book} • ${kind === 'summary' ? 'สรุปเนื้อหา' : 'ข้อสอบและเฉลย'}`;
+  document.getElementById('pdfModalTitle').textContent = f.title;
+  document.getElementById('pdfModalSize').textContent = `${formatFileSizeKB(f.sizeKB)} • ${f.source}`;
+
+  const frame = document.getElementById('pdfReaderFrame');
+  if (frame) frame.src = urls.viewUrl;
+
+  const newTabLink = document.getElementById('pdfModalOpenNewTab');
+  if (newTabLink) newTabLink.href = urls.openUrl;
+
+  const dlLink = document.getElementById('pdfModalDownloadLink');
+  if (dlLink) {
+    dlLink.href = urls.downloadUrl;
+    dlLink.setAttribute('download', f.fileName);
+  }
+
+  syncPdfModalBookmarkUI();
+  document.getElementById('pdfReaderModal')?.classList.remove('hidden');
+}
+
+function initPhysics20Events() {
+  document.getElementById('physics20GradeChips')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.js-p20-grade');
+    if (!btn) return;
+    physics20State.grade = btn.dataset.p20Grade;
+    renderPhysics20View();
+  });
+
+  document.querySelectorAll('.js-p20-type').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      physics20State.type = btn.dataset.p20Type;
+      renderPhysics20View();
+    });
+  });
+
+  document.getElementById('physics20ResetBtn')?.addEventListener('click', () => {
+    physics20State.grade = 'all';
+    physics20State.type = 'all';
+    archiveState.searchQuery = '';
+    document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
+    renderPhysics20View();
+  });
+
+  document.getElementById('physics20ChaptersList')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-p20-open]');
+    if (!btn) return;
+    const [chNum, kind, idx] = btn.dataset.p20Open.split(':');
+    openPhysics20Pdf(chNum, kind, idx);
+  });
 }
 
 const pdfToolsState = {

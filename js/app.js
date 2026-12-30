@@ -199,6 +199,10 @@ function saveExamDraft() {
         flaggedIds: [...state.flaggedQuestions],
         eliminatedChoices: state.eliminatedChoices,
         remainingSeconds: state.remainingSeconds,
+        elapsedSeconds: state.elapsedSeconds,
+        timerMode: state.timerMode,
+        solutionMode: state.solutionMode,
+        questionTimeSpent: state.questionTimeSpent,
         savedAt: Date.now(),
       })
     );
@@ -1789,10 +1793,14 @@ function initEvents() {
     input.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       renderExamList();
-      if (typeof archiveState !== 'undefined' && typeof renderRealArchive === 'function') {
+      if (typeof archiveState !== 'undefined') {
         archiveState.searchQuery = e.target.value;
-        archiveState.visibleCount = ARCHIVE_PAGE_SIZE;
-        if (archiveState.catalogMode === 'archive') renderRealArchive();
+        archiveState.currentPage = 1;
+        if (archiveState.catalogMode === 'archive' && typeof renderRealArchive === 'function') {
+          renderRealArchive();
+        } else if (archiveState.catalogMode === 'physics20' && typeof renderPhysics20View === 'function') {
+          renderPhysics20View();
+        }
       }
     });
   });

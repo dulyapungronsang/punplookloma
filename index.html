@@ -310,12 +310,15 @@
             </div>
 
             <div class="w-full md:w-auto shrink-0">
-              <div class="seg w-full sm:w-auto grid grid-cols-2 sm:inline-flex" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
-                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active !text-xs sm:!text-sm !px-2.5 sm:!px-4">
-                  ซ้อมจับเวลา (11 ชุด)
+              <div class="seg w-full sm:w-auto grid grid-cols-3 sm:inline-flex" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
+                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active !text-xs sm:!text-sm !px-2 sm:!px-3.5">
+                  ซ้อมจับเวลา (11)
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-xs sm:!text-sm !px-2.5 sm:!px-4">
-                  คลัง PDF (3,505 ไฟล์)
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="physics20" class="js-catalog-mode seg-btn !text-xs sm:!text-sm !px-2 sm:!px-3.5">
+                  ฟิสิกส์ 20 บท (168)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-xs sm:!text-sm !px-2 sm:!px-3.5">
+                  คลัง PDF (3,505)
                 </button>
               </div>
             </div>
@@ -422,6 +425,45 @@
           </div>
         </div>
 
+        <!-- PANEL C: คลังฟิสิกส์ ม.ปลาย ครบ 20 บท (สรุปเนื้อหา + ข้อสอบแยกบท 168 PDF) -->
+        <div id="physics20Panel" class="hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">ฟิสิกส์ ม.ปลาย ครบ 20 บท (สรุปเนื้อหา + ข้อสอบแยกบท)</h2>
+              <p id="physics20CountText" class="text-sm text-slate-500 mt-0.5">รวม 168 ไฟล์ PDF (สรุปเนื้อหา 78 ไฟล์ • ข้อสอบและเฉลยแยกบท 90 ไฟล์) เปิดอ่านได้ทั้งในเครื่องและออนไลน์</p>
+            </div>
+            <div class="seg self-start md:self-auto" role="tablist" aria-label="เลือกประเภทเอกสารฟิสิกส์">
+              <button type="button" data-p20-type="all" class="js-p20-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
+              <button type="button" data-p20-type="summary" class="js-p20-type seg-btn !min-h-[36px] text-xs">เฉพาะสรุปเนื้อหา</button>
+              <button type="button" data-p20-type="exam" class="js-p20-type seg-btn !min-h-[36px] text-xs">เฉพาะข้อสอบและเฉลย</button>
+            </div>
+          </div>
+
+          <div id="physics20GradeChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="กรองตามระดับชั้น ม.4-ม.6">
+            <button type="button" data-p20-grade="all" class="js-p20-grade pill is-active !min-h-[38px] text-xs">ทั้งหมด (ครบ 20 บท)</button>
+            <button type="button" data-p20-grade="ม.4" class="js-p20-grade pill !min-h-[38px] text-xs">ม.4 (บทที่ 1–7)</button>
+            <button type="button" data-p20-grade="ม.5" class="js-p20-grade pill !min-h-[38px] text-xs">ม.5 (บทที่ 8–14)</button>
+            <button type="button" data-p20-grade="ม.6" class="js-p20-grade pill !min-h-[38px] text-xs">ม.6 (บทที่ 15–20)</button>
+            <button type="button" data-p20-grade="รวม ม.4–ม.6" class="js-p20-grade pill !min-h-[38px] text-xs">แนวข้อสอบรวม A-Level</button>
+          </div>
+
+          <!-- หนังสือเรียน สสวท. ฟิสิกส์ ม.ปลาย เล่ม 1-6 (ลิงก์ตรง Google Drive) -->
+          <div class="card p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-heading text-sm sm:text-base font-semibold text-ink">📘 หนังสือเรียน สสวท. ฟิสิกส์ ม.ปลาย เล่ม 1–6 (ฉบับเต็ม)</h3>
+              <span class="text-xs text-slate-500">เปิดอ่านหรือดาวน์โหลดตรงจาก Google Drive</span>
+            </div>
+            <div id="physicsIpstBooksGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+          </div>
+
+          <div id="physics20ChaptersList" class="space-y-4"></div>
+
+          <div id="physics20Empty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ฟิสิกส์ที่ตรงกับคำค้นหา</p>
+            <button type="button" id="physics20ResetBtn" class="btn btn-ghost">ล้างตัวกรองฟิสิกส์</button>
+          </div>
+        </div>
+
         <!-- PANEL B: คลังไฟล์ข้อสอบเก่าฉบับจริง 3,505 ไฟล์ (POSN 3-Column Grid + Pagination) -->
         <div id="realArchivePanel" class="hidden space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -452,9 +494,13 @@
           <div>
             <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบแยกตามรายวิชา (ฟิสิกส์ • เคมี • ชีววิทยา • ดาราศาสตร์ • คณิต • คอมพิวเตอร์)</h3>
             <div class="card-collection">
-              <button type="button" data-posn-jump-subject="physics" class="card-item">
+              <button type="button" data-posn-jump-physics20="all" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">⚛</span>
-                <span><span class="card-item-label block">วิชาฟิสิกส์</span><span class="card-item-sub">กลศาสตร์ • ไฟฟ้า • สอวน. &amp; A-Level</span></span>
+                <span><span class="card-item-label block">ฟิสิกส์ ม.ปลาย ครบ 20 บท</span><span class="card-item-sub">สรุป 78 + ข้อสอบ 90 (168 PDF)</span></span>
+              </button>
+              <button type="button" data-posn-jump-subject="physics" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">⚡</span>
+                <span><span class="card-item-label block">ซ้อมจับเวลา วิชาฟิสิกส์</span><span class="card-item-sub">กลศาสตร์ • ไฟฟ้า • A-Level</span></span>
               </button>
               <button type="button" data-posn-jump-subject="chemistry" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🧪</span>
@@ -472,15 +518,11 @@
                 <span class="card-item-icon" aria-hidden="true">∑</span>
                 <span><span class="card-item-label block">วิชาคณิตศาสตร์</span><span class="card-item-sub">แคลคูลัส • การนับ • A-Level</span></span>
               </button>
-              <button type="button" data-posn-jump-subject="computer" class="card-item">
-                <span class="card-item-icon" aria-hidden="true">&lt;/&gt;</span>
-                <span><span class="card-item-label block">วิชาคอมพิวเตอร์</span><span class="card-item-sub">Algorithm • Recursion • สอวน.</span></span>
-              </button>
-              <button type="button" data-posn-jump-archive="01_สอวน_ฟิสิกส์_(POSN_Physics)" class="card-item">
+              <button type="button" data-posn-jump-archive="01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🏅</span>
-                <span><span class="card-item-label block">คลัง PDF สอวน. ฟิสิกส์</span><span class="card-item-sub">ค่าย 1 – TPhO (344 ไฟล์)</span></span>
+                <span><span class="card-item-label block">คลัง PDF สอวน. ครบ 9 สาขา</span><span class="card-item-sub">ค่าย 1 – ระดับชาติทุกปี</span></span>
               </button>
-              <button type="button" data-posn-jump-archive="04_IJSO_วิทยาศาสตร์โอลิมปิก_ม.ต้น" class="card-item">
+              <button type="button" data-posn-jump-archive="02_IJSO_วิทยาศาสตร์โอลิมปิก_ม.ต้น_ทุกรอบ_ทุกวิชา" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🔬</span>
                 <span><span class="card-item-label block">IJSO วิทยาศาสตร์ ม.ต้น</span><span class="card-item-sub">ฟิสิกส์ • เคมี • ชีวะ รอบ 1–3</span></span>
               </button>
@@ -491,17 +533,17 @@
           <div>
             <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบเข้ามหาวิทยาลัย (TCAS / A-Level / TPAT / NETSAT)</h3>
             <div class="card-collection">
-              <button type="button" data-posn-jump-archive="05_A-Level_ครบทุกวิชา_(2566-ปัจจุบัน)" class="card-item">
+              <button type="button" data-posn-jump-archive="03_A-Level_ครบทุกวิชา_(2566-ปัจจุบัน)" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">📘</span>
                 <span><span class="card-item-label block">ข้อสอบ A-Level ทุกวิชา</span><span class="card-item-sub">ปี 2566 – ปัจจุบัน</span></span>
               </button>
-              <button type="button" data-posn-jump-archive="06_9วิชาสามัญ_ครบทุกวิชา_(2555-2565)" class="card-item">
+              <button type="button" data-posn-jump-archive="04_9วิชาสามัญ_และ_7วิชาสามัญ_ครบทุกวิชา_(2555-2565)" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">📚</span>
                 <span><span class="card-item-label block">ข้อสอบ 9 วิชาสามัญ</span><span class="card-item-sub">ปี 2555 – 2565</span></span>
               </button>
-              <button type="button" data-posn-jump-archive="07_TGAT_TPAT_และ_กสพท_(TPAT1_TPAT3)" class="card-item">
+              <button type="button" data-posn-jump-archive="06_TPAT_ครบทุกวิชา_(TPAT1-TPAT5_และ_PATวิชาชีพเดิม)" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🩺</span>
-                <span><span class="card-item-label block">TGAT / TPAT1 กสพท / TPAT3</span><span class="card-item-sub">ความถนัดแพทย์ &amp; วิศวะ</span></span>
+                <span><span class="card-item-label block">TPAT1 กสพท – TPAT5</span><span class="card-item-sub">ความถนัดแพทย์ &amp; วิศวะ</span></span>
               </button>
               <button type="button" data-posn-jump-archive="13_NETSAT_ความฉลาดรู้_มข_ครบทุกวิชา_(2565-ปัจจุบัน)" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🎓</span>
@@ -512,19 +554,19 @@
 
           <!-- Group 3: ข้อสอบนานาชาติและฝึกจับเวลาออนไลน์ -->
           <div>
-            <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบนานาชาติ (SAT / IELTS / BMAT / AP) และระบบซ้อมออนไลน์</h3>
+            <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบนานาชาติ (SAT / IELTS / BMAT / AP)</h3>
             <div class="card-collection">
               <button type="button" data-posn-jump-archive="12_SAT_(Digital_SAT_&_Official_Practice_Tests)" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🌐</span>
                 <span><span class="card-item-label block">Digital SAT Official</span><span class="card-item-sub">Bluebook &amp; Practice Tests</span></span>
               </button>
-              <button type="button" data-posn-jump-archive="09_IELTS_Academic_&_General" class="card-item">
+              <button type="button" data-posn-jump-archive="08_IELTS_(Academic_&_General)" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🎧</span>
-                <span><span class="card-item-label block">IELTS / TOEFL / TOEIC</span><span class="card-item-sub">ภาษาอังกฤษมาตรฐานสากล</span></span>
+                <span><span class="card-item-label block">IELTS Academic &amp; General</span><span class="card-item-sub">ภาษาอังกฤษมาตรฐานสากล</span></span>
               </button>
               <button type="button" data-posn-jump-archive="14_BMAT_ความถนัดแพทย์อินเตอร์_(2003-2023)" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">⚕</span>
-                <span><span class="card-item-label block">BMAT / UCAT / MCAT</span><span class="card-item-sub">ความถนัดแพทย์อินเตอร์</span></span>
+                <span><span class="card-item-label block">BMAT แพทย์อินเตอร์</span><span class="card-item-sub">ความถนัดแพทย์ 2003–2023</span></span>
               </button>
               <button type="button" data-posn-jump-archive="17_AP_CollegeBoard_ครบทุกหมวดวิชา" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🏛</span>
@@ -1703,6 +1745,7 @@
   <!-- Scripts (ลำดับสำคัญ: ข้อมูล → utils → service → ฟีเจอร์ → app) -->
   <script src="./js/examData.js"></script>
   <script src="./js/booksData.js"></script>
+  <script src="./js/physics20Data.js"></script>
   <script src="./js/realArchiveData.js"></script>
   <script src="./js/leaderboardData.js"></script>
   <script src="./js/chatData.js"></script>
