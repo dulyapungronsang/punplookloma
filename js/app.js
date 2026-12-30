@@ -16,10 +16,14 @@
 // ---------------------------------------------------------------------------
 const SUBJECT_CHIPS = [
   { id: 'all', label: 'ทั้งหมด' },
+  { id: 'physics', label: 'ฟิสิกส์' },
+  { id: 'chemistry', label: 'เคมี' },
+  { id: 'biology', label: 'ชีววิทยา' },
+  { id: 'astronomy', label: 'ดาราศาสตร์' },
   { id: 'math', label: 'คณิตศาสตร์' },
   { id: 'computer', label: 'คอมพิวเตอร์' },
+  { id: 'science', label: 'วิทย์รวม (IJSO)' },
   { id: 'mixed', label: 'คณิต + คอม' },
-  { id: 'science', label: 'วิทยาศาสตร์' },
   { id: 'english', label: 'ภาษาอังกฤษ' },
   { id: 'social', label: 'สังคมศึกษา' },
 ];

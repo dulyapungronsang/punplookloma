@@ -295,7 +295,7 @@
             <div class="shrink-0">
               <div class="seg" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
                 <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active">
-                  ซ้อมจับเวลาออนไลน์ (10 ชุด)
+                  ซ้อมจับเวลาออนไลน์ (11 ชุด)
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn">
                   คลังไฟล์ PDF (3,505 ไฟล์)
@@ -436,25 +436,41 @@
 
         <!-- POSN-STYLE CATEGORY CARD COLLECTIONS (.card-collection / .card-item) -->
         <div class="pt-6 border-t border-slate-200 space-y-9">
-          <!-- Group 1: ข้อสอบคัดเลือก สอวน. และโอลิมปิกวิชาการ -->
+          <!-- Group 1: แยกหมวดรายวิชาวิทยาศาสตร์และโอลิมปิก สอวน. -->
           <div>
-            <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบคัดเลือก สอวน. และโอลิมปิกวิชาการ</h3>
+            <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบแยกตามรายวิชา (ฟิสิกส์ • เคมี • ชีววิทยา • ดาราศาสตร์ • คณิต • คอมพิวเตอร์)</h3>
             <div class="card-collection">
-              <button type="button" data-posn-jump-archive="01_สอวน_ฟิสิกส์_(POSN_Physics)" class="card-item">
+              <button type="button" data-posn-jump-subject="physics" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">⚛</span>
-                <span><span class="card-item-label block">สอวน. วิชาฟิสิกส์</span><span class="card-item-sub">ค่าย 1 – TPhO (344 ไฟล์)</span></span>
+                <span><span class="card-item-label block">วิชาฟิสิกส์</span><span class="card-item-sub">กลศาสตร์ • ไฟฟ้า • สอวน. &amp; A-Level</span></span>
               </button>
-              <button type="button" data-posn-jump-archive="02_สอวน_คณิตศาสตร์_(POSN_Math)" class="card-item">
+              <button type="button" data-posn-jump-subject="chemistry" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🧪</span>
+                <span><span class="card-item-label block">วิชาเคมี</span><span class="card-item-sub">ปริมาณสารสัมพันธ์ • เคมีอินทรีย์</span></span>
+              </button>
+              <button type="button" data-posn-jump-subject="biology" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🧬</span>
+                <span><span class="card-item-label block">วิชาชีววิทยา</span><span class="card-item-sub">พันธุศาสตร์ • ระบบเซลล์</span></span>
+              </button>
+              <button type="button" data-posn-jump-subject="astronomy" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🔭</span>
+                <span><span class="card-item-label block">วิชาดาราศาสตร์</span><span class="card-item-sub">ทรงกลมท้องฟ้า • เคปเลอร์ • สอวน.</span></span>
+              </button>
+              <button type="button" data-posn-jump-subject="math" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">∑</span>
-                <span><span class="card-item-label block">สอวน. วิชาคณิตศาสตร์</span><span class="card-item-sub">ค่าย 1 – TMO</span></span>
+                <span><span class="card-item-label block">วิชาคณิตศาสตร์</span><span class="card-item-sub">แคลคูลัส • การนับ • A-Level</span></span>
               </button>
-              <button type="button" data-posn-jump-archive="03_สอวน_คอมพิวเตอร์_(POSN_Computer)" class="card-item">
+              <button type="button" data-posn-jump-subject="computer" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">&lt;/&gt;</span>
-                <span><span class="card-item-label block">สอวน. วิชาคอมพิวเตอร์</span><span class="card-item-sub">ค่าย 1 – TOI</span></span>
+                <span><span class="card-item-label block">วิชาคอมพิวเตอร์</span><span class="card-item-sub">Algorithm • Recursion • สอวน.</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="01_สอวน_ฟิสิกส์_(POSN_Physics)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🏅</span>
+                <span><span class="card-item-label block">คลัง PDF สอวน. ฟิสิกส์</span><span class="card-item-sub">ค่าย 1 – TPhO (344 ไฟล์)</span></span>
               </button>
               <button type="button" data-posn-jump-archive="04_IJSO_วิทยาศาสตร์โอลิมปิก_ม.ต้น" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">🔬</span>
-                <span><span class="card-item-label block">IJSO วิทยาศาสตร์ ม.ต้น</span><span class="card-item-sub">รอบ 1 – รอบผู้แทนฯ</span></span>
+                <span><span class="card-item-label block">IJSO วิทยาศาสตร์ ม.ต้น</span><span class="card-item-sub">ฟิสิกส์ • เคมี • ชีวะ รอบ 1–3</span></span>
               </button>
             </div>
           </div>

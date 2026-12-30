@@ -405,6 +405,27 @@ function initRealArchiveEvents() {
   });
 
   // POSN Category Card Collections: คลิกการ์ดหมวดหมู่ด้านล่างเพื่อกรองและเลื่อนขึ้นไปดูรายการทันที
+  document.querySelectorAll('[data-posn-jump-subject]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const subj = btn.dataset.posnJumpSubject;
+      setCatalogMode('interactive');
+      if (typeof state !== 'undefined') {
+        state.examSubjectFilter = subj;
+        state.examLevelFilter = 'all';
+        state.examDifficultyFilter = 'all';
+        state.searchQuery = '';
+      }
+      document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
+      const lvlSel = document.getElementById('examLevelFilter');
+      if (lvlSel) lvlSel.value = 'all';
+      const diffSel = document.getElementById('examDifficultyFilter');
+      if (diffSel) diffSel.value = 'all';
+      if (typeof renderSubjectChips === 'function') renderSubjectChips();
+      if (typeof renderExamList === 'function') renderExamList();
+      document.getElementById('examListSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   document.querySelectorAll('[data-posn-jump-archive]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const catId = btn.dataset.posnJumpArchive;
