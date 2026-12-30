@@ -17,33 +17,30 @@
 function applyAppTheme(theme, announce = false) {
   const next = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('punplook_theme', next); } catch {}
+  try { localStorage.setItem('punplook_theme_v2', next); } catch {}
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', next === 'dark' ? '#0B1120' : '#681F7A');
+  if (meta) meta.setAttribute('content', next === 'dark' ? '#111827' : '#5b21b6');
 
   const isDark = next === 'dark';
-  document.querySelectorAll('.js-theme-icon').forEach((el) => {
-    el.textContent = isDark ? '☀️' : '🌙';
-  });
-  document.querySelectorAll('.js-theme-label').forEach((el) => {
-    el.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
-  });
-  document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(isDark));
-    btn.setAttribute('title', isDark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด');
+  document.querySelectorAll('.js-theme-set').forEach((btn) => {
+    const active = btn.dataset.setTheme === next;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
   if (announce && typeof showToast === 'function') {
-    showToast(isDark ? 'เปลี่ยนเป็นโหมดมืดแล้ว (สบายตา)' : 'เปลี่ยนเป็นโหมดสว่างแล้ว', 'info');
+    showToast(isDark ? 'เปลี่ยนเป็นโหมดมืดแล้ว' : 'เปลี่ยนเป็นโหมดสว่างแล้ว', 'info');
   }
 }
 
 function initThemeController() {
-  const current = document.documentElement.dataset.theme || 'light';
+  const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   applyAppTheme(current, false);
-  document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
+  document.querySelectorAll('.js-theme-set').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const isDark = document.documentElement.dataset.theme === 'dark';
-      applyAppTheme(isDark ? 'light' : 'dark', true);
+      const target = btn.dataset.setTheme === 'dark' ? 'dark' : 'light';
+      if (document.documentElement.dataset.theme !== target) {
+        applyAppTheme(target, true);
+      }
     });
   });
 }

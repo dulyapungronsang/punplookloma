@@ -123,13 +123,14 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('punplook_theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        var saved = localStorage.getItem('punplook_theme_v2');
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#681F7A');
-      } catch (e) {}
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#111827' : '#5b21b6');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
     })();
   </script>
 </head>
@@ -168,11 +169,17 @@
         </nav>
 
         <div class="flex items-center gap-2">
-          <!-- ปุ่มสลับโหมดสว่าง / โหมดมืด -->
-          <button type="button" id="themeToggleBtn" class="js-theme-toggle theme-toggle-btn" aria-label="สลับโหมดสว่างและโหมดมืด" title="สลับโหมดสว่าง / โหมดมืด">
-            <span class="js-theme-icon" aria-hidden="true">🌙</span>
-            <span class="js-theme-label hidden sm:inline">โหมดมืด</span>
-          </button>
+          <!-- สวิตช์สลับโหมดสว่าง / โหมดมืดแบบชัดเจน 2 ปุ่ม -->
+          <div class="theme-switch-group" role="group" aria-label="เลือกธีมสีหน้าเว็บ">
+            <button type="button" id="themeLightBtn" data-set-theme="light" class="js-theme-set theme-switch-btn is-active" aria-pressed="true" title="เปิดโหมดสว่าง">
+              <span aria-hidden="true">☀️</span>
+              <span>สว่าง</span>
+            </button>
+            <button type="button" id="themeDarkBtn" data-set-theme="dark" class="js-theme-set theme-switch-btn" aria-pressed="false" title="เปิดโหมดมืด">
+              <span aria-hidden="true">🌙</span>
+              <span>มืด</span>
+            </button>
+          </div>
 
           <!-- ป้ายเวลา Pomodoro ขณะทำงานอยู่เบื้องหลัง -->
           <button type="button" id="navPomodoroPill" title="กำลังจับเวลาอ่านหนังสือ (คลิกเพื่อเปิดดู)"
