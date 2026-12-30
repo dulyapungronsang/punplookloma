@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#681F7A" />
+  <title>คลังข้อสอบ — PunPlookLoma (ปันปลูกโลมา)</title>
+
+  <!-- Fonts: Prompt (หัวข้อ) + IBM Plex Sans Thai (เนื้อหา/โจทย์) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS + POSN Examination Academic Palette (#681F7A • #515FE0 • #14276D) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dolphin: '#681F7A',
+            softsky: '#F3ECFA',
+            sunny: '#515FE0',
+            surface: '#F7FAFC',
+            ink: '#1A202C',
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            body: ['IBM Plex Sans Thai', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Component classes อยู่ใน @layer components เพื่อให้ utility ของ Tailwind (เช่น hidden, w-auto) override ได้เสมอ -->
+  <style type="text/tailwindcss">
+    @layer components {
+      .card { background: #fff; border: 1px solid rgb(226 232 240 / 0.9); border-radius: 0.5rem; }
+      .card-lift { transition: border-color 180ms ease, box-shadow 180ms ease; }
+      .card-lift:hover { border-color: #d4bfea; box-shadow: 0 4px 14px rgb(104 31 122 / 0.10); }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        min-height: 44px; padding: 0 1.125rem; border-radius: 0.5rem;
+        font-family: 'Prompt', sans-serif; font-size: 0.9375rem; font-weight: 500;
+        white-space: nowrap; cursor: pointer; transition: all 180ms ease;
+      }
+      .btn:disabled { opacity: 0.45; pointer-events: none; }
+      .btn-primary { background: #681F7A; color: #fff; }
+      .btn-primary:hover { background: #7d2591; }
+      .btn-accent { background: #515FE0; color: #fff; font-weight: 500; }
+      .btn-accent:hover { background: #404ec8; }
+      .btn-ghost { background: #fff; color: #1A202C; border: 1px solid rgb(226 232 240); }
+      .btn-ghost:hover { background: #F7FAFC; border-color: #c5a3e6; color: #681F7A; }
+      .btn-quiet { background: transparent; color: #475569; padding: 0 0.75rem; }
+      .btn-quiet:hover { background: #f1f5f9; color: #1A202C; }
+
+      .link-btn { font-family: 'Prompt', sans-serif; color: #681F7A; font-weight: 500; text-underline-offset: 3px; cursor: pointer; transition: color 150ms ease; }
+      .link-btn:hover { color: #515FE0; text-decoration: underline; }
+
+      .input {
+        width: 100%; min-height: 44px; padding: 0 0.875rem; border-radius: 0.5rem;
+        border: 1px solid rgb(226 232 240); background: #fff; color: #1A202C; font-size: 0.9375rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+      .input::placeholder { color: #94a3b8; }
+      .input:focus { outline: none; border-color: #681F7A; box-shadow: 0 0 0 3px rgb(104 31 122 / 0.12); }
+
+      .pill {
+        display: inline-flex; align-items: center; gap: 0.375rem; min-height: 40px; padding: 0 0.95rem;
+        border-radius: 9999px; border: 1px solid rgb(226 232 240); background: #fff; color: #334155;
+        font-family: 'Prompt', sans-serif; font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+        transition: all 150ms ease; flex-shrink: 0;
+      }
+      .pill:hover { border-color: #c5a3e6; color: #681F7A; }
+      .pill.is-active { background: #681F7A; border-color: #681F7A; color: #fff; }
+      .pill-count { font-size: 0.72rem; padding: 0 0.4rem; border-radius: 9999px; background: #F3ECFA; color: #681F7A; }
+      .pill.is-active .pill-count { background: rgb(255 255 255 / 0.22); color: #fff; }
+
+      .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 0.5rem; background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.22); }
+      .seg-btn {
+        min-height: 40px; padding: 0 1rem; border-radius: 0.375rem; color: rgb(255 255 255 / 0.85); white-space: nowrap;
+        font-family: 'Prompt', sans-serif; font-size: 0.875rem; cursor: pointer; transition: all 150ms ease;
+      }
+      .seg-btn:hover { color: #ffffff; background: rgb(255 255 255 / 0.1); }
+      .seg-btn.is-active { background: #ffffff; color: #681F7A; font-weight: 600; box-shadow: 0 1px 4px rgb(15 23 42 / 0.14); }
+
+      .tab-underline {
+        display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; margin-bottom: -1px;
+        border-bottom: 2px solid transparent; color: #64748b; white-space: nowrap; cursor: pointer;
+        font-family: 'Prompt', sans-serif; font-size: 0.9375rem; transition: color 150ms ease, border-color 150ms ease;
+      }
+      .tab-underline:hover { color: #1A202C; }
+      .tab-underline.is-active { color: #681F7A; border-color: #681F7A; font-weight: 600; }
+
+      .badge {
+        display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.55rem; border-radius: 9999px;
+        font-family: 'Prompt', sans-serif; font-size: 0.75rem; font-weight: 500; white-space: nowrap;
+      }
+      .badge-sky { background: #F3ECFA; color: #681F7A; }
+
+      .notice { display: flex; gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.9375rem; line-height: 1.6; }
+      .notice-sky { background: #F3ECFA; border: 1px solid rgb(104 31 122 / 0.25); color: #1A202C; }
+      .notice-emerald { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+      .notice-amber { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+
+      .streak-pill {
+        display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; padding: 0 0.75rem;
+        border-radius: 9999px; background: #F3ECFA; color: #681F7A; cursor: pointer;
+        font-family: 'Prompt', sans-serif; font-size: 0.875rem; font-weight: 600; transition: all 150ms ease;
+      }
+      .streak-pill:hover { box-shadow: 0 0 0 3px rgb(104 31 122 / 0.14); }
+      .streak-pill.is-goal-met { background: #FACC15; color: #1A202C; }
+    }
+  </style>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-surface text-ink antialiased">
+
+  <!-- แถบแจ้งเตือนสถานะเครือข่ายออฟไลน์ -->
+  <div id="offlineStatusBanner" role="status" class="hidden bg-amber-100 border-b border-amber-300 text-amber-950 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    ขณะนี้การเชื่อมต่ออินเทอร์เน็ตขาดหาย — คุณยังทำข้อสอบจำลอง อ่านชีทสรุป และเปิดไฟล์ PDF ในเครื่องได้ตามปกติ
+  </div>
+
+  <!-- =====================================================================
+       NAVBAR — โลโก้ซ้าย • ลิงก์หลัก 4 อันตรงกลาง • Streak + โปรไฟล์ขวา
+       ===================================================================== -->
+  <header id="mainNavbar" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-4">
+
+        <a href="#" id="brandHomeLink" class="flex items-center gap-2.5 shrink-0" aria-label="PunPlookLoma หน้าแรก">
+          <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#F3ECFA" />
+            <path d="M6 22.5C8.3 16.6 13.6 13.4 20.4 13.9C23.6 14.1 25.8 15.7 26.8 17.5C24.3 17.3 22.1 18.2 20.5 19.8C17.3 19.1 14 20.2 11.4 23L7.8 25.2L8.7 22L6 22.5Z" fill="#681F7A" />
+            <path d="M16 11.5V7.5M16 8.6C16 6.5 13.7 5.3 11.9 6.1C12.3 8 14 9 16 8.6ZM16 8.6C16 6.5 18.3 5.3 20.1 6.1C19.7 8 18 9 16 8.6Z" stroke="#515FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="font-heading text-[17px] font-semibold tracking-tight text-ink">PunPlook<span class="text-dolphin">Loma</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 font-heading text-[15px]" aria-label="เมนูหลัก">
+          <a href="#" data-nav="exams" class="js-nav-link nav-link is-active">คลังข้อสอบ</a>
+          <a href="#" data-nav="books" class="js-nav-link nav-link">สรุป ม.ปลาย</a>
+          <a href="#" data-nav="leaderboard" class="js-nav-link nav-link inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 01-10 0V4zm10 1h2.5a1.5 1.5 0 011.5 1.5V7a3 3 0 01-3 3h-1M7 5H4.5A1.5 1.5 0 003 6.5V7a3 3 0 003 3h1" />
+            </svg>
+            อันดับคนขยัน
+          </a>
+          <a href="#" data-nav="about" class="js-nav-link nav-link">เกี่ยวกับเรา</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- ป้ายเวลา Pomodoro ขณะทำงานอยู่เบื้องหลัง -->
+          <button type="button" id="navPomodoroPill" title="กำลังจับเวลาอ่านหนังสือ (คลิกเพื่อเปิดดู)"
+            class="hidden items-center gap-1.5 min-h-[36px] px-2.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-heading text-xs font-semibold cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span id="navPomodoroTime" class="tabular-nums">25:00</span>
+          </button>
+
+          <!-- ปุ่มเปิดเครื่องมือวางแผนสอบ & คำนวณคะแนน -->
+          <button type="button" id="navToolkitBtn" aria-label="เปิดเครื่องมือวางแผนสอบและคำนวณคะแนน"
+            class="hidden lg:inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-sm transition-all duration-150 cursor-pointer">
+            <span>วางแผนสอบ</span>
+          </button>
+
+          <!-- ปุ่มเปิดห้องแชทบน Navbar (พร้อมตัวนับข้อความใหม่) -->
+          <button type="button" id="navChatBtn" aria-label="เปิดห้องแชทพูดคุย"
+            class="relative hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-sm transition-all duration-150 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>ห้องแชท</span>
+            <span id="navChatUnreadBadge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
+          </button>
+
+          <!-- กระดิ่งศูนย์แจ้งเตือน (In-App Notification Center) -->
+          <div id="navNotifWrap" class="relative">
+            <button type="button" id="navNotifBtn" aria-label="เปิดศูนย์การแจ้งเตือน" aria-expanded="false"
+              class="relative w-10 h-10 rounded-lg flex items-center justify-center text-slate-600 hover:text-ink hover:bg-slate-100 transition-all duration-150 cursor-pointer">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.17V11a6 6 0 00-5-5.91V4a1 1 0 10-2 0v1.09A6 6 0 006 11v3.17c0 .53-.21 1.04-.59 1.43L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+              <span id="navNotifBadge" class="hidden absolute top-1 right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white font-heading text-[10px] font-bold flex items-center justify-center leading-none">0</span>
+            </button>
+
+            <div id="notifDropdown" role="region" aria-label="รายการแจ้งเตือน"
+              class="hidden fixed sm:absolute inset-x-3 sm:inset-x-auto sm:right-0 top-16 sm:top-auto sm:mt-2 sm:w-96 card shadow-2xl overflow-hidden z-50">
+              <div class="px-4 py-3 border-b border-slate-100 bg-white space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-heading text-sm font-semibold text-ink">การแจ้งเตือน</h3>
+                  <div class="flex items-center gap-3 text-xs">
+                    <button type="button" id="markAllNotifsReadBtn" class="text-dolphin hover:underline cursor-pointer">อ่านทั้งหมด</button>
+                    <button type="button" id="clearNotifsBtn" class="text-slate-400 hover:text-rose-600 cursor-pointer">ล้าง</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-500">รับแจ้งเตือนเวลาสอบ &amp; นาฬิกาโฟกัส</span>
+                  <button type="button" id="toggleBrowserNotifBtn" class="text-xs font-heading font-medium text-dolphin bg-[#E0F2FE]/70 px-2.5 py-1 rounded-md cursor-pointer">
+                    เปิดแจ้งเตือนเบราว์เซอร์
+                  </button>
+                </div>
+              </div>
+              <div id="notifListContainer" class="max-h-80 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Streak mini-badge (แสดงเมื่อล็อกอิน) -->
+          <button type="button" id="navStreakBadge" class="streak-pill hidden" aria-label="ดู Streak และเป้าหมายรายวัน">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.9 3.3-1.5 5.1-1.5 7.6a2.5 2.5 0 005 0c0-.9-.3-1.7-.7-2.5 2.7 1.4 4.2 3.9 4.2 6.4a7 7 0 01-14 0c0-4.4 3.9-7 7-11.5z"/></svg>
+            <span id="navStreakCount">0 วัน</span>
+          </button>
+
+          <div class="hidden md:block">
+            <button type="button" id="navOpenAuthBtn" class="btn btn-primary">เข้าสู่ระบบ / สมัครสมาชิก</button>
+          </div>
+
+          <div id="navUserMenu" class="hidden relative">
+            <button type="button" id="navProfileBtn" aria-haspopup="menu" aria-expanded="false"
+              class="hidden md:flex items-center gap-2 min-h-[44px] pl-1 pr-2.5 rounded-lg hover:bg-slate-100 transition-all duration-150 cursor-pointer">
+              <span id="navUserAvatar" class="w-8 h-8 rounded-full bg-dolphin text-white font-heading text-sm font-semibold flex items-center justify-center overflow-hidden"></span>
+              <span id="navUserName" class="font-heading text-sm text-ink max-w-[120px] truncate"></span>
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="navUserDropdown" role="menu" class="hidden absolute right-0 mt-2 w-60 card shadow-lg p-1.5">
+              <button type="button" id="navProfileLink" role="menuitem" class="w-full text-left px-3 min-h-[44px] rounded-lg text-sm text-ink hover:bg-surface transition-all duration-150 cursor-pointer">โปรไฟล์ของฉัน (สถิติคะแนน)</button>
+              <button type="button" id="navLogoutBtn" role="menuitem" class="w-full text-left px-3 min-h-[44px] rounded-lg text-sm text-slate-600 hover:bg-surface transition-all duration-150 cursor-pointer">ออกจากระบบ</button>
+            </div>
+          </div>
+
+          <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="เปิดเมนู"
+            class="md:hidden w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-all duration-150">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200/80 bg-white px-4 py-3">
+      <nav class="flex flex-col font-heading text-[15px]" aria-label="เมนูหลัก (มือถือ)">
+        <a href="#" data-nav="exams" class="js-nav-link mobile-nav-link is-active">คลังข้อสอบ</a>
+        <a href="#" data-nav="books" class="js-nav-link mobile-nav-link">สรุป ม.ปลาย</a>
+        <a href="#" data-nav="leaderboard" class="js-nav-link mobile-nav-link">อันดับคนขยัน</a>
+        <a href="#" data-nav="about" class="js-nav-link mobile-nav-link">เกี่ยวกับเรา</a>
+        <button type="button" id="mobileToolkitBtn" class="mobile-nav-link w-full text-left cursor-pointer">วางแผนสอบ &amp; คำนวณคะแนน กสพท</button>
+        <button type="button" id="mobileChatBtn" class="mobile-nav-link w-full text-left gap-2 cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>ห้องแชทพูดคุย &amp; ถาม-ตอบโจทย์</span>
+        </button>
+      </nav>
+      <div class="mt-3 pt-3 border-t border-slate-100">
+        <button type="button" id="mobileOpenAuthBtn" class="btn btn-primary w-full">เข้าสู่ระบบ / สมัครสมาชิก</button>
+        <div id="mobileUserMenu" class="hidden space-y-1">
+          <button type="button" id="mobileProfileBtn" class="w-full flex items-center justify-between min-h-[48px] px-3 rounded-lg hover:bg-surface text-left cursor-pointer">
+            <span>
+              <span id="mobileUserName" class="block font-heading text-[15px] text-ink"></span>
+              <span id="mobileStreakText" class="block text-xs text-slate-500"></span>
+            </span>
+            <span class="text-sm text-dolphin">โปรไฟล์</span>
+          </button>
+          <button type="button" id="mobileLogoutBtn" class="w-full text-left min-h-[44px] px-3 rounded-lg text-sm text-slate-600 hover:bg-surface cursor-pointer">ออกจากระบบ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ===================================================================
+         VIEW: คลังข้อสอบ (POSN Examination UI/UX Layout)
+         =================================================================== -->
+    <div id="landingView">
+      <!-- POSN-style Academic Header Banner -->
+      <section class="posn-hero-band">
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-8 sm:pt-12 sm:pb-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div>
+              <p id="landingGreeting" class="text-xs sm:text-sm text-purple-200 font-heading tracking-wide">PunPlookLoma (ปันปลูกโลมา) • ศูนย์รวมข้อสอบและสนามซ้อมทำโจทย์</p>
+              <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white leading-tight mt-1">
+                คลังข้อสอบ
+              </h1>
+              <p class="text-sm sm:text-[15px] text-purple-100/95 mt-2 max-w-2xl leading-relaxed">
+                คลังรวบรวมข้อสอบฝึกจับเวลาออนไลน์พร้อมเฉลยละเอียด และคลังไฟล์ข้อสอบเก่าฉบับจริงกว่า 3,505 ไฟล์ (สอวน., IJSO, A-Level, TGAT/TPAT, NETSAT, SAT, IELTS, BMAT, AP)
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <div class="seg" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
+                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active">
+                  ซ้อมจับเวลาออนไลน์ (10 ชุด)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn">
+                  คลังไฟล์ PDF (3,505 ไฟล์)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Examination Search + Results + Category Collections (posn.or.th/examination/ structure) -->
+      <section id="examListSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
+        <!-- แถบกู้คืนข้อสอบที่ทำค้างไว้ (Auto-Save Draft) -->
+        <div id="resumeDraftBanner" class="hidden rounded-lg bg-amber-50 border border-amber-200 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm text-amber-950">
+            <span class="font-heading font-semibold">มีข้อสอบที่ทำค้างไว้อยู่:</span>
+            <span id="resumeDraftTitle" class="ml-1"></span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="resumeDraftBtn" class="btn btn-primary !min-h-[38px] !px-3.5 text-sm">ทำต่อจากเดิม</button>
+            <button type="button" id="discardDraftBtn" class="btn btn-quiet !min-h-[38px] text-xs">ทิ้งร่างเดิม</button>
+          </div>
+        </div>
+
+        <!-- POSN Horizontal Search & Filter Bar (.posn-search-filters) -->
+        <form id="posnSearchForm" class="posn-search-filters space-y-4" onsubmit="return false;">
+          <div class="posn-filter-row">
+            <div class="posn-filter-group">
+              <label for="landingSearchInput" class="sr-only">ค้นหาข้อสอบ</label>
+              <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                <input type="search" id="landingSearchInput" aria-label="ค้นหาข้อสอบ..."
+                  placeholder="ค้นหาข้อสอบ... เช่น คณิตศาสตร์, ฟิสิกส์, สอวน., A-Level"
+                  class="js-exam-search input pl-10" />
+              </div>
+            </div>
+
+            <!-- Interactive mode quick selects -->
+            <div id="interactiveFilterControls" class="flex flex-wrap gap-2.5 flex-1 min-w-[240px]">
+              <label class="sr-only" for="examLevelFilter">ระดับชั้น / หมวดหมู่</label>
+              <select id="examLevelFilter" class="input flex-1 min-w-[140px]">
+                <option value="all">หมวดหมู่ทั้งหมด</option>
+                <option value="junior">ระดับ ม.ต้น</option>
+                <option value="senior">ระดับ ม.ปลาย</option>
+                <option value="alevel">ข้อสอบ A-Level / เข้ามหาวิทยาลัย</option>
+                <option value="posn">ข้อสอบคัดเลือก สอวน.</option>
+              </select>
+              <label class="sr-only" for="examDifficultyFilter">ความยาก</label>
+              <select id="examDifficultyFilter" class="input w-auto min-w-[120px]">
+                <option value="all">ทุกระดับความยาก</option>
+                <option value="easy">ง่าย</option>
+                <option value="medium">ปานกลาง</option>
+                <option value="hard">ยาก</option>
+              </select>
+              <label class="sr-only" for="examSortSelect">เรียงลำดับ</label>
+              <select id="examSortSelect" class="input w-auto min-w-[130px]">
+                <option value="recommended">เรียงตามยอดนิยม</option>
+                <option value="unattempted">ยังไม่ได้ทำก่อน</option>
+                <option value="shortest">เวลาสั้นที่สุด</option>
+                <option value="most_questions">จำนวนข้อมากที่สุด</option>
+              </select>
+            </div>
+
+            <!-- Archive mode category select (shown when archive tab is active) -->
+            <div id="archiveFilterControls" class="hidden flex-wrap gap-2.5 flex-1 min-w-[240px]">
+              <label for="realArchiveCatSelect" class="sr-only">เลือกหมวดสนามสอบ</label>
+              <select id="realArchiveCatSelect" class="input flex-1 min-w-[180px] text-sm"></select>
+              <label for="realArchiveTypeSelect" class="sr-only">ประเภทไฟล์</label>
+              <select id="realArchiveTypeSelect" class="input w-auto min-w-[140px] text-sm">
+                <option value="all">ข้อสอบ + เฉลยทั้งหมด</option>
+                <option value="exam">เฉพาะตัวข้อสอบ</option>
+                <option value="solution">เฉพาะไฟล์ที่มีเฉลย / Key</option>
+              </select>
+            </div>
+
+            <!-- POSN Action Buttons: ค้นหา / รีเซ็ต / รับการแจ้งเตือน -->
+            <div class="posn-filter-actions">
+              <button type="submit" id="posnApplyFilterBtn" class="btn btn-primary !min-h-[44px] px-5">ค้นหา</button>
+              <button type="button" id="posnResetFilterBtn" class="btn btn-ghost !min-h-[44px] px-4">รีเซ็ต</button>
+              <button type="button" id="posnNotifyBtn" class="btn btn-ghost !min-h-[44px] px-3.5 text-sm" title="เปิดการแจ้งเตือนข้อสอบและเวลาฝึก">
+                <svg class="w-4 h-4 text-dolphin" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.17V11a6 6 0 00-5-5.91V4a1 1 0 10-2 0v1.09A6 6 0 006 11v3.17c0 .53-.21 1.04-.59 1.43L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                <span class="hidden sm:inline">รับการแจ้งเตือน</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="subjectChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pt-1" aria-label="เลือกวิชา"></div>
+        </form>
+
+        <!-- PANEL A: ซ้อมทำข้อสอบจับเวลา (Interactive Mock Exams — POSN 3-Column Grid) -->
+        <div id="interactiveExamsPanel" class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient inline-block">รายการชุดข้อสอบฝึกจับเวลาออนไลน์</h2>
+              <p id="examResultCount" class="text-sm text-slate-500 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500">
+              <button type="button" id="heroQuickStartBtn" class="link-btn">เริ่มชุดแนะนำ 5 ข้อ (15 นาที) →</button>
+              <button type="button" id="openToolkitFromHomeBtn" class="link-btn">คำนวณคะแนน กสพท/TCAS →</button>
+            </div>
+          </div>
+
+          <div id="examListGrid" class="posn-exam-list"></div>
+
+          <div id="examEmptyState" class="hidden card px-6 py-12 text-center">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบชุดข้อสอบที่ตรงกับเงื่อนไข</p>
+            <p id="examEmptyDesc" class="text-sm text-slate-500 mt-1"></p>
+            <div class="flex flex-wrap justify-center gap-2 mt-5">
+              <button type="button" id="examEmptyResetBtn" class="btn btn-ghost">รีเซ็ตตัวกรอง</button>
+              <button type="button" id="examEmptyBooksBtn" class="btn btn-primary">ไปดูชีทสรุป ม.ปลาย</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL B: คลังไฟล์ข้อสอบเก่าฉบับจริง 3,505 ไฟล์ (POSN 3-Column Grid + Pagination) -->
+        <div id="realArchivePanel" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-heading text-xl font-semibold title-gradient inline-block">คลังไฟล์ข้อสอบเก่า PDF (17 หมวดสนามสอบ)</h2>
+            <p id="realArchiveCountText" class="text-sm text-slate-600 font-medium"></p>
+          </div>
+
+          <div id="realArchiveQuickChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="หมวดสนามสอบยอดนิยม"></div>
+
+          <div id="realArchiveGrid" class="posn-exam-list"></div>
+
+          <nav id="realArchivePagination" class="posn-pagination" aria-label="เลขหน้าข้อสอบ"></nav>
+
+          <div id="realArchiveLoadMoreWrap" class="hidden text-center pt-1">
+            <button type="button" id="realArchiveLoadMoreBtn" class="btn btn-ghost"></button>
+          </div>
+
+          <div id="realArchiveEmpty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ข้อสอบที่ตรงกับคำค้นหา</p>
+            <p class="text-sm text-slate-500">ลองพิมพ์ชื่อวิชา ปี พ.ศ./ค.ศ. หรือกดรีเซ็ตตัวกรอง</p>
+            <button type="button" id="realArchiveResetBtn" class="btn btn-ghost">รีเซ็ตตัวกรองทั้งหมด</button>
+          </div>
+        </div>
+
+        <!-- POSN-STYLE CATEGORY CARD COLLECTIONS (.card-collection / .card-item) -->
+        <div class="pt-6 border-t border-slate-200 space-y-9">
+          <!-- Group 1: ข้อสอบคัดเลือก สอวน. และโอลิมปิกวิชาการ -->
+          <div>
+            <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบคัดเลือก สอวน. และโอลิมปิกวิชาการ</h3>
+            <div class="card-collection">
+              <button type="button" data-posn-jump-archive="01_สอวน_ฟิสิกส์_(POSN_Physics)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">⚛</span>
+                <span><span class="card-item-label block">สอวน. วิชาฟิสิกส์</span><span class="card-item-sub">ค่าย 1 – TPhO (344 ไฟล์)</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="02_สอวน_คณิตศาสตร์_(POSN_Math)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">∑</span>
+                <span><span class="card-item-label block">สอวน. วิชาคณิตศาสตร์</span><span class="card-item-sub">ค่าย 1 – TMO</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="03_สอวน_คอมพิวเตอร์_(POSN_Computer)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span><span class="card-item-label block">สอวน. วิชาคอมพิวเตอร์</span><span class="card-item-sub">ค่าย 1 – TOI</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="04_IJSO_วิทยาศาสตร์โอลิมปิก_ม.ต้น" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🔬</span>
+                <span><span class="card-item-label block">IJSO วิทยาศาสตร์ ม.ต้น</span><span class="card-item-sub">รอบ 1 – รอบผู้แทนฯ</span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Group 2: ข้อสอบเข้ามหาวิทยาลัย (TCAS / A-Level / TGAT-TPAT / NETSAT) -->
+          <div>
+            <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบเข้ามหาวิทยาลัย (TCAS / A-Level / TPAT / NETSAT)</h3>
+            <div class="card-collection">
+              <button type="button" data-posn-jump-archive="05_A-Level_ครบทุกวิชา_(2566-ปัจจุบัน)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">📘</span>
+                <span><span class="card-item-label block">ข้อสอบ A-Level ทุกวิชา</span><span class="card-item-sub">ปี 2566 – ปัจจุบัน</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="06_9วิชาสามัญ_ครบทุกวิชา_(2555-2565)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">📚</span>
+                <span><span class="card-item-label block">ข้อสอบ 9 วิชาสามัญ</span><span class="card-item-sub">ปี 2555 – 2565</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="07_TGAT_TPAT_และ_กสพท_(TPAT1_TPAT3)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🩺</span>
+                <span><span class="card-item-label block">TGAT / TPAT1 กสพท / TPAT3</span><span class="card-item-sub">ความถนัดแพทย์ &amp; วิศวะ</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="13_NETSAT_ความฉลาดรู้_มข_ครบทุกวิชา_(2565-ปัจจุบัน)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🎓</span>
+                <span><span class="card-item-label block">ข้อสอบ NETSAT มข.</span><span class="card-item-sub">ครบทุกวิชา ปี 2565–ปัจจุบัน</span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Group 3: ข้อสอบนานาชาติและฝึกจับเวลาออนไลน์ -->
+          <div>
+            <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบนานาชาติ (SAT / IELTS / BMAT / AP) และระบบซ้อมออนไลน์</h3>
+            <div class="card-collection">
+              <button type="button" data-posn-jump-archive="12_SAT_(Digital_SAT_&_Official_Practice_Tests)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🌐</span>
+                <span><span class="card-item-label block">Digital SAT Official</span><span class="card-item-sub">Bluebook &amp; Practice Tests</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="09_IELTS_Academic_&_General" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🎧</span>
+                <span><span class="card-item-label block">IELTS / TOEFL / TOEIC</span><span class="card-item-sub">ภาษาอังกฤษมาตรฐานสากล</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="14_BMAT_ความถนัดแพทย์อินเตอร์_(2003-2023)" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">⚕</span>
+                <span><span class="card-item-label block">BMAT / UCAT / MCAT</span><span class="card-item-sub">ความถนัดแพทย์อินเตอร์</span></span>
+              </button>
+              <button type="button" data-posn-jump-archive="17_AP_CollegeBoard_ครบทุกหมวดวิชา" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">🏛</span>
+                <span><span class="card-item-label block">AP CollegeBoard (22 วิชา)</span><span class="card-item-sub">FRQ &amp; Scoring Guidelines</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hidden">
+            <button type="button" id="jumpToArchiveVaultBtn">ค้นหาข้อสอบจริง 3,505 ไฟล์</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW: ห้องสอบ (Zen mode — ไม่มีเมนูรบกวน)
+         =================================================================== -->
+    <section id="examTakingView" class="hidden pb-28 lg:pb-12">
+      <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+          <button type="button" id="exitExamBtn" aria-label="ออกจากห้องสอบ"
+            class="w-11 h-11 -ml-2 rounded-lg flex items-center justify-center text-slate-500 hover:text-ink hover:bg-slate-100 transition-all duration-150 shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span id="mistakePracticeTag" class="hidden badge bg-amber-50 text-amber-800 shrink-0">โหมดแก้ตัว</span>
+              <h2 id="activeExamTitle" class="font-heading text-sm sm:text-base font-medium text-ink truncate"></h2>
+            </div>
+            <p id="examProgressText" class="text-xs text-slate-500"></p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="pauseExamBtn" title="พักจับเวลาชั่วคราว (คีย์ลัด P)" aria-label="พักจับเวลาชั่วคราว"
+              class="min-h-[38px] px-2.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-heading text-slate-600 inline-flex items-center gap-1.5 transition-all duration-150 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" /></svg>
+              <span class="hidden sm:inline">พักเวลา</span>
+            </button>
+            <div id="timerBox" class="timer-box" aria-live="off">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span id="countdownDisplay" class="tabular-nums">00:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="h-0.5 bg-slate-100">
+          <div id="examProgressBar" class="h-full bg-dolphin transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- ฉากพักเวลาชั่วคราว (ซ่อนตัวโจทย์ระหว่างพักเพื่อให้จับเวลาอย่างยุติธรรม) -->
+      <div id="examPausedOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="card max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+          <div class="w-12 h-12 mx-auto rounded-full bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-heading text-lg font-semibold text-ink">พักจับเวลาชั่วคราว</h3>
+            <p class="text-sm text-slate-500">ระบบหยุดนับถอยหลังและซ่อนโจทย์ไว้ชั่วคราว พร้อมเมื่อไหร่กดทำต่อได้เลย</p>
+          </div>
+          <button type="button" id="resumeExamBtn" class="btn btn-accent w-full">กลับมาทำข้อสอบต่อ</button>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-10 items-start">
+
+          <!-- Question (max-w-3xl เพื่อความยาวบรรทัดที่อ่านสบาย) -->
+          <div class="max-w-3xl w-full mx-auto lg:mx-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-4">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span id="questionNumberBadge" class="font-heading font-semibold text-ink"></span>
+                <span class="text-slate-300">•</span>
+                <span id="questionSubjectBadge" class="text-dolphin"></span>
+                <span id="questionTopicText" class="text-slate-500 w-full sm:w-auto"></span>
+              </div>
+              <button type="button" id="flagQuestionBtn" aria-pressed="false" title="ติดธงไว้กลับมาทบทวน (คีย์ลัด F)"
+                class="flag-btn inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-slate-200 bg-white text-xs font-heading text-slate-600 transition-all duration-150 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v18M5 4h12l-2.5 4L17 12H5" /></svg>
+                <span id="flagQuestionLabel">ติดธงทบทวน</span>
+              </button>
+            </div>
+
+            <p id="questionPromptText" class="text-[17px] sm:text-lg text-ink leading-relaxed whitespace-pre-line"></p>
+            <pre id="questionCodeBlock" class="hidden code-block mt-4 bg-slate-900 text-sky-100 text-sm p-4 rounded-xl overflow-x-auto leading-relaxed"></pre>
+
+            <fieldset class="mt-6" aria-label="ตัวเลือกคำตอบ">
+              <div id="choicesContainer" class="space-y-2.5"></div>
+            </fieldset>
+
+            <p class="hidden lg:block text-xs text-slate-400 mt-3">คีย์ลัด: 1–4 หรือ A–D เลือกคำตอบ • F ติดธงทบทวน • คลิกขวาหรือปุ่ม ✕ เพื่อตัดช้อยส์ • ← → เปลี่ยนข้อ</p>
+
+            <div class="flex items-center justify-between gap-3 mt-8">
+              <button type="button" id="prevQuestionBtn" class="btn btn-ghost">ข้อก่อนหน้า</button>
+              <button type="button" id="clearAnswerBtn" class="btn btn-quiet text-sm">ล้างคำตอบ</button>
+              <button type="button" id="nextQuestionBtn" class="btn btn-primary">ข้อถัดไป</button>
+            </div>
+          </div>
+
+          <!-- Navigator (desktop) -->
+          <aside class="hidden lg:block sticky top-24 space-y-5" aria-label="ภาพรวมข้อสอบ">
+            <div>
+              <p class="font-heading text-sm font-medium text-ink mb-3">ไปยังข้อ</p>
+              <div id="questionNavGrid" class="grid grid-cols-5 gap-2"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-dolphin"></span>ตอบแล้ว <strong id="answeredCountLabel" class="text-ink font-medium">0</strong></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border border-slate-300"></span>ยังไม่ตอบ <strong id="unansweredCountLabel" class="text-ink font-medium">0</strong></span>
+              <span id="flaggedCountWrap" class="hidden inline-flex items-center gap-1.5 text-amber-700"><span class="w-2.5 h-2.5 rounded-full bg-[#FACC15]"></span>ติดธง <strong id="flaggedCountLabel" class="font-medium">0</strong></span>
+            </div>
+            <button type="button" id="submitExamBtn" class="btn btn-accent w-full">ส่งคำตอบ</button>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Navigator (mobile): แถบล่าง + ลิ้นชักพับได้ ไม่บังโจทย์ -->
+      <div id="mobileExamBar" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t border-slate-200/80 shadow-[0_-4px_16px_-8px_rgba(15,23,42,0.12)]">
+        <div id="mobileNavDrawer" class="hidden px-4 pt-4 pb-2 border-b border-slate-100">
+          <div id="questionNavGridMobile" class="grid grid-cols-6 gap-2"></div>
+        </div>
+        <div class="px-4 py-2.5 flex items-center gap-3">
+          <button type="button" id="mobileNavToggle" aria-expanded="false" aria-controls="mobileNavDrawer" class="btn btn-ghost">ดูทุกข้อ</button>
+          <span id="mobileNavSummary" class="text-sm text-slate-500 flex-1 truncate"></span>
+          <button type="button" id="mobileSubmitExamBtn" class="btn btn-accent">ส่ง</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW: ผลสอบ & เฉลยละเอียด
+         =================================================================== -->
+    <section id="resultView" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <div class="card p-6 sm:p-8">
+        <p id="resultModeLabel" class="text-sm text-slate-500">ผลการสอบ</p>
+        <h1 id="resultExamTitle" class="font-heading text-xl sm:text-2xl font-semibold text-ink mt-1 leading-snug"></h1>
+
+        <div class="flex items-end gap-3 mt-6">
+          <span id="resultScoreDisplay" class="font-heading text-5xl font-semibold text-ink tabular-nums leading-none">0/0</span>
+          <span id="resultPercentDisplay" class="font-heading text-lg text-dolphin mb-1">0%</span>
+        </div>
+        <p id="resultFeedbackText" class="text-[15px] text-slate-600 mt-3 leading-relaxed"></p>
+
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-y-4 mt-6 pt-6 border-t border-slate-100 text-sm">
+          <div><dt class="text-slate-500">ถูก</dt><dd id="statCorrect" class="font-heading text-xl font-semibold text-emerald-700 mt-0.5">0</dd></div>
+          <div><dt class="text-slate-500">ผิด</dt><dd id="statWrong" class="font-heading text-xl font-semibold text-rose-700 mt-0.5">0</dd></div>
+          <div><dt class="text-slate-500">ไม่ได้ตอบ</dt><dd id="statUnanswered" class="font-heading text-xl font-semibold text-slate-700 mt-0.5">0</dd></div>
+          <div><dt class="text-slate-500">เวลาที่ใช้</dt><dd id="statTimeSpent" class="font-heading text-base font-semibold text-ink mt-1">-</dd></div>
+        </dl>
+
+        <div class="space-y-2.5 mt-6">
+          <div id="resultGuestAuthBanner" class="hidden notice notice-sky flex-col sm:flex-row sm:items-center">
+            <p class="flex-1">เข้าสู่ระบบเพื่อบันทึกสถิติคะแนนและติดตามพัฒนาการของคุณ</p>
+            <button type="button" id="resultLoginToSaveBtn" class="btn btn-primary shrink-0">บันทึกคะแนน</button>
+          </div>
+          <div id="resultSavedStatusBanner" class="hidden notice notice-emerald">
+            <p id="resultSavedText" class="flex-1"></p>
+            <button type="button" id="resultGoProfileBtn" class="link-btn shrink-0">ดูโปรไฟล์</button>
+          </div>
+          <div id="resultMistakeBanner" class="hidden notice notice-amber">
+            <p id="resultMistakeText" class="flex-1"></p>
+            <button type="button" id="resultGoMistakesBtn" class="link-btn shrink-0">ไปที่คลังข้อที่เคยผิด</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-6">
+          <button type="button" id="retryExamBtn" class="btn btn-accent">ทำชุดนี้อีกครั้ง</button>
+          <button type="button" id="backToCatalogBtn" class="btn btn-ghost">กลับไปคลังข้อสอบ</button>
+          <button type="button" id="shareResultBtn" class="btn btn-quiet ml-auto">คัดลอกสรุปผลคะแนน</button>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="font-heading text-lg font-semibold text-ink">เฉลยละเอียดทีละข้อ</h2>
+          <div id="solutionFilterBar" class="seg self-start sm:self-auto" role="tablist" aria-label="กรองข้อเฉลย">
+            <button type="button" data-sol-filter="all" class="js-sol-filter seg-btn is-active !min-h-[36px] text-xs">ทุกข้อ</button>
+            <button type="button" data-sol-filter="wrong" class="js-sol-filter seg-btn !min-h-[36px] text-xs">เฉพาะข้อที่ผิด</button>
+            <button type="button" data-sol-filter="unanswered" class="js-sol-filter seg-btn !min-h-[36px] text-xs">ไม่ได้ตอบ / ติดธง</button>
+          </div>
+        </div>
+        <div id="solutionsListContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW: สรุปและหนังสือ ม.ปลาย
+         =================================================================== -->
+    <section id="booksView" class="hidden">
+      <div class="bg-white border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-6 sm:pt-12 sm:pb-8">
+          <h1 class="font-heading text-2xl sm:text-[32px] font-semibold text-ink leading-tight">คลังสรุปเนื้อหาและหนังสือเรียน ม.ปลาย</h1>
+          <p class="text-[15px] text-slate-600 mt-2 max-w-xl leading-relaxed">รวมชีทสรุปสั้นกระชับ หนังสือทบทวน และสูตรสำคัญ ครบทุกกลุ่มสาระการเรียนรู้</p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <div class="seg" role="tablist" aria-label="สลับโหมดการทบทวนเนื้อหา">
+              <button type="button" role="tab" aria-selected="true" data-books-mode="sheets" class="js-books-mode seg-btn is-active">
+                ชีทสรุป &amp; หนังสือเรียน (8 เล่ม)
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-books-mode="flashcards" class="js-books-mode seg-btn">
+                แฟลชการ์ดจำสูตรไว (24 ใบ)
+              </button>
+            </div>
+          </div>
+
+          <div id="booksSearchWrap" class="relative mt-4 max-w-2xl">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            <input type="search" id="booksSearchInput" aria-label="ค้นหาชีทสรุปและหนังสือ"
+              placeholder="ค้นหาชื่อชีท บทเรียน หรือสูตร เช่น ลอการิทึม, โมเมนตัม"
+              class="input !min-h-[52px] pl-11 text-base" />
+          </div>
+
+          <div id="bookSubjectPills" class="flex gap-2 mt-4 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap" aria-label="เลือกวิชา"></div>
+        </div>
+      </div>
+
+      <!-- โหมดที่ 1: ชีทสรุปและหนังสือเรียน -->
+      <div id="booksSheetsPanel" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div id="bookGradeToggle" class="seg overflow-x-auto no-scrollbar max-w-full" aria-label="เลือกชั้นปี"></div>
+          <span id="booksResultCount" class="text-sm text-slate-500"></span>
+        </div>
+
+        <div id="booksCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div id="booksEmptyState" class="hidden card px-6 py-12 text-center">
+          <p class="font-heading text-lg font-medium text-ink">ยังหาไม่เจอเลย</p>
+          <p class="text-sm text-slate-500 mt-1">ลองพิมพ์คำค้นสั้นลง หรือเลือก "ทั้งหมด" กับ "ทุกชั้นปี" ดูนะ</p>
+        </div>
+      </div>
+
+      <!-- โหมดที่ 2: แฟลชการ์ดจำสูตรไว (Active Recall Flashcards) -->
+      <div id="booksFlashcardsPanel" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+        <div class="card p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="flashcardMasteryText" class="font-heading text-sm font-semibold text-ink">จำแม่นแล้ว 0 / 24 ใบ</span>
+            <div class="flex items-center gap-4">
+              <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" id="fcOnlyUnmasteredCheck" class="w-4 h-4 rounded accent-[#0284C7]" />
+                <span>เฉพาะใบที่ยังจำไม่แม่น</span>
+              </label>
+              <button type="button" id="fcResetMasteryBtn" class="text-xs text-slate-400 hover:text-rose-600 cursor-pointer">รีเซ็ตทั้งหมด</button>
+            </div>
+          </div>
+          <div class="h-2 rounded-full bg-[#E0F2FE] overflow-hidden">
+            <div id="flashcardMasteryBar" class="h-full rounded-full bg-[#0284C7] transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div id="flashcardStage" class="space-y-4">
+          <div id="flashcardInteractiveBox" role="button" tabindex="0" aria-label="คลิกเพื่อพลิกแฟลชการ์ด"
+            class="card card-lift p-6 sm:p-10 min-h-[250px] flex flex-col justify-between bg-white cursor-pointer select-none">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span id="fcPositionBadge" class="font-heading font-semibold text-ink">ใบที่ 1 / 24</span>
+                <span id="fcSubjectBadge" class="badge badge-sky">คณิตศาสตร์</span>
+                <span id="fcMasteredTag" class="hidden badge bg-emerald-50 text-emerald-700">✓ จำแม่นแล้ว</span>
+              </div>
+              <span id="fcSideLabel" class="text-slate-400">คำถามทบทวนความจำ (ด้านหน้า)</span>
+            </div>
+
+            <p id="fcContentText" class="text-lg sm:text-xl font-medium text-ink leading-relaxed whitespace-pre-line my-6"></p>
+
+            <p class="text-xs text-slate-400">แตะที่การ์ด หรือกดปุ่ม Spacebar เพื่อพลิกดูคำตอบ</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <button type="button" id="fcRateAgainBtn" class="btn btn-ghost">ยังจำไม่แม่น • ทวนซ้ำ (กด 1)</button>
+            <button type="button" id="fcRateMasteredBtn" class="btn btn-accent">จำแม่นแล้ว ✓ (กด 2)</button>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" id="fcPrevBtn" class="btn btn-quiet text-sm">← ใบก่อนหน้า</button>
+            <button type="button" id="fcFlipBtn" class="btn btn-quiet text-sm">พลิกการ์ด</button>
+            <button type="button" id="fcNextBtn" class="btn btn-quiet text-sm">ใบถัดไป →</button>
+          </div>
+        </div>
+
+        <div id="flashcardEmptyState" class="hidden card px-6 py-12 text-center space-y-3">
+          <p class="font-heading text-lg font-semibold text-emerald-700">สุดยอด! จำสูตรในหมวดนี้แม่นครบทุกใบแล้ว</p>
+          <p class="text-sm text-slate-500">เลือกวิชาอื่นด้านบน หรือกดดูการ์ดทั้งหมดเพื่อทบทวนซ้ำได้ทุกเมื่อ</p>
+          <button type="button" id="fcShowAllBtn" class="btn btn-primary">แสดงการ์ดทั้งหมดในหมวดนี้</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW: กระดานจัดอันดับคนขยัน
+         =================================================================== -->
+    <section id="leaderboardView" class="hidden">
+      <div class="bg-white border-b border-slate-200/80">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-6 sm:pt-12 sm:pb-8">
+          <h1 class="font-heading text-2xl sm:text-[32px] font-semibold text-ink leading-tight">กระดานจัดอันดับ PunPlookLoma</h1>
+          <p class="text-[15px] text-slate-600 mt-2 leading-relaxed">ร่วมเก็บแต้มความขยัน ฝึกทำโจทย์ต่อเนื่อง และอัปเลเวลไปด้วยกัน</p>
+
+          <div class="seg mt-6 w-full sm:w-auto" role="tablist" aria-label="เลือกประเภทอันดับ">
+            <button type="button" role="tab" data-lb-tab="solved" class="js-lb-tab seg-btn is-active flex-1 sm:flex-initial">
+              สายตะลุยโจทย์ <span class="hidden sm:inline text-slate-400 font-normal">(จำนวนข้อที่ทำสะสม)</span>
+            </button>
+            <button type="button" role="tab" data-lb-tab="streak" class="js-lb-tab seg-btn flex-1 sm:flex-initial">
+              สายวินัยต่อเนื่อง <span class="hidden sm:inline text-slate-400 font-normal">(Daily Streak สูงสุด)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div id="lbLoading" class="py-16 text-center text-sm text-slate-500">กำลังโหลดอันดับ…</div>
+
+        <div id="lbContent" class="hidden space-y-6">
+          <div id="lbEmpty" class="hidden card px-6 py-12 text-center text-sm text-slate-500">ยังไม่มีใครขึ้นกระดานเลย เป็นคนแรกกันไหม</div>
+          <div id="lbPodium" class="grid grid-cols-3 gap-2.5 sm:gap-4 items-end pt-6"></div>
+          <div id="lbListWrap" class="card overflow-hidden">
+            <ol id="lbList" class="divide-y divide-slate-100"></ol>
+          </div>
+          <!-- My current rank (sticky ด้านล่าง) -->
+          <div id="lbMyRankBanner" class="sticky bottom-4 rounded-xl bg-[#E0F2FE] border border-[#0284C7] px-4 sm:px-5 py-4 shadow-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW: เกี่ยวกับเรา
+         =================================================================== -->
+    <section id="aboutView" class="hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-12">
+        <header class="flex items-start gap-4">
+          <svg class="w-12 h-12 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#E0F2FE" />
+            <path d="M6 25.5C8.8 18.2 15.2 14.2 23.4 14.9C27 15.2 29.6 17.2 30.7 19.5C27.8 19.1 25.3 20.2 23.3 22.2C19.6 21.3 15.6 22.6 12.5 26L8.4 28.7L9.4 24.9L6 25.5Z" fill="#0284C7" />
+            <circle cx="24.6" cy="18" r="1" fill="#fff" />
+          </svg>
+          <div>
+            <h1 class="font-heading text-2xl sm:text-[32px] font-semibold text-ink leading-tight">เกี่ยวกับ PunPlookLoma (ปันปลูกโลมา)</h1>
+            <p class="text-[15px] sm:text-base text-dolphin mt-1.5">เว็บรวมข้อสอบและสนามซ้อมทำโจทย์สำหรับนักเรียนทุกคน</p>
+          </div>
+        </header>
+
+        <div class="space-y-3">
+          <h2 class="font-heading text-lg font-semibold text-ink">ทำไมถึงมีเว็บนี้</h2>
+          <p class="text-base text-slate-700 leading-loose">
+            ตอนเตรียมสอบ เราเสียเวลาไปเยอะมากกับการตามหาข้อสอบเก่าที่กระจายอยู่หลายที่ หาเจอแล้วก็มักไม่มีเฉลย
+            หรือมีแค่คำตอบโดยไม่บอกวิธีคิด PunPlookLoma เลยตั้งใจรวบรวมข้อสอบเก่า โจทย์ฝึก และเฉลยแบบทีละขั้นไว้ในที่เดียว
+            ให้น้อง ๆ เปิดมาแล้วซ้อมได้เลย ไม่ต้องเครียดว่าจะเริ่มตรงไหน
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="font-heading text-lg font-semibold text-ink">ในนี้มีอะไรให้ใช้บ้าง</h2>
+          <dl class="divide-y divide-slate-200/80 border-y border-slate-200/80">
+            <div class="py-5 sm:grid sm:grid-cols-[200px_1fr] sm:gap-6">
+              <dt class="font-heading font-medium text-ink">คลังข้อสอบหลากหลาย</dt>
+              <dd class="text-slate-600 leading-relaxed mt-1 sm:mt-0">รวมโจทย์แยกตามวิชาและระดับชั้น ค้นหาง่าย ฝึกทำได้ทุกที่</dd>
+            </div>
+            <div class="py-5 sm:grid sm:grid-cols-[200px_1fr] sm:gap-6">
+              <dt class="font-heading font-medium text-ink">ระบบจำลองการสอบ</dt>
+              <dd class="text-slate-600 leading-relaxed mt-1 sm:mt-0">มีตัวจับเวลาและตรวจคะแนนอัตโนมัติ ช่วยฝึกบริหารเวลาก่อนลงสนามจริง</dd>
+            </div>
+            <div class="py-5 sm:grid sm:grid-cols-[200px_1fr] sm:gap-6">
+              <dt class="font-heading font-medium text-ink">เฉลยละเอียดเข้าใจง่าย</dt>
+              <dd class="text-slate-600 leading-relaxed mt-1 sm:mt-0">อธิบายวิธีคิดทีละขั้นตอน เพื่อให้นำไปต่อยอดทำโจทย์แนวอื่นได้</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="rounded-xl bg-[#E0F2FE] border border-[#0284C7] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="font-heading font-medium text-ink">พัฒนาและดูแลระบบโดย: ดุลยปัญญ์ กรณฑ์แสง (Dulyapun Gronsang)</p>
+            <p class="text-sm text-slate-700">
+              ติดต่อสอบถาม / แจ้งปัญหา / ร่วมแบ่งปันข้อสอบ:
+              <a href="tel:0961491425" class="font-heading font-semibold text-dolphin hover:underline">096-149-1425</a>
+            </p>
+          </div>
+          <a href="tel:0961491425" class="btn btn-primary shrink-0">โทรหาเรา</a>
+        </div>
+
+        <div class="text-center">
+          <button type="button" id="aboutGoToCatalogBtn" class="btn btn-accent !min-h-[52px] !px-7 text-base">เริ่มฝึกทำข้อสอบเลย</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW: โปรไฟล์
+         =================================================================== -->
+    <section id="profileView" class="hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="flex items-center gap-4 min-w-0">
+            <div id="profileAvatarBox" class="w-16 h-16 rounded-full bg-softsky text-dolphin font-heading text-2xl font-semibold flex items-center justify-center overflow-hidden shrink-0"></div>
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 id="profileDisplayName" class="font-heading text-xl sm:text-2xl font-semibold text-ink truncate"></h1>
+                <button type="button" id="toggleEditNameBtn" class="link-btn text-sm">แก้ไขโปรไฟล์</button>
+              </div>
+              <p id="profileEmailText" class="text-sm text-slate-500 truncate"></p>
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span id="profileTargetBadge" class="badge badge-sky">ม.6 • A-Level &amp; TGAT/TPAT</span>
+                <span id="profileModeBadge" class="hidden badge bg-amber-50 text-amber-800">โหมดทดลอง • ข้อมูลในเบราว์เซอร์</span>
+              </div>
+              <form id="editNameForm" class="hidden pt-2.5 space-y-2.5 max-w-md">
+                <input type="text" id="editNameInput" maxlength="40" placeholder="ชื่อที่อยากให้แสดง" class="input" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="editGradeSelect" class="input text-sm">
+                    <option value="ม.ต้น (ม.1–3)">ม.ต้น (ม.1–3)</option>
+                    <option value="ม.4">ม.4</option>
+                    <option value="ม.5">ม.5</option>
+                    <option value="ม.6">ม.6</option>
+                    <option value="เด็กซิ่ว / ทบทวน">เด็กซิ่ว / ทบทวน</option>
+                  </select>
+                  <select id="editTargetExamSelect" class="input text-sm">
+                    <option value="A-Level & TGAT/TPAT">A-Level &amp; TGAT/TPAT</option>
+                    <option value="กสพท (แพทย์-ทันตะ-เภสัช)">กสพท (แพทย์-ทันตะ-เภสัช)</option>
+                    <option value="สอวน. โอลิมปิกวิชาการ">สอวน. โอลิมปิกวิชาการ</option>
+                    <option value="IJSO วิทย์ ม.ต้น">IJSO วิทย์ ม.ต้น</option>
+                    <option value="SAT / IELTS อินเตอร์">SAT / IELTS อินเตอร์</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="submit" class="btn btn-primary">บันทึก</button>
+                  <button type="button" id="cancelEditNameBtn" class="btn btn-quiet">ยกเลิก</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" id="profileGoPracticeBtn" class="btn btn-accent">ไปทำข้อสอบต่อ</button>
+            <button type="button" id="openToolkitFromProfileBtn" class="btn btn-ghost">คำนวณคะแนน &amp; จับเวลา</button>
+            <button type="button" id="exportProfileDataBtn" class="btn btn-ghost" title="ดาวน์โหลดประวัติการสอบและสถิติเก็บไว้เป็นไฟล์ JSON">สำรองข้อมูล</button>
+            <button type="button" id="profileLogoutBtn" class="btn btn-ghost">ออกจากระบบ</button>
+          </div>
+        </div>
+
+        <!-- Daily Streak & Goal widget -->
+        <div class="card p-5 sm:p-6">
+          <p class="font-heading text-sm font-medium text-slate-500">วินัยการฝึกฝน (Daily Streak &amp; Goal)</p>
+          <div class="grid md:grid-cols-2 gap-6 md:gap-10 mt-4">
+            <div>
+              <div class="flex items-end gap-2">
+                <span class="text-sm text-slate-600 mb-1.5">ฝึกต่อเนื่อง</span>
+                <span id="streakCurrentCount" class="font-heading text-5xl font-semibold text-dolphin leading-none tabular-nums">0</span>
+                <span class="text-sm text-slate-600 mb-1.5">วัน</span>
+              </div>
+              <p class="text-sm text-slate-500 mt-2"><span id="streakLongestText">สถิติสูงสุด: 0 วัน</span> • <span id="streakStatusText"></span></p>
+              <div id="streakWeekTracker" class="flex justify-between sm:justify-start sm:gap-3 mt-5" aria-label="ความต่อเนื่องสัปดาห์นี้"></div>
+            </div>
+
+            <div class="md:border-l md:border-slate-100 md:pl-10 flex flex-col justify-center">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-sm text-slate-600">เป้าหมายวันนี้</span>
+                <span id="goalProgressText" class="font-heading text-lg font-semibold text-ink tabular-nums">0 / 10 ข้อ</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-[#E0F2FE] overflow-hidden mt-2.5">
+                <div id="goalProgressBar" class="h-full rounded-full bg-[#0284C7] transition-all duration-500" style="width:0%"></div>
+              </div>
+              <p id="goalProgressHint" class="text-sm text-slate-500 mt-2"></p>
+              <label class="flex items-center gap-2 mt-4 text-sm text-slate-600">
+                ตั้งเป้าหมายรายวัน
+                <select id="dailyGoalSelect" class="input w-auto pr-9">
+                  <option value="5">5 ข้อ/วัน</option>
+                  <option value="10">10 ข้อ/วัน</option>
+                  <option value="20">20 ข้อ/วัน</option>
+                  <option value="30">30 ข้อ/วัน</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Underline tabs -->
+        <div class="border-b border-slate-200/80 overflow-x-auto no-scrollbar">
+          <div class="flex gap-6 min-w-max" role="tablist" aria-label="ส่วนต่าง ๆ ของโปรไฟล์">
+            <button type="button" role="tab" data-profile-tab="stats" class="js-profile-tab tab-underline is-active">สถิติและประวัติการสอบ</button>
+            <button type="button" role="tab" data-profile-tab="bookmarks" class="js-profile-tab tab-underline">
+              รายการที่บันทึกไว้ (Bookmarks)
+              <span id="profileBookmarkCountBadge" class="badge badge-sky">0</span>
+            </button>
+            <button type="button" role="tab" data-profile-tab="mistakes" class="js-profile-tab tab-underline">
+              คลังข้อที่เคยทำผิด
+              <span id="profileMistakeCountBadge" class="hidden badge bg-rose-50 text-rose-700">0</span>
+            </button>
+            <button type="button" role="tab" data-profile-tab="goal" class="js-profile-tab tab-underline">ตั้งเป้าหมาย</button>
+          </div>
+        </div>
+
+        <!-- Panel: ประวัติการสอบ -->
+        <div id="profileStatsPanel" class="space-y-6">
+          <div class="card grid grid-cols-3 divide-x divide-slate-100">
+            <div class="p-4 sm:p-6">
+              <p class="text-xs sm:text-sm text-slate-500">ทำไปแล้ว</p>
+              <p class="mt-1"><span id="kpiTotalExams" class="font-heading text-2xl sm:text-3xl font-semibold text-ink">0</span> <span class="text-sm text-slate-500">ชุด</span></p>
+            </div>
+            <div class="p-4 sm:p-6">
+              <p class="text-xs sm:text-sm text-slate-500">คะแนนเฉลี่ย</p>
+              <p id="kpiAvgScore" class="font-heading text-2xl sm:text-3xl font-semibold text-ink mt-1">0%</p>
+            </div>
+            <div class="p-4 sm:p-6 min-w-0">
+              <p class="text-xs sm:text-sm text-slate-500">วิชาที่ถนัดสุด</p>
+              <p id="kpiTopSubject" class="font-heading text-lg sm:text-2xl font-semibold text-dolphin mt-1 truncate">-</p>
+              <p id="kpiTopSubjectSub" class="text-xs text-slate-500"></p>
+            </div>
+          </div>
+
+          <div class="card p-5 sm:p-6">
+            <h2 class="font-heading text-base font-semibold text-ink">ความแม่นยำแยกรายวิชา</h2>
+            <p class="text-sm text-slate-500 mt-0.5">ดูว่าวิชาไหนแข็งแล้ว วิชาไหนควรกลับไปทบทวน</p>
+            <div id="subjectMasteryContainer" class="grid md:grid-cols-2 gap-x-10 gap-y-5 mt-5"></div>
+          </div>
+
+          <div class="card px-5 sm:px-6 pt-5 sm:pt-6 pb-2">
+            <h2 class="font-heading text-base font-semibold text-ink">ประวัติการทำข้อสอบ</h2>
+            <ul id="examHistoryContainer" class="divide-y divide-slate-100 mt-2"></ul>
+          </div>
+        </div>
+
+        <!-- Panel: รายการที่บันทึก -->
+        <div id="profileBookmarksPanel" class="hidden space-y-5">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-bookmark-filter="all" class="js-bookmark-filter pill is-active">ทั้งหมด</button>
+            <button type="button" data-bookmark-filter="exam" class="js-bookmark-filter pill">ชุดข้อสอบ</button>
+            <button type="button" data-bookmark-filter="summary" class="js-bookmark-filter pill">ชีทสรุป / หนังสือ</button>
+            <button type="button" data-bookmark-filter="pdf" class="js-bookmark-filter pill">ไฟล์ข้อสอบ PDF</button>
+          </div>
+          <div id="savedBookmarksGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div id="savedBookmarksEmpty" class="hidden card px-6 py-12 text-center">
+            <p id="savedBookmarksEmptyTitle" class="font-heading text-lg font-medium text-ink">ยังไม่มีรายการที่บันทึกไว้</p>
+            <p id="savedBookmarksEmptyDesc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto leading-relaxed"></p>
+            <div class="flex flex-wrap justify-center gap-2 mt-5">
+              <button type="button" id="emptyBrowseExamsBtn" class="btn btn-accent">ดูคลังข้อสอบ</button>
+              <button type="button" id="emptyBrowseBooksBtn" class="btn btn-ghost">ดูสรุป ม.ปลาย</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: ข้อที่เคยผิด -->
+        <div id="profileMistakesPanel" class="hidden space-y-5">
+          <div class="card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 class="font-heading text-base font-semibold text-ink">คลังข้อที่เคยทำผิด</h2>
+                <p id="mistakePracticeHint" class="text-sm text-slate-500 mt-0.5"></p>
+              </div>
+              <button type="button" id="startMistakePracticeBtn" class="btn btn-accent shrink-0">เริ่มโหมดซ้อมข้อที่เคยผิด (Practice All Missed)</button>
+            </div>
+            <div class="seg">
+              <button type="button" data-mistake-status="review" class="js-mistake-status seg-btn is-active">ยังไม่ผ่าน (Need Review) <span id="mistakeReviewCount" class="ml-1 text-slate-400">0</span></button>
+              <button type="button" data-mistake-status="mastered" class="js-mistake-status seg-btn">แก้ตัวสำเร็จแล้ว (Mastered) <span id="mistakeMasteredCount" class="ml-1 text-slate-400">0</span></button>
+            </div>
+            <div id="mistakeSubjectPills" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="กรองตามวิชา"></div>
+          </div>
+
+          <div id="mistakeCardsList" class="space-y-4"></div>
+
+          <div id="mistakeEmptyState" class="hidden card px-6 py-12 text-center">
+            <p id="mistakeEmptyTitle" class="font-heading text-lg font-medium text-ink"></p>
+            <p id="mistakeEmptyDesc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto leading-relaxed"></p>
+            <button type="button" id="mistakeEmptyBrowseBtn" class="btn btn-ghost mt-5">ไปทำข้อสอบชุดใหม่</button>
+          </div>
+        </div>
+
+        <!-- Panel: ตั้งเป้าหมาย -->
+        <div id="profileGoalPanel" class="hidden space-y-5">
+          <div class="card p-5 sm:p-6">
+            <h2 class="font-heading text-base font-semibold text-ink">วันละกี่ข้อดี?</h2>
+            <p class="text-sm text-slate-500 mt-0.5">เลือกจำนวนที่ทำได้จริงทุกวัน สม่ำเสมอสำคัญกว่าเยอะแต่ไม่กี่วัน กดเลือกแล้วบันทึกทันที</p>
+            <div id="goalOptionChips" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5"></div>
+          </div>
+          <div class="card p-5 sm:p-6">
+            <h2 class="font-heading text-base font-semibold text-ink">Streak นับยังไง</h2>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 leading-relaxed list-disc pl-5">
+              <li>ทุกข้อที่ส่งในห้องสอบ (รวมโหมดซ้อมข้อที่เคยผิด) นับเข้าเป้าของวันนั้น</li>
+              <li>ทำครบเป้าวันไหน วันนั้นได้ติ๊กในแถบสัปดาห์ และ Streak เพิ่ม 1 วัน</li>
+              <li>ขาดไปเกิน 1 วัน Streak จะเริ่มนับใหม่ แต่สถิติสูงสุดยังอยู่เหมือนเดิม</li>
+              <li>วันใหม่เริ่มตอนเที่ยงคืนตามเวลาประเทศไทย</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW: เครื่องมือวางแผนสอบ คำนวณคะแนน กสพท/TCAS & นาฬิกาอ่านหนังสือ Pomodoro
+         =================================================================== -->
+    <section id="toolkitView" class="hidden">
+      <div class="bg-white border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-6 sm:pt-12 sm:pb-8">
+          <h1 class="font-heading text-2xl sm:text-[32px] font-semibold text-ink leading-tight">วางแผนวันสอบ &amp; จำลองคะแนนเป้าหมาย</h1>
+          <p class="text-[15px] text-slate-600 mt-2 max-w-2xl leading-relaxed">
+            จำลองคะแนนถ่วงน้ำหนัก กสพท / TCAS จากสถิติจริงของคุณ นับถอยหลังสู่สนามสอบสำคัญ และจับเวลาอ่านหนังสือแบบ Pomodoro
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid lg:grid-cols-12 gap-6 items-start">
+        <!-- ซ้าย: โปรแกรมคำนวณคะแนน กสพท & TCAS -->
+        <div class="lg:col-span-7 card p-6 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="font-heading text-lg font-semibold text-ink">จำลองคำนวณคะแนน กสพท &amp; A-Level (เต็ม 100)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">TPAT1 (30%) + A-Level 7 วิชาสามัญ (70%) ปรับเลื่อนเพื่อจำลองคะแนนเป้าหมาย</p>
+            </div>
+            <button type="button" id="cotmesImportProfileBtn" class="btn btn-ghost !min-h-[38px] text-xs shrink-0">
+              ดึงคะแนนเฉลี่ยจากโปรไฟล์
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-[#E0F2FE]/60 border border-[#0284C7]/25 p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-sm font-heading text-slate-700">คะแนนรวมถ่วงน้ำหนักของคุณ</span>
+              <div>
+                <span id="cotmesTotalScore" class="font-heading text-3xl sm:text-4xl font-bold text-dolphin tabular-nums">64.39</span>
+                <span class="text-sm text-slate-500">/ 100</span>
+              </div>
+            </div>
+            <div class="h-2.5 rounded-full bg-white overflow-hidden">
+              <div id="cotmesTotalBar" class="h-full rounded-full bg-[#0284C7] transition-all duration-300" style="width:64%"></div>
+            </div>
+            <p id="cotmesAdviceText" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <div id="cotmesSlidersContainer" class="space-y-3.5"></div>
+        </div>
+
+        <!-- ขวา: นาฬิกาโฟกัสอ่านหนังสือ Pomodoro + นับถอยหลังวันสอบ -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="card p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-heading text-lg font-semibold text-ink">นาฬิกาโฟกัสอ่านหนังสือ (Pomodoro)</h2>
+              <span id="pomoSessionCountText" class="badge badge-sky">โฟกัสจบวันนี้: 0 รอบ</span>
+            </div>
+
+            <div class="seg w-full">
+              <button type="button" data-pomo-preset="focus25" class="js-pomo-preset seg-btn is-active flex-1 text-xs">อ่านสรุป 25น.</button>
+              <button type="button" data-pomo-preset="deep50" class="js-pomo-preset seg-btn flex-1 text-xs">ทำโจทย์ 50น.</button>
+              <button type="button" data-pomo-preset="break5" class="js-pomo-preset seg-btn flex-1 text-xs">พัก 5น.</button>
+            </div>
+
+            <div class="py-5 text-center rounded-xl bg-surface border border-slate-200/80">
+              <span id="pomoTimeDisplay" class="font-heading text-5xl font-semibold text-ink tabular-nums">25:00</span>
+              <p class="text-xs text-slate-500 mt-1.5">ทำงานต่อในพื้นหลังได้ขณะเปิดอ่านชีทสรุปหรือไฟล์ PDF</p>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="button" id="pomoStartPauseBtn" class="btn btn-accent flex-1">เริ่มจับเวลาโฟกัส</button>
+              <button type="button" id="pomoResetBtn" class="btn btn-ghost">รีเซ็ต</button>
+            </div>
+          </div>
+
+          <div class="card p-6 space-y-4">
+            <div>
+              <h2 class="font-heading text-lg font-semibold text-ink">นับถอยหลังวันสอบสำคัญ</h2>
+              <p class="text-xs text-slate-500 mt-0.5">ตั้งเป้าหมายวันสอบของคุณเองเพื่อให้เห็นเวลาที่เหลือชัดเจน</p>
+            </div>
+
+            <div id="examCountdownList" class="space-y-2.5"></div>
+
+            <form id="customExamGoalForm" class="pt-2 border-t border-slate-100 space-y-2">
+              <p class="text-xs font-heading font-medium text-slate-600">ตั้งวันสอบเป้าหมายส่วนตัว</p>
+              <div class="grid sm:grid-cols-2 gap-2">
+                <input type="text" id="customExamTitleInput" maxlength="50" placeholder="เช่น สอบคัดค่าย สอวน. คอม" class="input text-sm !min-h-[40px]" />
+                <input type="date" id="customExamDateInput" class="input text-sm !min-h-[40px]" />
+              </div>
+              <button type="submit" class="btn btn-primary w-full !min-h-[40px] text-sm">บันทึกวันสอบเป้าหมาย</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MODAL: เข้าสู่ระบบ / สมัครสมาชิก
+       ===================================================================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-xl border border-slate-200/80 shadow-xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 px-6 pt-6">
+        <div>
+          <h3 id="authModalTitle" class="font-heading text-lg font-semibold text-ink">เข้าสู่ระบบ PunPlookLoma</h3>
+          <p class="text-sm text-slate-500 mt-0.5">เก็บคะแนน ข้อที่เคยผิด และ Streak ไว้ดูได้ทุกเครื่อง</p>
+        </div>
+        <button type="button" id="closeAuthModalBtn" aria-label="ปิด" class="w-11 h-11 -mr-3 -mt-2 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 transition-all duration-150 shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div id="authGuardMessageBox" class="hidden notice notice-sky">
+          <p id="authGuardMessageText"></p>
+        </div>
+        <div id="authDemoNotice" class="hidden text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2.5 leading-relaxed">
+          <strong class="font-semibold">โหมดพร้อมทดสอบทันที:</strong> ยังไม่ได้ใส่ Firebase API Key ระบบจะจำลองบัญชีผู้ใช้และเก็บรหัสผ่าน/สถิติแยกตามอีเมลไว้ในเบราว์เซอร์นี้อย่างปลอดภัย
+        </div>
+
+        <!-- 2 ทางเลือกเข้าใช้งานด่วนในคลิกเดียว -->
+        <div id="quickAuthProvidersWrap" class="space-y-2">
+          <button type="button" id="googleLoginBtn" class="btn btn-ghost w-full !min-h-[48px]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.54-5.17 3.54-8.97z"/>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96h-4.01v3.14C3.505 21.3 7.565 24 12.255 24z"/>
+              <path fill="#FBBC05" d="M5.535 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62h-4.01a11.996 11.996 0 000 10.76l4.01-3.14z"/>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0 7.565 0 3.505 2.7 1.525 6.62l4.01 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            ดำเนินการต่อด้วย Google
+          </button>
+
+          <button type="button" id="guestQuickLoginBtn" class="btn btn-quiet w-full !min-h-[42px] text-sm border border-dashed border-slate-200 hover:border-sky-300">
+            เข้าใช้งานด่วนในคลิกเดียว (โหมดผู้เรียนทดลอง)
+          </button>
+        </div>
+
+        <div id="authDividerLine" class="flex items-center gap-3 text-xs text-slate-400">
+          <span class="flex-1 border-t border-slate-200"></span>หรือใช้อีเมล<span class="flex-1 border-t border-slate-200"></span>
+        </div>
+
+        <div id="authTabSwitcher" class="seg w-full">
+          <button type="button" data-auth-tab="login" class="js-auth-tab seg-btn is-active flex-1">เข้าสู่ระบบ</button>
+          <button type="button" data-auth-tab="register" class="js-auth-tab seg-btn flex-1">สมัครสมาชิกใหม่</button>
+        </div>
+
+        <div id="authErrorBox" class="hidden text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3.5 py-2.5" role="alert"></div>
+        <div id="authSuccessBox" class="hidden text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5" role="status"></div>
+
+        <!-- ฟอร์มเข้าสู่ระบบ / สมัครสมาชิกด้วยอีเมล -->
+        <form id="emailAuthForm" class="space-y-3" novalidate>
+          <div id="registerNameFieldWrap" class="hidden space-y-3">
+            <div>
+              <label for="authNameInput" class="block text-sm text-slate-700 mb-1">ชื่อที่ใช้แสดง</label>
+              <input type="text" id="authNameInput" maxlength="40" placeholder="เช่น น้องโลมา ม.6" class="input" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="authGradeSelect" class="block text-xs text-slate-600 mb-1">ระดับชั้น</label>
+                <select id="authGradeSelect" class="input text-sm">
+                  <option value="ม.ต้น (ม.1–3)">ม.ต้น (ม.1–3)</option>
+                  <option value="ม.4">ม.4</option>
+                  <option value="ม.5">ม.5</option>
+                  <option value="ม.6" selected>ม.6</option>
+                  <option value="เด็กซิ่ว / ทบทวน">เด็กซิ่ว / ทบทวน</option>
+                </select>
+              </div>
+              <div>
+                <label for="authTargetExamSelect" class="block text-xs text-slate-600 mb-1">เป้าหมายหลัก</label>
+                <select id="authTargetExamSelect" class="input text-sm">
+                  <option value="A-Level & TGAT/TPAT" selected>A-Level &amp; TGAT/TPAT</option>
+                  <option value="กสพท (แพทย์-ทันตะ-เภสัช)">กสพท (สายแพทย์)</option>
+                  <option value="สอวน. โอลิมปิกวิชาการ">สอวน. โอลิมปิก</option>
+                  <option value="IJSO วิทย์ ม.ต้น">IJSO ม.ต้น</option>
+                  <option value="SAT / IELTS อินเตอร์">SAT / IELTS</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="authEmailInput" class="block text-sm text-slate-700 mb-1">อีเมล</label>
+            <input type="email" id="authEmailInput" autocomplete="email" placeholder="name@example.com" class="input" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="authPasswordInput" class="block text-sm text-slate-700">รหัสผ่าน <span class="text-slate-400">(อย่างน้อย 6 ตัว)</span></label>
+              <button type="button" id="openForgotPasswordBtn" class="text-xs text-dolphin hover:underline cursor-pointer">ลืมรหัสผ่าน?</button>
+            </div>
+            <div class="relative">
+              <input type="password" id="authPasswordInput" autocomplete="current-password" placeholder="••••••••" class="input pr-16" />
+              <button type="button" id="togglePasswordVisBtn" aria-label="แสดงหรือซ่อนรหัสผ่าน"
+                class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md text-xs font-heading text-slate-500 hover:text-ink hover:bg-slate-100 transition cursor-pointer">
+                แสดง
+              </button>
+            </div>
+
+            <!-- ตัววัดความแข็งแกร่งรหัสผ่าน (แสดงเฉพาะแท็บสมัครสมาชิก) -->
+            <div id="passwordStrengthWrap" class="hidden mt-2 space-y-1">
+              <div class="grid grid-cols-4 gap-1.5 h-1.5">
+                <span data-pw-bar="1" class="rounded-full bg-slate-200 transition-colors"></span>
+                <span data-pw-bar="2" class="rounded-full bg-slate-200 transition-colors"></span>
+                <span data-pw-bar="3" class="rounded-full bg-slate-200 transition-colors"></span>
+                <span data-pw-bar="4" class="rounded-full bg-slate-200 transition-colors"></span>
+              </div>
+              <p id="passwordStrengthText" class="text-xs text-slate-500">ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร (ผสมตัวเลขหรือพิมพ์ใหญ่ยิ่งปลอดภัย)</p>
+            </div>
+          </div>
+
+          <!-- ยืนยันรหัสผ่าน (แสดงเฉพาะแท็บสมัครสมาชิก) -->
+          <div id="authConfirmPasswordWrap" class="hidden">
+            <label for="authConfirmPasswordInput" class="block text-sm text-slate-700 mb-1">ยืนยันรหัสผ่านอีกครั้ง</label>
+            <input type="password" id="authConfirmPasswordInput" autocomplete="new-password" placeholder="พิมพ์รหัสผ่านซ้ำอีกครั้ง" class="input" />
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-slate-600 select-none cursor-pointer pt-0.5">
+            <input type="checkbox" id="authRememberMe" checked class="w-4 h-4 rounded accent-[#0284C7]" />
+            <span>จดจำการเข้าสู่ระบบไว้ในเครื่องนี้</span>
+          </label>
+
+          <button type="submit" id="emailAuthSubmitBtn" class="btn btn-primary w-full !min-h-[48px]">เข้าสู่ระบบ</button>
+        </form>
+
+        <!-- ฟอร์มกู้คืนรหัสผ่าน (Forgot Password View) -->
+        <form id="forgotPasswordForm" class="hidden space-y-3" novalidate>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            กรอกอีเมลที่ใช้สมัครสมาชิก ระบบจะส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้ทางอีเมลของคุณ
+          </p>
+          <div>
+            <label for="resetEmailInput" class="block text-sm text-slate-700 mb-1">อีเมลของคุณ</label>
+            <input type="email" id="resetEmailInput" autocomplete="email" placeholder="name@example.com" class="input" />
+          </div>
+          <button type="submit" id="sendResetEmailBtn" class="btn btn-primary w-full !min-h-[48px]">ส่งลิงก์รีเซ็ตรหัสผ่าน</button>
+          <button type="button" id="backToLoginFromResetBtn" class="btn btn-quiet w-full text-sm">← กลับไปหน้าเข้าสู่ระบบ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ยืนยันส่งคำตอบ -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-xl border border-slate-200/80 shadow-xl p-6 space-y-3">
+      <h3 id="confirmModalTitle" class="font-heading text-lg font-semibold text-ink">ส่งคำตอบเลยไหม?</h3>
+      <p id="confirmModalMessage" class="text-[15px] text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-3">
+        <button type="button" id="cancelSubmitBtn" class="btn btn-ghost">กลับไปทำต่อ</button>
+        <button type="button" id="confirmSubmitBtn" class="btn btn-accent">ส่งคำตอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: อ่านสรุปออนไลน์ -->
+  <div id="bookPreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+    <div class="bg-white w-full sm:max-w-2xl rounded-t-2xl sm:rounded-xl border border-slate-200/80 shadow-xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-slate-100">
+        <div class="space-y-1 min-w-0">
+          <p class="text-xs text-slate-500"><span id="modalBookTypeBadge" class="text-dolphin"></span> • <span id="modalBookSubjectTag"></span></p>
+          <h3 id="modalBookTitle" class="font-heading text-xl font-semibold text-ink leading-snug"></h3>
+          <p id="modalBookMeta" class="text-sm text-slate-500"></p>
+        </div>
+        <button type="button" id="closeBookModalBtn" aria-label="ปิด" class="w-11 h-11 -mr-3 -mt-2 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 transition-all duration-150 shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="px-6 py-5 overflow-y-auto space-y-6">
+        <p id="modalBookDesc" class="text-[15px] text-slate-600 leading-relaxed"></p>
+        <div>
+          <h4 class="font-heading text-sm font-semibold text-ink mb-2">เนื้อหาในเล่ม</h4>
+          <ul id="modalBookChapters" class="divide-y divide-slate-100 text-sm text-slate-700"></ul>
+        </div>
+        <div>
+          <h4 class="font-heading text-sm font-semibold text-ink mb-2">ตัวอย่างสูตรและประเด็นสำคัญ</h4>
+          <div id="modalBookNotes" class="rounded-lg bg-[#F8FAFC] border border-slate-200/80 border-l-2 border-l-[#0284C7] p-4 space-y-2 text-sm text-ink"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="modalBookmarkBookBtn" class="btn btn-quiet text-sm">
+          <svg id="modalBookmarkBookIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+          <span id="modalBookmarkBookLabel">บันทึกชีทนี้</span>
+        </button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="modalDownloadPdfBtn" class="btn btn-ghost">ดาวน์โหลด PDF</button>
+          <button type="button" id="modalPracticeExamBtn" class="btn btn-primary">ฝึกทำข้อสอบวิชานี้</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: เปิดอ่านไฟล์ข้อสอบจริง PDF ในหน้าเว็บ (In-App Real Past-Paper PDF Reader) -->
+  <div id="pdfReaderModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="bg-white w-full max-w-5xl h-[92vh] rounded-xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-white">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span id="pdfModalCatBadge" class="badge badge-sky"></span>
+            <span id="pdfModalSize" class="text-xs text-slate-500 truncate"></span>
+          </div>
+          <h3 id="pdfModalTitle" class="font-heading text-sm sm:text-base font-semibold text-ink truncate mt-0.5"></h3>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="pdfModalBookmarkBtn" class="btn btn-quiet !min-h-[38px] text-xs">
+            <svg id="pdfModalBookmarkIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+            <span id="pdfModalBookmarkLabel">บันทึกไฟล์นี้</span>
+          </button>
+          <a id="pdfModalDownloadLink" href="#" download class="btn btn-ghost !min-h-[38px] !px-3 text-xs">ดาวน์โหลด</a>
+          <a id="pdfModalOpenNewTab" href="#" target="_blank" rel="noopener" class="btn btn-primary !min-h-[38px] !px-3 text-xs">เปิดแท็บเต็ม ↗</a>
+          <button type="button" id="closePdfModalBtn" aria-label="ปิดหน้าต่างอ่าน PDF" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+      <iframe id="pdfReaderFrame" title="ตัวอย่างไฟล์ข้อสอบ PDF" src="about:blank" class="w-full flex-1 bg-slate-100"></iframe>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       COMMUNITY CHAT: ปุ่มลอยมุมขวาล่าง + แผงแชทเรียลไทม์ (ซ่อนอัตโนมัติใน Zen Exam Mode)
+       ===================================================================== -->
+  <button
+    type="button"
+    id="chatFabBtn"
+    aria-expanded="false"
+    aria-controls="chatDrawer"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 min-h-[48px] pl-3.5 pr-4 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white font-heading text-sm font-medium shadow-lg transition-all duration-150 cursor-pointer"
+  >
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+    </span>
+    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-9 6l1.4-3.6A8.5 8.5 0 1112 20.5a8.7 8.7 0 01-3.8-.9L4 20z" />
+    </svg>
+    <span>ห้องแชท</span>
+    <span id="chatFabProvinceHint" class="hidden sm:inline text-xs px-2 py-0.5 rounded-full bg-white/15 text-sky-50">กรุงเทพมหานคร</span>
+    <span id="chatUnreadBadge" class="hidden px-1.5 py-0.5 rounded-full bg-[#FACC15] text-[#0F172A] text-xs font-bold leading-none">0</span>
+  </button>
+
+  <!-- ฉากหลังโปร่งบางเฉพาะจอมือถือ -->
+  <div id="chatBackdrop" class="hidden sm:hidden fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-[1px]"></div>
+
+  <!-- แผงห้องแชทเรียลไทม์ (Thailand National Room + Province Room via IP) -->
+  <aside
+    id="chatDrawer"
+    role="dialog"
+    aria-label="ห้องแชทพูดคุยและถามตอบโจทย์"
+    class="hidden fixed inset-x-0 bottom-0 top-14 sm:inset-auto sm:bottom-5 sm:right-5 z-50 sm:w-[410px] sm:h-[600px] sm:max-h-[calc(100vh-5.5rem)] bg-white sm:rounded-xl border-t sm:border border-slate-200/90 shadow-2xl flex flex-col overflow-hidden"
+  >
+    <!-- Header -->
+    <div class="px-4 pt-3.5 pb-3 border-b border-slate-200/80 bg-white space-y-2.5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <h3 class="font-heading text-base font-semibold text-ink truncate">แชทพูดคุย &amp; ถาม-ตอบโจทย์</h3>
+          </div>
+          <p id="chatRoomDescription" class="text-xs text-slate-500 mt-0.5 leading-snug">
+            พูดคุย แลกเปลี่ยนแนวข้อสอบ และหาเพื่อนอ่านหนังสือจากทั่วประเทศ
+          </p>
+        </div>
+        <button
+          type="button"
+          id="closeChatDrawerBtn"
+          aria-label="ปิดห้องแชท"
+          class="w-10 h-10 -mr-2 -mt-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 transition-all duration-150 shrink-0 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Room Switcher Tabs: แชทรวมทั้งประเทศ | แชทจังหวัด[ชื่อจังหวัด] -->
+      <div class="seg w-full" role="tablist" aria-label="เลือกห้องแชท">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-chat-tab="national"
+          class="js-chat-room-tab seg-btn is-active flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate"
+        >
+          แชทรวมทั้งประเทศ (Thailand)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-chat-tab="province"
+          class="js-chat-room-tab seg-btn flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate"
+        >
+          <span id="chatProvinceTabLabel">แชทจังหวัดกรุงเทพมหานคร</span>
+        </button>
+      </div>
+
+      <!-- Location Indicator Badge + 77 Thai Provinces Override Dropdown -->
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <div class="flex items-center gap-1.5 min-w-0 text-[11px] text-slate-500">
+          <svg class="w-3.5 h-3.5 text-dolphin shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span id="chatGeoStatusText" class="truncate">ตรวจพบพื้นที่จาก IP: กรุงเทพมหานคร</span>
+        </div>
+
+        <div class="shrink-0">
+          <label for="chatProvinceSelect" class="sr-only">เลือกเปลี่ยนจังหวัด</label>
+          <select
+            id="chatProvinceSelect"
+            title="เปลี่ยนจังหวัดด้วยตนเอง (ครบ 77 จังหวัด)"
+            class="h-7 pl-2 pr-6 rounded-md border border-slate-200 bg-[#F8FAFC] hover:border-sky-300 text-xs font-heading text-ink focus:outline-none focus:border-dolphin cursor-pointer"
+          ></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages Feed (Latest 50 messages) -->
+    <div id="chatMessagesList" class="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[#F8FAFC]" aria-live="polite"></div>
+
+    <!-- Bottom Composer / Auth Guard -->
+    <div class="p-3 border-t border-slate-200/80 bg-white">
+      <!-- Guest state: อ่านได้อย่างเดียว ต้องล็อกอินก่อนพิมพ์ -->
+      <div id="chatGuestPrompt" class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg bg-[#E0F2FE]/70 border border-[#0284C7]/25">
+        <span class="text-xs text-ink">อ่านข้อความได้อิสระ ล็อกอินเพื่อร่วมคุย</span>
+        <button type="button" id="chatGuestLoginBtn" class="btn btn-primary !min-h-[36px] !px-3 !text-xs shrink-0">
+          เข้าสู่ระบบเพื่อร่วมพูดคุยกับเพื่อนๆ
+        </button>
+      </div>
+
+      <!-- Logged-in composer -->
+      <form id="chatComposerForm" class="hidden space-y-1.5" novalidate>
+        <div id="chatQuickTags" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-chat-tag="#คณิต " class="px-2 py-0.5 rounded-full bg-surface border border-slate-200 hover:border-sky-300 text-[11px] font-heading text-slate-600 shrink-0 cursor-pointer">#คณิต</button>
+          <button type="button" data-chat-tag="#วิทย์ " class="px-2 py-0.5 rounded-full bg-surface border border-slate-200 hover:border-sky-300 text-[11px] font-heading text-slate-600 shrink-0 cursor-pointer">#วิทย์</button>
+          <button type="button" data-chat-tag="#สอวน " class="px-2 py-0.5 rounded-full bg-surface border border-slate-200 hover:border-sky-300 text-[11px] font-heading text-slate-600 shrink-0 cursor-pointer">#สอวน</button>
+          <button type="button" data-chat-tag="#A-Level " class="px-2 py-0.5 rounded-full bg-surface border border-slate-200 hover:border-sky-300 text-[11px] font-heading text-slate-600 shrink-0 cursor-pointer">#A-Level</button>
+          <button type="button" data-chat-tag="#หาเพื่อนติว " class="px-2 py-0.5 rounded-full bg-surface border border-slate-200 hover:border-sky-300 text-[11px] font-heading text-slate-600 shrink-0 cursor-pointer">#หาเพื่อนติว</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="chatMessageInput" class="sr-only">พิมพ์ข้อความแชท</label>
+          <input
+            type="text"
+            id="chatMessageInput"
+            maxlength="300"
+            autocomplete="off"
+            placeholder="ถามโจทย์ แชร์ทริค หรือทักทายเพื่อน ๆ…"
+            class="input !min-h-[42px] text-sm flex-1"
+          />
+          <button
+            type="submit"
+            id="chatSendBtn"
+            aria-label="ส่งข้อความ"
+            class="btn btn-primary !min-h-[42px] !px-3.5 shrink-0"
+          >
+            ส่ง
+          </button>
+        </div>
+        <div class="flex items-center justify-between px-0.5">
+          <span id="chatStatusHint" class="text-xs text-slate-400">กด Enter เพื่อส่งข้อความ</span>
+          <span id="chatCharCounter" class="text-[11px] text-slate-400 tabular-nums">0/300</span>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toasts (วางมุมขวาบนเพื่อไม่ให้ทับปุ่มและช่องพิมพ์แชทมุมขวาล่าง) -->
+  <div id="toastContainer" aria-live="polite" class="fixed top-20 right-4 left-4 sm:left-auto z-[70] flex flex-col items-end gap-2 pointer-events-none"></div>
+
+  <!-- FOOTER -->
+  <footer id="siteFooter" class="border-t border-slate-200/80 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-sm text-slate-500 text-center sm:text-left">
+      PunPlookLoma (ปันปลูกโลมา) • พัฒนาโดย: ดุลยปัญญ์ กรณฑ์แสง |
+      <a href="tel:0961491425" class="text-slate-600 hover:text-dolphin transition-colors duration-150">ติดต่อ: 096-149-1425</a>
+    </div>
+  </footer>
+
+  <!-- Scripts (ลำดับสำคัญ: ข้อมูล → utils → service → ฟีเจอร์ → app) -->
+  <script src="./js/examData.js"></script>
+  <script src="./js/booksData.js"></script>
+  <script src="./js/realArchiveData.js"></script>
+  <script src="./js/leaderboardData.js"></script>
+  <script src="./js/chatData.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/firebaseService.js"></script>
+  <script src="./js/notifications.js"></script>
+  <script src="./js/streak.js"></script>
+  <script src="./js/mistakeBank.js"></script>
+  <script src="./js/leaderboard.js"></script>
+  <script src="./js/chat.js"></script>
+  <script src="./js/realArchive.js"></script>
+  <script src="./js/flashcards.js"></script>
+  <script src="./js/studyToolkit.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
