@@ -211,9 +211,11 @@ function renderRealArchive() {
         <article class="exam-item">
           <div class="space-y-2">
             <div class="flex items-start justify-between gap-2">
-              <h3 class="font-heading text-[15px] sm:text-base font-semibold leading-snug break-words">
-                <span class="title-gradient">${escapeHtml(item.title)}</span>
-              </h3>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="badge badge-sky">${escapeHtml(item.catShort)}</span>
+                ${typeBadge}
+                <span class="text-slate-400">${formatFileSizeKB(item.sizeKB)}</span>
+              </div>
               <button type="button" data-archive-bookmark="${escapeHtml(item.id)}" aria-pressed="${saved}"
                 title="${saved ? 'นำออกจากรายการโปรด' : 'บันทึกไฟล์ข้อสอบนี้'}"
                 class="bookmark-btn ${saved ? 'is-saved' : ''} w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition cursor-pointer">
@@ -222,11 +224,9 @@ function renderRealArchive() {
                 </svg>
               </button>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <span class="badge badge-sky">${escapeHtml(item.catShort)}</span>
-              ${typeBadge}
-              <span class="text-slate-400">${formatFileSizeKB(item.sizeKB)}</span>
-            </div>
+            <h3 class="font-heading text-[15px] sm:text-base font-semibold text-ink leading-snug break-words">
+              ${escapeHtml(item.title)}
+            </h3>
             ${item.subFolder ? `<p class="text-xs text-slate-500 truncate" title="${escapeHtml(item.subFolder)}">${escapeHtml(item.subFolder)}</p>` : ''}
           </div>
 

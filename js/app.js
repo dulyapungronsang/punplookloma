@@ -12,6 +12,43 @@
  */
 
 // ---------------------------------------------------------------------------
+// Theme Controller (โหมดสว่าง / โหมดมืด)
+// ---------------------------------------------------------------------------
+function applyAppTheme(theme, announce = false) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('punplook_theme', next); } catch {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', next === 'dark' ? '#0B1120' : '#681F7A');
+
+  const isDark = next === 'dark';
+  document.querySelectorAll('.js-theme-icon').forEach((el) => {
+    el.textContent = isDark ? '☀️' : '🌙';
+  });
+  document.querySelectorAll('.js-theme-label').forEach((el) => {
+    el.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+  });
+  document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('title', isDark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด');
+  });
+  if (announce && typeof showToast === 'function') {
+    showToast(isDark ? 'เปลี่ยนเป็นโหมดมืดแล้ว (สบายตา)' : 'เปลี่ยนเป็นโหมดสว่างแล้ว', 'info');
+  }
+}
+
+function initThemeController() {
+  const current = document.documentElement.dataset.theme || 'light';
+  applyAppTheme(current, false);
+  document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      applyAppTheme(isDark ? 'light' : 'dark', true);
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
 // 1. Catalog config
 // ---------------------------------------------------------------------------
 const SUBJECT_CHIPS = [
@@ -333,21 +370,21 @@ function renderExamList() {
     <article class="exam-item group">
       <div class="space-y-2.5">
         <div class="flex items-start justify-between gap-2">
-          <h3 class="font-heading text-[17px] sm:text-lg font-semibold leading-snug flex flex-wrap items-center gap-2">
-            <span class="title-gradient">${escapeHtml(exam.title)}</span>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="badge badge-sky">${escapeHtml(exam.subject)}</span>
+            <span class="text-slate-500">${escapeHtml(EXAM_LEVEL_LABELS[exam.levelKey] || '')}</span>
             ${trendingBadge}
-          </h3>
+            ${masteryBadge}
+          </div>
           ${renderBookmarkButtonHtml(exam.id)}
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="badge badge-sky">${escapeHtml(exam.subject)}</span>
-          <span class="text-slate-500">${escapeHtml(EXAM_LEVEL_LABELS[exam.levelKey] || '')}</span>
-          ${masteryBadge}
-        </div>
+        <h3 class="font-heading text-[16px] sm:text-[17px] font-semibold text-ink leading-snug">
+          ${escapeHtml(exam.title)}
+        </h3>
 
         <p class="text-sm text-slate-600 leading-relaxed line-clamp-2">${escapeHtml(exam.description)}</p>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 pt-0.5">
           ${exam.questionIds.length} ข้อ • เวลา ${exam.timeLimitMinutes} นาที • ระดับ <span class="${difficultyTone(exam.difficultyKey)} font-medium">${escapeHtml(exam.difficulty)}</span>
         </p>
       </div>
@@ -2302,6 +2339,7 @@ function initEvents() {
 // ---------------------------------------------------------------------------
 // 14. Bootstrap
 // ---------------------------------------------------------------------------
+initThemeController();
 renderSubjectChips();
 renderExamList();
 renderResumeDraftBanner();
