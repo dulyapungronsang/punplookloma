@@ -78,6 +78,14 @@ const state = {
   pendingBookmarkLocks: new Set(),
   totalSeconds: 0,
   remainingSeconds: 0,
+  elapsedSeconds: 0,
+  timerMode: 'countdown', // 'countdown' | 'stopwatch'
+  solutionMode: 'after_submit', // 'after_submit' | 'instant'
+  checkedQuestions: new Set(), // questionIds checked in instant mode
+  questionTimeSpent: {}, // { [questionId]: seconds }
+  pendingSetupExamId: null,
+  setupTimerMode: 'countdown',
+  setupSolMode: 'after_submit',
   timerIntervalId: null,
 
   // Result solutions filter
@@ -354,14 +362,74 @@ function renderExamList() {
 // ---------------------------------------------------------------------------
 function startExam(examId) {
   const exam = MOCK_EXAMS.find((e) => e.id === examId) || MOCK_EXAMS[0];
+  openExamSetupModal(exam.id);
+}
+
+function openExamSetupModal(examId) {
+  const exam = MOCK_EXAMS.find((e) => e.id === examId) || MOCK_EXAMS[0];
+  if (!exam) return;
+  state.pendingSetupExamId = exam.id;
+  state.setupTimerMode = 'countdown';
+  state.setupSolMode = 'after_submit';
+
+  document.getElementById('examSetupTitle').textContent = exam.title;
+  document.getElementById('examSetupMeta').textContent =
+    `${exam.subject} • ${exam.questionIds.length} ข้อ • เวลามาตรฐาน ${exam.timeLimitMinutes} นาที`;
+
+  const customInput = document.getElementById('setupCustomMinutes');
+  if (customInput) customInput.value = String(exam.timeLimitMinutes);
+
+  syncExamSetupUI();
+  document.getElementById('examSetupModal')?.classList.remove('hidden');
+  document.getElementById('confirmStartExamBtn')?.focus();
+}
+
+function closeExamSetupModal() {
+  document.getElementById('examSetupModal')?.classList.add('hidden');
+}
+
+function syncExamSetupUI() {
+  const isCountdown = state.setupTimerMode === 'countdown';
+  document.getElementById('setupCountdownRow')?.classList.toggle('hidden', !isCountdown);
+  document.querySelectorAll('.js-setup-timer-mode').forEach((btn) => {
+    const active = btn.dataset.setupTimerMode === state.setupTimerMode;
+    btn.classList.toggle('btn-primary', active);
+    btn.classList.toggle('btn-ghost', !active);
+  });
+  document.querySelectorAll('.js-setup-sol-mode').forEach((btn) => {
+    const active = btn.dataset.setupSolMode === state.setupSolMode;
+    btn.classList.toggle('border-2', active);
+    btn.classList.toggle('border-[#681F7A]', active);
+    btn.classList.toggle('bg-[#F3ECFA]/60', active);
+    btn.classList.toggle('border-slate-200', !active);
+    btn.classList.toggle('bg-white', !active);
+  });
+}
+
+function confirmStartExamFromSetup() {
+  const exam = MOCK_EXAMS.find((e) => e.id === state.pendingSetupExamId) || MOCK_EXAMS[0];
+  if (!exam) return;
+  const customMins = Math.max(1, Math.min(300, Number(document.getElementById('setupCustomMinutes')?.value) || exam.timeLimitMinutes));
   const questions = exam.questionIds.map((qid) => QUESTION_BANK[qid]).filter(Boolean);
-  startExamSession(exam, questions);
+  closeExamSetupModal();
+  startExamSession(exam, questions, null, {
+    timerMode: state.setupTimerMode,
+    customMinutes: customMins,
+    solutionMode: state.setupSolMode,
+  });
 }
 
 /** เริ่มห้องสอบจากชุดข้อสอบใดก็ได้ (ใช้ทั้งชุดปกติ โหมดซ้อมข้อที่เคยผิด และการกู้คืนร่างเดิม) */
-function startExamSession(exam, questions, resumeDraft = null) {
+function startExamSession(exam, questions, resumeDraft = null, options = {}) {
   stopTimer();
   closeBookPreviewModal();
+
+  const chosenMinutes = Number(options.customMinutes) || exam.timeLimitMinutes || 15;
+  state.timerMode = resumeDraft?.timerMode || options.timerMode || 'countdown';
+  state.solutionMode = resumeDraft?.solutionMode || options.solutionMode || 'after_submit';
+  state.checkedQuestions = new Set();
+  state.questionTimeSpent = resumeDraft?.questionTimeSpent ? { ...resumeDraft.questionTimeSpent } : {};
+  state.elapsedSeconds = Number(resumeDraft?.elapsedSeconds) || 0;
 
   state.activeExam = exam;
   state.questions = questions;
@@ -372,12 +440,12 @@ function startExamSession(exam, questions, resumeDraft = null) {
   state.isExamPaused = false;
   state.isSubmittingExam = false;
   state.tabSwitchCount = 0;
-  state.totalSeconds = exam.timeLimitMinutes * 60;
+  state.totalSeconds = chosenMinutes * 60;
   state.remainingSeconds = resumeDraft?.remainingSeconds
     ? Math.min(state.totalSeconds, Math.max(5, Number(resumeDraft.remainingSeconds)))
     : state.totalSeconds;
-  state.warned2Min = state.remainingSeconds <= 120;
-  state.warned30Sec = state.remainingSeconds <= 30;
+  state.warned2Min = state.timerMode === 'stopwatch' || state.remainingSeconds <= 120;
+  state.warned30Sec = state.timerMode === 'stopwatch' || state.remainingSeconds <= 30;
 
   document.getElementById('examPausedOverlay')?.classList.add('hidden');
   document.getElementById('activeExamTitle').textContent = exam.title;
@@ -397,6 +465,23 @@ function startCountdownInterval() {
   stopTimer();
   state.timerIntervalId = setInterval(() => {
     if (state.isExamPaused) return;
+
+    // เก็บเวลาที่ใช้ในข้อปัจจุบันทุกวินาที
+    const activeQ = state.questions[state.currentIndex];
+    if (activeQ) {
+      state.questionTimeSpent[activeQ.id] = (state.questionTimeSpent[activeQ.id] || 0) + 1;
+      const qTimeEl = document.getElementById('questionTimeBadge');
+      if (qTimeEl) qTimeEl.textContent = `⏱ ${formatMMSS(state.questionTimeSpent[activeQ.id])}`;
+    }
+
+    state.elapsedSeconds += 1;
+
+    if (state.timerMode === 'stopwatch') {
+      updateTimerUI();
+      if (state.elapsedSeconds % 5 === 0) saveExamDraft();
+      return;
+    }
+
     state.remainingSeconds -= 1;
     updateTimerUI();
     if (state.remainingSeconds % 5 === 0) saveExamDraft();
@@ -452,9 +537,14 @@ function updateTimerUI() {
   const box = document.getElementById('timerBox');
   if (!display || !box) return;
 
+  box.classList.remove('timer-warn', 'timer-urgent');
+  if (state.timerMode === 'stopwatch') {
+    display.textContent = formatMMSS(state.elapsedSeconds);
+    return;
+  }
+
   display.textContent = formatMMSS(state.remainingSeconds);
   // เวลาปกติให้ดูสงบ ๆ ไม่เร่ง — เปลี่ยนเป็นโทนอุ่นเฉพาะช่วง 2 นาทีสุดท้าย
-  box.classList.remove('timer-warn', 'timer-urgent');
   if (state.remainingSeconds <= 30) box.classList.add('timer-urgent');
   else if (state.remainingSeconds <= 120) box.classList.add('timer-warn');
 }
@@ -498,6 +588,11 @@ function renderActiveQuestion() {
   document.getElementById('questionTopicText').textContent = q.topic || '';
   document.getElementById('questionPromptText').textContent = q.prompt;
 
+  const qTimeEl = document.getElementById('questionTimeBadge');
+  if (qTimeEl) qTimeEl.textContent = `⏱ ${formatMMSS(state.questionTimeSpent[q.id] || 0)}`;
+
+  const isRevealed = state.solutionMode === 'instant' && state.checkedQuestions.has(q.id);
+
   const flagBtn = document.getElementById('flagQuestionBtn');
   const flagLbl = document.getElementById('flagQuestionLabel');
   if (flagBtn && flagLbl) {
@@ -513,8 +608,13 @@ function renderActiveQuestion() {
   document.getElementById('choicesContainer').innerHTML = q.choices.map((c, i) => {
     const checked = selected === c.key;
     const isElim = eliminated.has(c.key) && !checked;
+    let revealCls = '';
+    if (isRevealed) {
+      if (c.key === q.correctKey) revealCls = '!border-emerald-400 !bg-emerald-50/70';
+      else if (checked) revealCls = '!border-rose-400 !bg-rose-50/70';
+    }
     return `
-      <div data-choice-row="${c.key}" class="choice-option ${checked ? 'is-selected' : ''} ${isElim ? 'is-eliminated' : ''} flex items-center gap-3 sm:gap-4 min-h-[56px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white">
+      <div data-choice-row="${c.key}" class="choice-option ${checked ? 'is-selected' : ''} ${isElim ? 'is-eliminated' : ''} ${revealCls} flex items-center gap-3 sm:gap-4 min-h-[56px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white">
         <label class="flex items-center gap-3.5 flex-1 min-w-0 cursor-pointer py-0.5">
           <input type="radio" name="activeQuestionChoice" value="${c.key}" ${checked ? 'checked' : ''} class="sr-only" />
           <span class="choice-key w-9 h-9 rounded-lg font-heading font-semibold text-sm flex items-center justify-center shrink-0">${c.key}</span>
@@ -530,10 +630,49 @@ function renderActiveQuestion() {
     `;
   }).join('');
 
+  // แสดงแถบตรวจคำตอบทันทีและกล่องเฉลยละเอียดเมื่ออยู่ในโหมดฝึกซ้อม (Instant Solution)
+  const checkBar = document.getElementById('instantCheckBar');
+  const solBox = document.getElementById('instantSolutionBox');
+  if (checkBar && solBox) {
+    const isInstant = state.solutionMode === 'instant';
+    checkBar.classList.toggle('hidden', !isInstant);
+    if (isInstant && isRevealed) {
+      const isRight = selected === q.correctKey;
+      const stepsHtml = (q.explanation || []).map((line) => `<p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(line)}</p>`).join('');
+      solBox.className = `mt-4 rounded-lg border p-4 sm:p-5 space-y-2 ${isRight ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}`;
+      solBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-heading text-sm font-semibold ${isRight ? 'text-emerald-800' : 'text-rose-800'}">
+            ${isRight ? '✓ ตอบถูกต้อง!' : `✕ ยังไม่ถูก (เฉลยคือข้อ ${escapeHtml(q.correctKey)})`}
+          </p>
+          <span class="text-xs text-slate-500">ใช้เวลา ${formatThaiDuration(state.questionTimeSpent[q.id] || 0)}</span>
+        </div>
+        <div class="space-y-1 pt-1 border-t border-slate-200/70">
+          <p class="font-heading text-xs font-semibold text-[#681F7A]">เฉลยละเอียดทีละขั้นตอน</p>
+          ${stepsHtml}
+        </div>
+      `;
+    } else {
+      solBox.classList.add('hidden');
+      solBox.innerHTML = '';
+    }
+  }
+
   document.getElementById('prevQuestionBtn').disabled = state.currentIndex === 0;
   document.getElementById('nextQuestionBtn').textContent =
     state.currentIndex === total - 1 ? 'ตรวจทานแล้วส่ง' : 'ข้อถัดไป';
   document.getElementById('clearAnswerBtn').classList.toggle('invisible', !selected);
+}
+
+function checkActiveQuestionNow() {
+  const q = state.questions[state.currentIndex];
+  if (!q) return;
+  if (!state.answers[q.id]) {
+    showToast('กรุณาเลือกคำตอบก่อนกดตรวจข้อนี้', 'warn');
+    return;
+  }
+  state.checkedQuestions.add(q.id);
+  renderActiveQuestion();
 }
 
 function selectAnswer(key) {
@@ -716,7 +855,9 @@ function finalizeExam() {
 
   const exam = state.activeExam;
   const s = scoreCurrentSession();
-  const spentSec = Math.max(1, state.totalSeconds - state.remainingSeconds);
+  const spentSec = state.timerMode === 'stopwatch'
+    ? Math.max(1, state.elapsedSeconds)
+    : Math.max(1, state.totalSeconds - state.remainingSeconds);
 
   let feedback = 'แม่นมาก พื้นฐานแน่นพร้อมลงสนามจริงแล้ว ลองชุดที่ยากขึ้นดูไหม';
   if (s.percent < 50) feedback = 'ไม่เป็นไรนะ ค่อย ๆ อ่านเฉลยด้านล่างทีละข้อ แล้วกลับมาลองใหม่ รอบหน้าดีขึ้นแน่นอน';
@@ -888,10 +1029,13 @@ function renderSolutions(questions, answers, { celebrateCorrect = false } = {}) 
       : '';
     const steps = (q.explanation || []).map((line) => `<p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(line)}</p>`).join('');
 
+    const qSec = state.questionTimeSpent[q.id] || 0;
+    const qTimeTag = qSec > 0 ? `<span class="text-xs text-slate-400 ml-2">⏱ ${formatThaiDuration(qSec)}</span>` : '';
+
     return `
       <article class="card p-5 sm:p-7 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="text-sm text-slate-500"><span class="font-heading font-semibold text-ink">ข้อ ${idx + 1}</span> • ${escapeHtml(q.subject)}${q.topic ? ` • ${escapeHtml(q.topic)}` : ''}</p>
+          <p class="text-sm text-slate-500"><span class="font-heading font-semibold text-ink">ข้อ ${idx + 1}</span> • ${escapeHtml(q.subject)}${q.topic ? ` • ${escapeHtml(q.topic)}` : ''}${qTimeTag}</p>
           ${status}
         </div>
         <p class="text-base text-ink leading-relaxed whitespace-pre-line">${escapeHtml(q.prompt)}</p>
@@ -1716,6 +1860,38 @@ function initEvents() {
   });
 
   // --- Exam player ---
+  document.getElementById('instantCheckBtn')?.addEventListener('click', checkActiveQuestionNow);
+
+  // --- Exam Setup Modal (Timer & Solution Mode) ---
+  document.getElementById('closeExamSetupBtn')?.addEventListener('click', closeExamSetupModal);
+  document.getElementById('cancelExamSetupBtn')?.addEventListener('click', closeExamSetupModal);
+  document.getElementById('examSetupModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'examSetupModal') closeExamSetupModal();
+  });
+  document.getElementById('confirmStartExamBtn')?.addEventListener('click', confirmStartExamFromSetup);
+  document.querySelectorAll('.js-setup-timer-mode').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.setupTimerMode = btn.dataset.setupTimerMode;
+      syncExamSetupUI();
+    });
+  });
+  document.querySelectorAll('.js-setup-sol-mode').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.setupSolMode = btn.dataset.setupSolMode;
+      syncExamSetupUI();
+    });
+  });
+  document.querySelectorAll('.js-setup-mins').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.js-setup-mins').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const exam = MOCK_EXAMS.find((x) => x.id === state.pendingSetupExamId);
+      const mins = btn.dataset.setupMins === 'default' ? (exam?.timeLimitMinutes || 15) : Number(btn.dataset.setupMins);
+      const inp = document.getElementById('setupCustomMinutes');
+      if (inp) inp.value = String(mins);
+    });
+  });
+
   document.getElementById('choicesContainer')?.addEventListener('change', (e) => {
     if (e.target.name === 'activeQuestionChoice') selectAnswer(e.target.value);
   });

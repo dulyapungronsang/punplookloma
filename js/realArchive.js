@@ -438,4 +438,207 @@ function initRealArchiveEvents() {
       handleToggleBookmark(buildArchiveBookmarkPayload(archiveState.activePdfItem));
     }
   });
+
+  // --- Built-in PDF Exam Timer & Digital OMR Answer Sheet + Auto-Grader ---
+  initPdfTimerAndOmrTools();
+}
+
+const pdfToolsState = {
+  totalSeconds: 60 * 60,
+  remainingSeconds: 60 * 60,
+  running: false,
+  intervalId: null,
+  questionCount: 30,
+  answers: {}, // { [num]: 'ก' | 'ข' | 'ค' | 'ง' | 'จ' }
+  gradedMap: null, // { [num]: { expected, isCorrect } }
+};
+
+const OMR_CHOICES = ['ก', 'ข', 'ค', 'ง', 'จ'];
+
+function normalizeAnswerToken(raw) {
+  const s = String(raw || '').trim().toUpperCase();
+  if (!s) return null;
+  if (s === 'ก' || s === 'A' || s === '1') return 'ก';
+  if (s === 'ข' || s === 'B' || s === '2') return 'ข';
+  if (s === 'ค' || s === 'C' || s === '3') return 'ค';
+  if (s === 'ง' || s === 'D' || s === '4') return 'ง';
+  if (s === 'จ' || s === 'E' || s === '5') return 'จ';
+  return null;
+}
+
+function updatePdfTimerDisplay() {
+  const el = document.getElementById('pdfTimerDisplay');
+  const btn = document.getElementById('pdfTimerToggleBtn');
+  if (el) {
+    const mins = Math.floor(pdfToolsState.remainingSeconds / 60);
+    const secs = pdfToolsState.remainingSeconds % 60;
+    el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    el.classList.toggle('text-rose-600', pdfToolsState.remainingSeconds <= 120);
+  }
+  if (btn) btn.textContent = pdfToolsState.running ? 'พักเวลา' : 'เริ่มจับเวลา';
+}
+
+function stopPdfTimer() {
+  if (pdfToolsState.intervalId) {
+    clearInterval(pdfToolsState.intervalId);
+    pdfToolsState.intervalId = null;
+  }
+  pdfToolsState.running = false;
+  updatePdfTimerDisplay();
+}
+
+function renderPdfOmrGrid() {
+  const grid = document.getElementById('pdfOmrGrid');
+  if (!grid) return;
+  const rows = [];
+  for (let i = 1; i <= pdfToolsState.questionCount; i++) {
+    const picked = pdfToolsState.answers[i] || null;
+    const grade = pdfToolsState.gradedMap?.[i] || null;
+    const rowBg = grade
+      ? (grade.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200')
+      : 'bg-white border-slate-200/80';
+
+    const btns = OMR_CHOICES.map((ch) => {
+      const isPicked = picked === ch;
+      let cls = 'border-slate-200 bg-white text-slate-600 hover:border-[#681F7A]';
+      if (grade && grade.expected === ch) {
+        cls = 'border-emerald-600 bg-emerald-600 text-white font-semibold';
+      } else if (isPicked && grade && !grade.isCorrect) {
+        cls = 'border-rose-500 bg-rose-500 text-white font-semibold';
+      } else if (isPicked) {
+        cls = 'border-[#681F7A] bg-[#681F7A] text-white font-semibold';
+      }
+      return `<button type="button" data-omr-q="${i}" data-omr-val="${ch}" class="w-8 h-7 rounded border text-xs font-heading transition cursor-pointer ${cls}">${ch}</button>`;
+    }).join('');
+
+    const keyHint = grade && !grade.isCorrect ? `<span class="text-[10px] font-heading font-semibold text-emerald-700 ml-1">(${grade.expected})</span>` : '';
+    rows.push(`
+      <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border ${rowBg}">
+        <span class="font-heading text-xs font-semibold text-slate-600 w-7 shrink-0">${i}.</span>
+        <div class="flex items-center gap-1">${btns}</div>
+        ${keyHint}
+      </div>
+    `);
+  }
+  grid.innerHTML = rows.join('');
+}
+
+function initPdfTimerAndOmrTools() {
+  renderPdfOmrGrid();
+  updatePdfTimerDisplay();
+
+  document.getElementById('pdfToggleToolsBtn')?.addEventListener('click', () => {
+    document.getElementById('pdfToolsPanel')?.classList.toggle('hidden');
+  });
+
+  document.querySelectorAll('.js-pdf-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopPdfTimer();
+      const mins = Number(btn.dataset.pdfPreset) || 60;
+      pdfToolsState.totalSeconds = mins * 60;
+      pdfToolsState.remainingSeconds = mins * 60;
+      document.querySelectorAll('.js-pdf-preset').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('border-[#681F7A]', active);
+        b.classList.toggle('bg-[#F3ECFA]', active);
+        b.classList.toggle('text-[#681F7A]', active);
+        b.classList.toggle('font-semibold', active);
+      });
+      updatePdfTimerDisplay();
+    });
+  });
+
+  document.getElementById('pdfTimerToggleBtn')?.addEventListener('click', () => {
+    if (pdfToolsState.running) {
+      stopPdfTimer();
+      return;
+    }
+    pdfToolsState.running = true;
+    updatePdfTimerDisplay();
+    pdfToolsState.intervalId = setInterval(() => {
+      if (pdfToolsState.remainingSeconds > 0) {
+        pdfToolsState.remainingSeconds -= 1;
+        updatePdfTimerDisplay();
+      } else {
+        stopPdfTimer();
+        if (typeof showToast === 'function') showToast('หมดเวลาทำข้อสอบ PDF แล้ว! กดวางเฉลยเพื่อตรวจคะแนนได้เลย', 'warn');
+      }
+    }, 1000);
+  });
+
+  document.getElementById('pdfTimerResetBtn')?.addEventListener('click', () => {
+    stopPdfTimer();
+    pdfToolsState.remainingSeconds = pdfToolsState.totalSeconds;
+    updatePdfTimerDisplay();
+  });
+
+  document.getElementById('pdfOmrCountSelect')?.addEventListener('change', (e) => {
+    pdfToolsState.questionCount = Number(e.target.value) || 30;
+    pdfToolsState.gradedMap = null;
+    renderPdfOmrGrid();
+  });
+
+  document.getElementById('pdfOmrGrid')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-omr-q]');
+    if (!btn) return;
+    const qNum = Number(btn.dataset.omrQ);
+    const val = btn.dataset.omrVal;
+    if (pdfToolsState.answers[qNum] === val) delete pdfToolsState.answers[qNum];
+    else pdfToolsState.answers[qNum] = val;
+    pdfToolsState.gradedMap = null;
+    renderPdfOmrGrid();
+  });
+
+  document.getElementById('pdfClearOmrBtn')?.addEventListener('click', () => {
+    pdfToolsState.answers = {};
+    pdfToolsState.gradedMap = null;
+    const resBox = document.getElementById('pdfGradeResultBox');
+    if (resBox) resBox.classList.add('hidden');
+    renderPdfOmrGrid();
+  });
+
+  document.getElementById('pdfGradeOmrBtn')?.addEventListener('click', () => {
+    const raw = document.getElementById('pdfAnswerKeyInput')?.value || '';
+    const tokens = raw
+      .split(/[\s,;|/]+/)
+      .map((t) => normalizeAnswerToken(t.replace(/^\d+[.):-]?/, '')))
+      .filter(Boolean);
+
+    const resBox = document.getElementById('pdfGradeResultBox');
+    if (!tokens.length) {
+      if (typeof showToast === 'function') showToast('กรุณาวางเฉลยคำตอบก่อน เช่น ก ข ค ง หรือ 1 2 3 4', 'warn');
+      return;
+    }
+
+    stopPdfTimer();
+    const total = Math.min(tokens.length, pdfToolsState.questionCount);
+    let correct = 0;
+    let wrong = 0;
+    let blank = 0;
+    const gradedMap = {};
+
+    for (let i = 1; i <= total; i++) {
+      const expected = tokens[i - 1];
+      const picked = pdfToolsState.answers[i] || null;
+      const isCorrect = picked === expected;
+      if (!picked) blank += 1;
+      else if (isCorrect) correct += 1;
+      else wrong += 1;
+      gradedMap[i] = { expected, isCorrect };
+    }
+
+    pdfToolsState.gradedMap = gradedMap;
+    renderPdfOmrGrid();
+
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    const spent = Math.max(0, pdfToolsState.totalSeconds - pdfToolsState.remainingSeconds);
+    if (resBox) {
+      resBox.className = 'rounded-lg p-3 text-xs border bg-emerald-50 border-emerald-200 text-emerald-950 space-y-1';
+      resBox.innerHTML = `
+        <p class="font-heading text-sm font-semibold">คะแนนที่ได้: ${correct}/${total} (${pct}%)</p>
+        <p>ถูก ${correct} • ผิด ${wrong} • ไม่ได้ตอบ ${blank}${spent > 0 ? ` • ใช้เวลา ${formatThaiDuration(spent)}` : ''}</p>
+        <p class="text-[11px] text-emerald-800">ช่องสีเขียว = เฉลยที่ถูก, ช่องสีแดง = คำตอบที่เลือกผิด</p>
+      `;
+    }
+  });
 }
