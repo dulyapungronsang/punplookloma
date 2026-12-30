@@ -19,7 +19,7 @@ function applyAppTheme(theme, announce = false) {
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem('punplook_theme_v2', next); } catch {}
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', next === 'dark' ? '#111827' : '#5b21b6');
+  if (meta) meta.setAttribute('content', next === 'dark' ? '#111827' : '#ffffff');
 
   const isDark = next === 'dark';
   document.querySelectorAll('.js-theme-set').forEach((btn) => {
@@ -176,7 +176,7 @@ function renderBookmarkButtonHtml(itemId) {
 }
 
 function isAnyModalOpen() {
-  return ['authModal', 'confirmModal', 'bookPreviewModal', 'pdfReaderModal', 'chatDrawer', 'examPausedOverlay'].some(
+  return ['authModal', 'confirmModal', 'bookPreviewModal', 'pdfReaderModal', 'examSetupModal', 'chatDrawer', 'examPausedOverlay'].some(
     (id) => !document.getElementById(id)?.classList.contains('hidden')
   );
 }
@@ -195,6 +195,7 @@ function saveExamDraft() {
         answers: state.answers,
         flaggedIds: [...state.flaggedQuestions],
         eliminatedChoices: state.eliminatedChoices,
+        totalSeconds: state.totalSeconds,
         remainingSeconds: state.remainingSeconds,
         elapsedSeconds: state.elapsedSeconds,
         timerMode: state.timerMode,
@@ -223,7 +224,7 @@ function readExamDraft() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed?.examId || !MOCK_EXAMS.some((e) => e.id === parsed.examId)) return null;
-    if (parsed.remainingSeconds <= 0) return null;
+    if (parsed.timerMode !== 'stopwatch' && parsed.remainingSeconds <= 0) return null;
     return parsed;
   } catch {
     return null;
@@ -240,7 +241,10 @@ function renderResumeDraftBanner() {
     return;
   }
   const ansCount = Object.keys(draft.answers || {}).length;
-  titleEl.textContent = `${draft.examTitle} (ตอบแล้ว ${ansCount} ข้อ • เหลือเวลา ${formatMMSS(draft.remainingSeconds)})`;
+  const timeText = draft.timerMode === 'stopwatch'
+    ? `จับเวลาไปแล้ว ${formatMMSS(draft.elapsedSeconds || 0)}`
+    : `เหลือเวลา ${formatMMSS(draft.remainingSeconds)}`;
+  titleEl.textContent = `${draft.examTitle} (ตอบแล้ว ${ansCount} ข้อ • ${timeText})`;
   banner.classList.remove('hidden');
 }
 
@@ -482,7 +486,9 @@ function startExamSession(exam, questions, resumeDraft = null, options = {}) {
   state.isExamPaused = false;
   state.isSubmittingExam = false;
   state.tabSwitchCount = 0;
-  state.totalSeconds = chosenMinutes * 60;
+  state.totalSeconds = Number(resumeDraft?.totalSeconds) > 0
+    ? Number(resumeDraft.totalSeconds)
+    : chosenMinutes * 60;
   state.remainingSeconds = resumeDraft?.remainingSeconds
     ? Math.min(state.totalSeconds, Math.max(5, Number(resumeDraft.remainingSeconds)))
     : state.totalSeconds;
@@ -1099,6 +1105,7 @@ function openHistoryReview(item) {
   state.activeExam = exam;
   state.questions = exam.questionIds.map((qid) => QUESTION_BANK[qid]).filter(Boolean);
   state.answers = { ...(item.answers || {}) };
+  state.questionTimeSpent = {};
 
   const s = scoreCurrentSession();
   renderResultSummary({
@@ -1967,6 +1974,7 @@ function initEvents() {
       renderActiveQuestion();
       renderQuestionNavigator();
       updateProgressUI();
+      saveExamDraft();
     }
   });
 
@@ -2016,6 +2024,10 @@ function initEvents() {
     if (!document.getElementById('authModal').classList.contains('hidden')) {
       state.pendingBookmarkItem = null;
       closeAuthModal();
+      return;
+    }
+    if (!document.getElementById('examSetupModal')?.classList.contains('hidden')) {
+      closeExamSetupModal();
       return;
     }
     document.getElementById('confirmModal').classList.add('hidden');
@@ -2096,6 +2108,7 @@ function initEvents() {
   document.getElementById('modalPracticeExamBtn')?.addEventListener('click', () => {
     const subj = state.activePreviewBook?.examFilterKey || 'all';
     closeBookPreviewModal();
+    if (typeof setCatalogMode === 'function') setCatalogMode('interactive');
     state.examSubjectFilter = subj;
     renderSubjectChips();
     renderExamList();

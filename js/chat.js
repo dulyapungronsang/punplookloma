@@ -294,7 +294,7 @@ function renderChatMessages(instantScroll = false) {
       if (isMine) {
         return `
           <div class="flex flex-col items-end gap-1">
-            <div class="max-w-[82%] px-3.5 py-2.5 bg-[#0284C7] text-white rounded-2xl rounded-br-sm text-sm leading-relaxed break-words whitespace-pre-wrap shadow-2xs">${escapeHtml(m.text)}</div>
+            <div class="max-w-[82%] px-3.5 py-2.5 bg-[#5b21b6] text-white rounded-2xl rounded-br-sm text-sm leading-relaxed break-words whitespace-pre-wrap shadow-sm">${escapeHtml(m.text)}</div>
             <span class="text-[11px] text-slate-400 pr-1">${escapeHtml(timeLabel)}</span>
           </div>
         `;
@@ -359,10 +359,10 @@ function toggleChatDrawer(forceOpen) {
     chatState.unreadCount = 0;
     updateChatUnreadBadges();
     document.getElementById('mobileMenu')?.classList.add('hidden');
-    syncChatAuthUI();
     updateChatProvinceUI();
     detectUserProvinceViaIP();
-    subscribeActiveChatRoom();
+    // syncChatAuthUI จะเรียก subscribeActiveChatRoom() ให้อัตโนมัติ (ไม่สมัครซ้ำ 2 รอบ)
+    syncChatAuthUI();
     setTimeout(() => document.getElementById('chatMessageInput')?.focus(), 80);
   }
   // คง listener เบา ๆ ไว้เพื่อคอยนับข้อความใหม่บนปุ่มห้องแชทขณะพับเก็บ

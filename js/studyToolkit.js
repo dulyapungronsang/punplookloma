@@ -271,6 +271,7 @@ function renderPomodoroUI() {
   if (navPill && navTime) {
     navTime.textContent = timeStr;
     navPill.classList.toggle('hidden', !toolkitState.pomoRunning);
+    navPill.classList.toggle('inline-flex', toolkitState.pomoRunning);
   }
 
   document.querySelectorAll('.js-pomo-preset').forEach((btn) => {

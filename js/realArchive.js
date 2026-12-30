@@ -74,8 +74,9 @@ function buildArchiveBookmarkPayload(item) {
     itemType: 'pdf',
     title: item.title,
     subject: item.catShort,
-    gradeLevel: item.isSolution ? 'ไฟล์ข้อสอบ + เฉลย' : `ไฟล์ ${item.ext.toUpperCase()}`,
-    relPath: item.relPath,
+    gradeLevel: item.isSolution ? 'ไฟล์ข้อสอบ + เฉลย' : `ไฟล์ ${String(item.ext || 'pdf').toUpperCase()}`,
+    relPath: item.relPath || '',
+    onlineUrl: item.onlineUrl || '',
   };
 }
 
@@ -105,13 +106,25 @@ function setCatalogMode(mode) {
 
   const searchInput = document.getElementById('landingSearchInput');
   if (searchInput) {
-    if (isArchive) {
+    const archNotice = document.getElementById('realArchiveOnlineNotice');
+  if (archNotice) {
+    archNotice.classList.toggle('hidden', !(isArchive && isHostedOnline()));
+    archNotice.classList.toggle('flex', isArchive && isHostedOnline());
+  }
+
+  if (isArchive) {
       searchInput.placeholder = 'ค้นหาในข้อสอบจริง 3,505 ไฟล์ เช่น สอวน ฟิสิกส์ 2566, TPAT1, A-Level, BMAT, SAT…';
     } else if (isPhysics20) {
       searchInput.placeholder = 'ค้นหาบทฟิสิกส์ ม.ปลาย เช่น การเคลื่อนที่แนวตรง, ไฟฟ้าสถิต, คลื่น, อะตอม, โกเอก…';
     } else {
       searchInput.placeholder = 'พิมพ์ชื่อวิชาหรือหัวข้อที่ต้องการค้นหา เช่น ฟิสิกส์, เคมี, ดาราศาสตร์, สอวน.';
     }
+  }
+
+  const archNotice = document.getElementById('realArchiveOnlineNotice');
+  if (archNotice) {
+    archNotice.classList.toggle('hidden', !(isArchive && isHostedOnline()));
+    archNotice.classList.toggle('flex', isArchive && isHostedOnline());
   }
 
   if (isArchive) {
@@ -237,11 +250,9 @@ function renderRealArchive() {
           </div>
 
           <div class="flex items-center gap-2 pt-1">
-            ${
-              item.ext === 'pdf'
-                ? `<button type="button" data-open-pdf="${escapeHtml(item.id)}" class="posn-download-button">ดาวน์โหลด / เปิดอ่าน</button>`
-                : `<a href="${escapeHtml(item.url)}" download class="posn-download-button">ดาวน์โหลด ZIP</a>`
-            }
+            <button type="button" data-open-pdf="${escapeHtml(item.id)}" class="posn-download-button">${
+              item.ext === 'pdf' ? 'ดาวน์โหลด / เปิดอ่าน' : 'ดาวน์โหลด ZIP'
+            }</button>
           </div>
         </article>
       `;
@@ -275,20 +286,124 @@ function renderArchivePagination(container, current, total) {
   container.innerHTML = html;
 }
 
-function openRealPdfModal(itemOrId) {
+function getOfficialPortalLinksForCategory(topCatOrShort) {
+  const s = String(topCatOrShort || '');
+  const links = [];
+  if (s.includes('สอวน') || s.includes('POSN') || s.includes('IJSO')) {
+    links.push({ label: 'เปิดคลังข้อสอบ สอวน. ทางการ', url: 'https://www.posn.or.th/examination/' });
+  }
+  if (s.includes('A-Level') || s.includes('9วิชา') || s.includes('TGAT') || s.includes('TPAT') || s.includes('TCAS')) {
+    links.push({ label: 'เปิด MyTCAS ทางการ', url: 'https://www.mytcas.com/' });
+  }
+  if (s.includes('NETSAT')) {
+    links.push({ label: 'เปิด NETSAT มข. ทางการ', url: 'https://netsat.kku.ac.th/' });
+  }
+  if (s.includes('SAT')) {
+    links.push({ label: 'Digital SAT Practice (College Board)', url: 'https://satsuite.collegeboard.org/sat/practice/paper-practice-tests' });
+  }
+  if (s.includes('AP')) {
+    links.push({ label: 'AP Central Past FRQs (College Board)', url: 'https://apcentral.collegeboard.org/free-response-questions' });
+  }
+  if (s.includes('UCAT')) {
+    links.push({ label: 'Official UCAT Practice Tests', url: 'https://www.ucat.ac.uk/prepare/practice-tests-and-question-banks/' });
+  }
+  if (s.includes('MCAT')) {
+    links.push({ label: 'Official AAMC MCAT Practice', url: 'https://students-residents.aamc.org/prepare-mcat-exam/free-planning-and-study-resources' });
+  }
+  links.push({ label: 'ไปฟิสิกส์ 20 บท (168 ไฟล์ออนไลน์)', action: 'physics20' });
+  return links;
+}
+
+function showPdfFallbackView(messageHtml, links = []) {
+  const frame = document.getElementById('pdfReaderFrame');
+  const fb = document.getElementById('pdfLocalOnlyFallback');
+  const desc = document.getElementById('pdfFallbackDesc');
+  const linksWrap = document.getElementById('pdfFallbackLinks');
+  frame?.classList.add('hidden');
+  if (frame) frame.src = 'about:blank';
+  fb?.classList.remove('hidden');
+  if (desc) desc.innerHTML = messageHtml;
+  if (linksWrap) {
+    linksWrap.innerHTML = links.map((l) => (
+      l.action === 'physics20'
+        ? `<button type="button" data-fb-jump-p20 class="btn btn-accent !min-h-[38px] !px-4 text-xs">${escapeHtml(l.label)}</button>`
+        : `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="btn btn-primary !min-h-[38px] !px-4 text-xs">${escapeHtml(l.label)} ↗</a>`
+    )).join('');
+    linksWrap.querySelector('[data-fb-jump-p20]')?.addEventListener('click', () => {
+      closeRealPdfModal();
+      setCatalogMode('physics20');
+      document.getElementById('examListSection')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+}
+
+function hidePdfFallbackView() {
+  document.getElementById('pdfLocalOnlyFallback')?.classList.add('hidden');
+  document.getElementById('pdfReaderFrame')?.classList.remove('hidden');
+}
+
+function findPhysics20ByBookmark(saved) {
+  if (!saved || typeof PHYSICS_20_CHAPTERS === 'undefined') return null;
+  for (const ch of PHYSICS_20_CHAPTERS) {
+    for (const kind of ['summary', 'exam']) {
+      const arr = kind === 'summary' ? ch.summaries : ch.exams;
+      const idx = arr.findIndex((f) =>
+        (saved.relPath && f.relPath === saved.relPath) ||
+        `p20_${ch.ch}_${kind}_${f.fileName}` === saved.itemId
+      );
+      if (idx >= 0) return { ch, kind, idx, file: arr[idx] };
+    }
+  }
+  return null;
+}
+
+async function openRealPdfModal(itemOrId) {
   const all = ensureArchiveUnpacked();
   let item = typeof itemOrId === 'object' ? itemOrId : all.find((x) => x.id === itemOrId);
 
-  // รองรับกรณีเปิดจากหน้า Bookmarks โดยค้นหาจาก relPath หรือ itemId
+  // รองรับกรณีเปิดจากหน้า Bookmarks (ทั้งไฟล์คลัง 3,505 ไฟล์ และฟิสิกส์ 20 บท)
   if (!item && typeof itemOrId === 'string') {
     const saved = state.bookmarksMap.get(itemOrId);
-    if (saved?.relPath) {
-      item = all.find((x) => x.relPath === saved.relPath);
+    if (saved) {
+      const p20Hit = findPhysics20ByBookmark(saved);
+      if (p20Hit) {
+        openPhysics20PdfDirect(p20Hit.ch, p20Hit.kind, p20Hit.file);
+        return;
+      }
+      if (saved.relPath) {
+        item = all.find((x) => x.relPath === saved.relPath);
+      }
+      if (!item && saved.onlineUrl) {
+        openPhysics20PdfDirect(
+          { ch: 0, book: saved.subject || 'ฟิสิกส์' },
+          'summary',
+          { fileName: saved.title + '.pdf', title: saved.title, relPath: saved.relPath || '', onlineUrl: saved.onlineUrl, source: 'Bookmark', sizeKB: 0 }
+        );
+        return;
+      }
     }
   }
-  if (!item) return;
+  if (!item) {
+    if (typeof showToast === 'function') showToast('ไม่พบไฟล์ PDF รายการนี้ในคลัง', 'warn');
+    return;
+  }
 
   if (item.ext !== 'pdf') {
+    if (isHostedOnline()) {
+      archiveState.activePdfItem = item;
+      document.getElementById('pdfModalCatBadge').textContent = item.catShort;
+      document.getElementById('pdfModalTitle').textContent = item.title;
+      document.getElementById('pdfModalSize').textContent = `${formatFileSizeKB(item.sizeKB)} • ${item.subFolder || 'คลังข้อสอบในเครื่อง'}`;
+      document.getElementById('pdfModalOpenNewTab')?.classList.add('hidden');
+      document.getElementById('pdfModalDownloadLink')?.classList.add('hidden');
+      syncPdfModalBookmarkUI();
+      document.getElementById('pdfReaderModal')?.classList.remove('hidden');
+      showPdfFallbackView(
+        `ไฟล์ <strong>${escapeHtml(item.title)}</strong> (${item.ext.toUpperCase()}) อยู่ในคลังออฟไลน์บนเครื่อง (<code>${escapeHtml(item.relPath)}</code>) จึงไม่สามารถดาวน์โหลดจาก GitHub Pages ได้โดยตรง — เปิดได้จากโฟลเดอร์ <code>c:\\Users\\Apple\\Desktop\\exam\\</code> หรือเข้าแหล่งทางการด้านล่างครับ`,
+        getOfficialPortalLinksForCategory(item.topCat || item.catShort)
+      );
+      return;
+    }
     window.open(item.url, '_blank', 'noopener');
     return;
   }
@@ -298,26 +413,56 @@ function openRealPdfModal(itemOrId) {
   document.getElementById('pdfModalTitle').textContent = item.title;
   document.getElementById('pdfModalSize').textContent = `${formatFileSizeKB(item.sizeKB)} • ${item.subFolder || 'คลังข้อสอบในเครื่อง'}`;
 
-  const frame = document.getElementById('pdfReaderFrame');
-  if (frame) frame.src = item.url;
-
   const newTabLink = document.getElementById('pdfModalOpenNewTab');
-  if (newTabLink) newTabLink.href = item.url;
-
   const dlLink = document.getElementById('pdfModalDownloadLink');
+  syncPdfModalBookmarkUI();
+  document.getElementById('pdfReaderModal')?.classList.remove('hidden');
+
+  const showOfflineUnavailable = () => {
+    if (newTabLink) newTabLink.classList.add('hidden');
+    if (dlLink) dlLink.classList.add('hidden');
+    showPdfFallbackView(
+      `ไฟล์ <strong>${escapeHtml(item.title)}</strong> อยู่ในโฟลเดอร์คลังออฟไลน์บนเครื่อง (<code>${escapeHtml(item.relPath)}</code>) ซึ่งไม่ได้อัปโหลดขึ้น GitHub Pages เพราะขนาดรวม 7.62 GB — เปิดอ่านได้โดยรันจากโฟลเดอร์ <code>c:\\Users\\Apple\\Desktop\\exam\\</code> หรือคลิกเปิดแหล่งข้อสอบทางการด้านล่างครับ`,
+      getOfficialPortalLinksForCategory(item.topCat || item.catShort)
+    );
+  };
+
+  if (isHostedOnline()) {
+    showOfflineUnavailable();
+    return;
+  }
+
+  // บน localhost ตรวจสอบก่อนว่าเซิร์ฟเวอร์เปิดที่โฟลเดอร์ exam (มี ../) หรือไม่
+  try {
+    const probe = await fetch(item.url, { method: 'HEAD' });
+    if (!probe.ok) {
+      showOfflineUnavailable();
+      return;
+    }
+  } catch {
+    // file:// protocol หรือบล็อก HEAD — ลองโหลด iframe ตรง
+  }
+
+  hidePdfFallbackView();
+  if (newTabLink) {
+    newTabLink.classList.remove('hidden');
+    newTabLink.href = item.url;
+  }
   if (dlLink) {
+    dlLink.classList.remove('hidden');
     dlLink.href = item.url;
     dlLink.setAttribute('download', item.fileName);
   }
-
-  syncPdfModalBookmarkUI();
-  document.getElementById('pdfReaderModal')?.classList.remove('hidden');
+  const frame = document.getElementById('pdfReaderFrame');
+  if (frame) frame.src = item.url;
 }
 
 function closeRealPdfModal() {
   const modal = document.getElementById('pdfReaderModal');
   if (!modal || modal.classList.contains('hidden')) return;
+  stopPdfTimer();
   modal.classList.add('hidden');
+  hidePdfFallbackView();
   const frame = document.getElementById('pdfReaderFrame');
   if (frame) frame.src = 'about:blank';
 }
@@ -342,6 +487,11 @@ function initRealArchiveEvents() {
 
   document.getElementById('jumpToArchiveVaultBtn')?.addEventListener('click', () => {
     setCatalogMode('archive');
+    document.getElementById('examListSection')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('archiveNoticeGoPhysicsBtn')?.addEventListener('click', () => {
+    setCatalogMode('physics20');
     document.getElementById('examListSection')?.scrollIntoView({ behavior: 'smooth' });
   });
 
@@ -499,13 +649,13 @@ function isHostedOnline() {
   return Boolean(h && h !== 'localhost' && h !== '127.0.0.1' && !h.startsWith('192.168.'));
 }
 
-function getPhysicsPdfUrls(fileObj) {
-  const localUrl = encodeRelativeFileUrl(fileObj.relPath);
+function getPhysicsPdfUrls(fileObj, forceOnline = false) {
+  const localUrl = encodeRelativeFileUrl(fileObj.relPath || '');
   const online = fileObj.onlineUrl || localUrl;
-  if (!isHostedOnline()) {
-    return { viewUrl: localUrl, downloadUrl: localUrl, openUrl: localUrl };
+  if (!forceOnline && !isHostedOnline()) {
+    return { viewUrl: localUrl, downloadUrl: localUrl, openUrl: localUrl, isOnline: false };
   }
-  // เมื่อเปิดบน GitHub Pages ให้ใช้ลิงก์ออนไลน์ที่ฝังอ่านได้จริงใน iframe + ดาวน์โหลดตรงได้
+  // เมื่อเปิดบน GitHub Pages หรือไม่พบไฟล์โลคอล ให้ใช้ลิงก์ออนไลน์ที่ฝังอ่านได้จริงใน iframe + ดาวน์โหลดตรงได้
   const driveMatch = online.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (driveMatch) {
     const id = driveMatch[1];
@@ -513,6 +663,7 @@ function getPhysicsPdfUrls(fileObj) {
       viewUrl: `https://drive.google.com/file/d/${id}/preview`,
       downloadUrl: `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`,
       openUrl: online,
+      isOnline: true,
     };
   }
   const cleanDirect = online.replace(/\?dl=1$/, '?dl=0');
@@ -523,6 +674,7 @@ function getPhysicsPdfUrls(fileObj) {
       : `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(online)}`,
     downloadUrl: dlDirect,
     openUrl: cleanDirect,
+    isOnline: true,
   };
 }
 
@@ -625,6 +777,53 @@ function renderPhysics20View() {
   emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
 }
 
+async function openPhysics20PdfDirect(ch, kind, f) {
+  let urls = getPhysicsPdfUrls(f, isHostedOnline());
+  if (!isHostedOnline() && f.relPath && f.onlineUrl) {
+    try {
+      const probe = await fetch(urls.viewUrl, { method: 'HEAD' });
+      if (!probe.ok) urls = getPhysicsPdfUrls(f, true);
+    } catch {
+      // keep local URL (e.g. file://)
+    }
+  }
+
+  hidePdfFallbackView();
+  archiveState.activePdfItem = {
+    id: `p20_${ch.ch}_${kind}_${f.fileName}`,
+    relPath: f.relPath || '',
+    onlineUrl: f.onlineUrl || '',
+    title: f.title,
+    catShort: ch.book,
+    ext: 'pdf',
+    sizeKB: f.sizeKB || 0,
+    isSolution: kind === 'exam',
+  };
+
+  document.getElementById('pdfModalCatBadge').textContent = `${ch.book} • ${kind === 'summary' ? 'สรุปเนื้อหา' : 'ข้อสอบและเฉลย'}`;
+  document.getElementById('pdfModalTitle').textContent = f.title;
+  document.getElementById('pdfModalSize').textContent = `${formatFileSizeKB(f.sizeKB)} • ${f.source}${urls.isOnline ? ' (ออนไลน์)' : ' (ออฟไลน์)'}`;
+
+  const frame = document.getElementById('pdfReaderFrame');
+  if (frame) frame.src = urls.viewUrl;
+
+  const newTabLink = document.getElementById('pdfModalOpenNewTab');
+  if (newTabLink) {
+    newTabLink.classList.remove('hidden');
+    newTabLink.href = urls.openUrl;
+  }
+
+  const dlLink = document.getElementById('pdfModalDownloadLink');
+  if (dlLink) {
+    dlLink.classList.remove('hidden');
+    dlLink.href = urls.downloadUrl;
+    dlLink.setAttribute('download', f.fileName);
+  }
+
+  syncPdfModalBookmarkUI();
+  document.getElementById('pdfReaderModal')?.classList.remove('hidden');
+}
+
 function openPhysics20Pdf(chNum, kind, idx) {
   if (typeof PHYSICS_20_CHAPTERS === 'undefined') return;
   const ch = PHYSICS_20_CHAPTERS.find((c) => c.ch === Number(chNum));
@@ -635,36 +834,7 @@ function openPhysics20Pdf(chNum, kind, idx) {
   const filteredArr = srcArr.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
   const f = filteredArr[Number(idx)];
   if (!f) return;
-
-  const urls = getPhysicsPdfUrls(f);
-  archiveState.activePdfItem = {
-    id: `p20_${chNum}_${kind}_${f.fileName}`,
-    relPath: f.relPath,
-    title: f.title,
-    catShort: ch.book,
-    ext: 'pdf',
-    sizeKB: f.sizeKB,
-    isSolution: kind === 'exam',
-  };
-
-  document.getElementById('pdfModalCatBadge').textContent = `${ch.book} • ${kind === 'summary' ? 'สรุปเนื้อหา' : 'ข้อสอบและเฉลย'}`;
-  document.getElementById('pdfModalTitle').textContent = f.title;
-  document.getElementById('pdfModalSize').textContent = `${formatFileSizeKB(f.sizeKB)} • ${f.source}`;
-
-  const frame = document.getElementById('pdfReaderFrame');
-  if (frame) frame.src = urls.viewUrl;
-
-  const newTabLink = document.getElementById('pdfModalOpenNewTab');
-  if (newTabLink) newTabLink.href = urls.openUrl;
-
-  const dlLink = document.getElementById('pdfModalDownloadLink');
-  if (dlLink) {
-    dlLink.href = urls.downloadUrl;
-    dlLink.setAttribute('download', f.fileName);
-  }
-
-  syncPdfModalBookmarkUI();
-  document.getElementById('pdfReaderModal')?.classList.remove('hidden');
+  openPhysics20PdfDirect(ch, kind, f);
 }
 
 function initPhysics20Events() {
@@ -757,11 +927,11 @@ function renderPdfOmrGrid() {
       const isPicked = picked === ch;
       let cls = 'border-slate-200 bg-white text-slate-600 hover:border-[#681F7A]';
       if (grade && grade.expected === ch) {
-        cls = 'border-emerald-600 bg-emerald-600 text-white font-semibold';
+        cls = '!border-emerald-600 !bg-emerald-600 !text-white font-semibold';
       } else if (isPicked && grade && !grade.isCorrect) {
-        cls = 'border-rose-500 bg-rose-500 text-white font-semibold';
+        cls = '!border-rose-500 !bg-rose-500 !text-white font-semibold';
       } else if (isPicked) {
-        cls = 'border-[#681F7A] bg-[#681F7A] text-white font-semibold';
+        cls = '!border-[#5b21b6] !bg-[#5b21b6] !text-white font-semibold';
       }
       return `<button type="button" data-omr-q="${i}" data-omr-val="${ch}" class="w-8 h-7 rounded border text-xs font-heading transition cursor-pointer ${cls}">${ch}</button>`;
     }).join('');

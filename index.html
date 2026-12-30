@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#681F7A" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="apple-touch-icon" href="./assets/logo.png" />
   <title>PunPlookLoma ปันปลูกโลมา — คลังข้อสอบและสนามซ้อมทำโจทย์</title>
@@ -87,10 +87,14 @@
       }
       .seg-btn:hover { color: var(--text-main); }
       .seg-btn.is-active { background: var(--bg-card); color: var(--primary-text); font-weight: 600; box-shadow: var(--shadow-card); }
-      .posn-hero-band .seg { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); }
-      .posn-hero-band .seg-btn { color: rgba(255, 255, 255, 0.9); }
-      .posn-hero-band .seg-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
-      .posn-hero-band .seg-btn.is-active { background: #ffffff; color: #4c1d95; }
+      .posn-hero-band .seg { background: var(--bg-subtle); border-color: var(--border-main); }
+      .posn-hero-band .seg-btn { color: var(--text-muted); }
+      .posn-hero-band .seg-btn:hover { color: var(--text-main); background: var(--bg-card); }
+      .posn-hero-band .seg-btn.is-active { background: var(--primary); color: #ffffff; box-shadow: 0 2px 6px rgba(91, 33, 182, 0.22); }
+      html[data-theme="dark"] .posn-hero-band .seg { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); }
+      html[data-theme="dark"] .posn-hero-band .seg-btn { color: rgba(255, 255, 255, 0.88); }
+      html[data-theme="dark"] .posn-hero-band .seg-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+      html[data-theme="dark"] .posn-hero-band .seg-btn.is-active { background: #ffffff; color: #4c1d95; }
 
       .tab-underline {
         display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; margin-bottom: -1px;
@@ -114,7 +118,7 @@
       .streak-pill {
         display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; padding: 0 0.75rem;
         border-radius: 9999px; background: var(--primary-soft); color: var(--primary-text); cursor: pointer;
-        font-family: 'Prompt', sans-serif; font-size: 0.875rem; font-weight: 600; transition: all 150ms ease;
+        font-family: 'Prompt', sans-serif; font-size: 0.875rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; transition: all 150ms ease;
       }
       .streak-pill.is-goal-met { background: #facc15; color: #0f172a; }
     }
@@ -127,7 +131,7 @@
         var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#111827' : '#5b21b6');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#111827' : '#ffffff');
       } catch (e) {
         document.documentElement.dataset.theme = 'light';
       }
@@ -145,59 +149,59 @@
        NAVBAR — โลโก้ซ้าย • ลิงก์หลัก 4 อันตรงกลาง • Streak + โปรไฟล์ขวา
        ===================================================================== -->
   <header id="mainNavbar" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center justify-between h-16 gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
 
-        <a href="#" id="brandHomeLink" class="flex items-center gap-2.5 shrink-0" aria-label="PunPlookLoma ปันปลูกโลมา หน้าแรก">
-          <img src="./assets/logo.png" alt="โลโก้ PunPlookLoma ปันปลูกโลมา" class="w-9 h-9 rounded-lg object-cover shadow-sm" />
+        <a href="#" id="brandHomeLink" class="flex items-center gap-2 shrink-0 whitespace-nowrap" aria-label="PunPlookLoma ปันปลูกโลมา หน้าแรก">
+          <img src="./assets/logo.png" alt="โลโก้ PunPlookLoma ปันปลูกโลมา" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-cover shadow-sm shrink-0" />
           <span class="leading-tight">
-            <span class="block font-heading text-[16px] sm:text-[17px] font-semibold tracking-tight text-ink">PunPlook<span class="text-dolphin">Loma</span></span>
-            <span class="block font-heading text-[11px] font-medium text-slate-500 -mt-0.5">ปันปลูกโลมา</span>
+            <span class="block font-heading text-[15px] sm:text-[17px] font-semibold tracking-tight text-ink">PunPlook<span class="text-dolphin">Loma</span></span>
+            <span class="block font-heading text-[10px] sm:text-[11px] font-medium text-slate-500 -mt-0.5">ปันปลูกโลมา</span>
           </span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 font-heading text-[15px]" aria-label="เมนูหลัก">
-          <a href="#" data-nav="exams" class="js-nav-link nav-link is-active">คลังข้อสอบ</a>
-          <a href="#" data-nav="books" class="js-nav-link nav-link">สรุป ม.ปลาย</a>
-          <a href="#" data-nav="leaderboard" class="js-nav-link nav-link inline-flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <nav class="hidden md:flex items-center gap-4 lg:gap-6 font-heading text-sm lg:text-[15px] shrink-0" aria-label="เมนูหลัก">
+          <a href="#" data-nav="exams" class="js-nav-link nav-link is-active whitespace-nowrap">คลังข้อสอบ</a>
+          <a href="#" data-nav="books" class="js-nav-link nav-link whitespace-nowrap">สรุป ม.ปลาย</a>
+          <a href="#" data-nav="leaderboard" class="js-nav-link nav-link inline-flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 01-10 0V4zm10 1h2.5a1.5 1.5 0 011.5 1.5V7a3 3 0 01-3 3h-1M7 5H4.5A1.5 1.5 0 003 6.5V7a3 3 0 003 3h1" />
             </svg>
             อันดับคนขยัน
           </a>
-          <a href="#" data-nav="about" class="js-nav-link nav-link">เกี่ยวกับเรา</a>
+          <a href="#" data-nav="about" class="js-nav-link nav-link whitespace-nowrap">เกี่ยวกับเรา</a>
         </nav>
 
-        <div class="flex items-center gap-2">
-          <!-- สวิตช์สลับโหมดสว่าง / โหมดมืดแบบชัดเจน 2 ปุ่ม -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- สวิตช์สลับโหมดสว่าง / โหมดมืดแบบชัดเจน 2 ปุ่ม (ย่อเหลือไอคอนบนจอมือถือเล็กเพื่อไม่ให้ล้นจอ) -->
           <div class="theme-switch-group" role="group" aria-label="เลือกธีมสีหน้าเว็บ">
-            <button type="button" id="themeLightBtn" data-set-theme="light" class="js-theme-set theme-switch-btn is-active" aria-pressed="true" title="เปิดโหมดสว่าง">
+            <button type="button" id="themeLightBtn" data-set-theme="light" class="js-theme-set theme-switch-btn is-active !px-2 sm:!px-2.5" aria-pressed="true" title="เปิดโหมดสว่าง">
               <span aria-hidden="true">☀️</span>
-              <span>สว่าง</span>
+              <span class="hidden sm:inline">สว่าง</span>
             </button>
-            <button type="button" id="themeDarkBtn" data-set-theme="dark" class="js-theme-set theme-switch-btn" aria-pressed="false" title="เปิดโหมดมืด">
+            <button type="button" id="themeDarkBtn" data-set-theme="dark" class="js-theme-set theme-switch-btn !px-2 sm:!px-2.5" aria-pressed="false" title="เปิดโหมดมืด">
               <span aria-hidden="true">🌙</span>
-              <span>มืด</span>
+              <span class="hidden sm:inline">มืด</span>
             </button>
           </div>
 
           <!-- ป้ายเวลา Pomodoro ขณะทำงานอยู่เบื้องหลัง -->
           <button type="button" id="navPomodoroPill" title="กำลังจับเวลาอ่านหนังสือ (คลิกเพื่อเปิดดู)"
-            class="hidden items-center gap-1.5 min-h-[36px] px-2.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-heading text-xs font-semibold cursor-pointer">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            class="hidden items-center gap-1.5 min-h-[36px] px-2.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-heading text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
             <span id="navPomodoroTime" class="tabular-nums">25:00</span>
           </button>
 
           <!-- ปุ่มเปิดเครื่องมือวางแผนสอบ & คำนวณคะแนน -->
           <button type="button" id="navToolkitBtn" aria-label="เปิดเครื่องมือวางแผนสอบและคำนวณคะแนน"
-            class="hidden lg:inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-sm transition-all duration-150 cursor-pointer">
+            class="hidden xl:inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-sm whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
             <span>วางแผนสอบ</span>
           </button>
 
           <!-- ปุ่มเปิดห้องแชทบน Navbar (พร้อมตัวนับข้อความใหม่) -->
           <button type="button" id="navChatBtn" aria-label="เปิดห้องแชทพูดคุย"
-            class="relative hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-sm transition-all duration-150 cursor-pointer">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            class="relative hidden lg:inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-sm whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
             <span>ห้องแชท</span>
             <span id="navChatUnreadBadge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
           </button>
@@ -233,7 +237,7 @@
             </div>
           </div>
 
-          <!-- Streak mini-badge (แสดงเมื่อล็อกอิน) -->
+          <!-- Streak mini-badge (แสดงเฉพาะจอ sm+ เมื่อล็อกอิน บนมือถือแสดงในเมนูแฮมเบอร์เกอร์) -->
           <button type="button" id="navStreakBadge" class="streak-pill hidden" aria-label="ดู Streak และเป้าหมายรายวัน">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.9 3.3-1.5 5.1-1.5 7.6a2.5 2.5 0 005 0c0-.9-.3-1.7-.7-2.5 2.7 1.4 4.2 3.9 4.2 6.4a7 7 0 01-14 0c0-4.4 3.9-7 7-11.5z"/></svg>
             <span id="navStreakCount">0 วัน</span>
@@ -304,13 +308,13 @@
         <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div class="flex items-center gap-4">
-              <img src="./assets/logo.png" alt="PunPlookLoma ปันปลูกโลมา" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover shadow-md ring-2 ring-white/30 shrink-0" />
+              <img src="./assets/logo.png" alt="PunPlookLoma ปันปลูกโลมา" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover hero-logo-ring shrink-0" />
               <div>
-                <p id="landingGreeting" class="text-xs text-purple-200 font-heading">คลังข้อสอบและสนามซ้อมทำโจทย์ออนไลน์</p>
-                <h1 class="font-heading text-2xl sm:text-3xl font-bold text-white leading-tight mt-0.5">
+                <p id="landingGreeting" class="text-xs hero-kicker font-heading font-semibold">คลังข้อสอบและสนามซ้อมทำโจทย์ออนไลน์</p>
+                <h1 class="font-heading text-2xl sm:text-3xl font-bold hero-title leading-tight mt-0.5">
                   PunPlookLoma ปันปลูกโลมา
                 </h1>
-                <p class="text-sm text-purple-100/90 mt-1">
+                <p class="text-sm hero-subtitle mt-1">
                   ซ้อมจับเวลาออนไลน์พร้อมเฉลยละเอียดทุกข้อ และคลังข้อสอบเก่า 3,505 ไฟล์
                 </p>
               </div>
@@ -318,13 +322,13 @@
 
             <div class="w-full md:w-auto shrink-0">
               <div class="seg w-full sm:w-auto grid grid-cols-3 sm:inline-flex" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
-                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active !text-xs sm:!text-sm !px-2 sm:!px-3.5">
+                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active !text-[11px] sm:!text-sm !px-1.5 sm:!px-3.5 !whitespace-normal sm:!whitespace-nowrap !leading-tight !py-1.5">
                   ซ้อมจับเวลา (11)
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-catalog-mode="physics20" class="js-catalog-mode seg-btn !text-xs sm:!text-sm !px-2 sm:!px-3.5">
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="physics20" class="js-catalog-mode seg-btn !text-[11px] sm:!text-sm !px-1.5 sm:!px-3.5 !whitespace-normal sm:!whitespace-nowrap !leading-tight !py-1.5">
                   ฟิสิกส์ 20 บท (168)
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-xs sm:!text-sm !px-2 sm:!px-3.5">
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-[11px] sm:!text-sm !px-1.5 sm:!px-3.5 !whitespace-normal sm:!whitespace-nowrap !leading-tight !py-1.5">
                   คลัง PDF (3,505)
                 </button>
               </div>
@@ -334,7 +338,7 @@
       </section>
 
       <!-- Main Examination Search + Results + Category Collections -->
-      <section id="examListSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
+      <section id="examListSection" class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-9 pb-24 sm:pb-24 space-y-8">
         <!-- แถบกู้คืนข้อสอบที่ทำค้างไว้ (Auto-Save Draft) -->
         <div id="resumeDraftBanner" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="text-sm text-amber-950">
@@ -478,6 +482,14 @@
             <p id="realArchiveCountText" class="text-sm text-slate-600 font-medium"></p>
           </div>
 
+          <div id="realArchiveOnlineNotice" class="hidden notice notice-amber flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm leading-relaxed">
+              <strong class="font-heading font-semibold">หมายเหตุโหมดออนไลน์ (GitHub Pages):</strong>
+              ไฟล์ PDF ทั้ง 3,505 ไฟล์ (7.62 GB) เก็บไว้แบบออฟไลน์ในเครื่อง จึงไม่สามารถอัปขึ้น GitHub Pages ทั้งหมดได้ — หากต้องการเปิดอ่านออนไลน์ทันที กดดู <strong>ฟิสิกส์ 20 บท (168 ไฟล์)</strong> หรือเข้าแหล่งข้อสอบทางการจากปุ่มด้านล่างครับ
+            </div>
+            <button type="button" id="archiveNoticeGoPhysicsBtn" class="btn btn-primary !min-h-[36px] !px-3.5 text-xs shrink-0">เปิดฟิสิกส์ 20 บท (168)</button>
+          </div>
+
           <div id="realArchiveQuickChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="หมวดสนามสอบยอดนิยม"></div>
 
           <div id="realArchiveGrid" class="posn-exam-list"></div>
@@ -607,9 +619,10 @@
             <p id="examProgressText" class="text-xs text-slate-500"></p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button type="button" class="js-theme-toggle theme-toggle-btn !min-h-[38px] !px-2.5" aria-label="สลับโหมดสว่างและโหมดมืด" title="สลับโหมดสว่าง / โหมดมืด">
-              <span class="js-theme-icon" aria-hidden="true">🌙</span>
-            </button>
+            <div class="theme-switch-group" role="group" aria-label="เลือกธีมสีหน้าเว็บในห้องสอบ">
+              <button type="button" data-set-theme="light" class="js-theme-set theme-switch-btn is-active !min-h-[28px] !px-2 text-xs" aria-pressed="true" title="เปิดโหมดสว่าง">☀️</button>
+              <button type="button" data-set-theme="dark" class="js-theme-set theme-switch-btn !min-h-[28px] !px-2 text-xs" aria-pressed="false" title="เปิดโหมดมืด">🌙</button>
+            </div>
             <button type="button" id="pauseExamBtn" title="พักจับเวลาชั่วคราว (คีย์ลัด P)" aria-label="พักจับเวลาชั่วคราว"
               class="min-h-[38px] px-2.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-heading text-slate-600 inline-flex items-center gap-1.5 transition-all duration-150 cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" /></svg>
@@ -1453,11 +1466,11 @@
     <div class="bg-white w-full max-w-lg rounded-xl border border-slate-200 shadow-2xl overflow-hidden">
       <div class="posn-hero-band px-5 py-4 flex items-start justify-between gap-3">
         <div class="relative z-10 min-w-0">
-          <p class="text-xs text-purple-200 font-heading">ตั้งค่าการจับเวลาและระบบเฉลย</p>
-          <h3 id="examSetupTitle" class="font-heading text-lg font-semibold text-white leading-snug mt-0.5"></h3>
-          <p id="examSetupMeta" class="text-xs text-purple-100/90 mt-1"></p>
+          <p class="text-xs hero-kicker font-heading font-semibold">ตั้งค่าการจับเวลาและระบบเฉลย</p>
+          <h3 id="examSetupTitle" class="font-heading text-lg font-semibold hero-title leading-snug mt-0.5"></h3>
+          <p id="examSetupMeta" class="text-xs hero-subtitle mt-1"></p>
         </div>
-        <button type="button" id="closeExamSetupBtn" aria-label="ปิดหน้าต่าง" class="relative z-10 w-9 h-9 rounded-lg flex items-center justify-center text-white/80 hover:text-white hover:bg-white/15 cursor-pointer shrink-0">
+        <button type="button" id="closeExamSetupBtn" aria-label="ปิดหน้าต่าง" class="relative z-10 w-9 h-9 rounded-lg flex items-center justify-center hero-close-btn cursor-pointer shrink-0">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -1529,7 +1542,7 @@
             <svg id="pdfModalBookmarkIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
             <span id="pdfModalBookmarkLabel">บันทึกไฟล์นี้</span>
           </button>
-          <a id="pdfModalDownloadLink" href="#" download class="btn btn-ghost !min-h-[38px] !px-3 text-xs">ดาวน์โหลด</a>
+          <a id="pdfModalDownloadLink" href="#" target="_blank" rel="noopener" download class="btn btn-ghost !min-h-[38px] !px-3 text-xs">ดาวน์โหลด</a>
           <a id="pdfModalOpenNewTab" href="#" target="_blank" rel="noopener" class="btn btn-primary !min-h-[38px] !px-3 text-xs">เปิดแท็บเต็ม ↗</a>
           <button type="button" id="closePdfModalBtn" aria-label="ปิดหน้าต่างอ่าน PDF" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 cursor-pointer">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -1539,6 +1552,16 @@
 
       <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
         <iframe id="pdfReaderFrame" title="ตัวอย่างไฟล์ข้อสอบ PDF" src="about:blank" class="w-full flex-1 bg-slate-100 min-h-[45vh]"></iframe>
+        <div id="pdfLocalOnlyFallback" class="hidden w-full flex-1 bg-surface p-6 sm:p-10 flex items-center justify-center overflow-y-auto">
+          <div class="card max-w-lg w-full p-6 sm:p-8 text-center space-y-4">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center text-2xl" aria-hidden="true">📂</div>
+            <h4 class="font-heading text-lg font-semibold text-ink">ไฟล์ PDF นี้อยู่ในคลังออฟไลน์บนเครื่อง (7.62 GB)</h4>
+            <p id="pdfFallbackDesc" class="text-sm text-slate-600 leading-relaxed">
+              คลังข้อสอบรวม 3,505 ไฟล์ไม่ได้ถูกอัปโหลดขึ้น GitHub Pages เพราะขนาดไฟล์ใหญ่เกินขีดจำกัด คุณสามารถเปิดไฟล์จริงนี้ได้จากโฟลเดอร์คลังข้อสอบในเครื่อง หรือเปิดแหล่งข้อสอบทางการออนไลน์ด้านล่างครับ
+            </p>
+            <div id="pdfFallbackLinks" class="flex flex-wrap justify-center gap-2 pt-1"></div>
+          </div>
+        </div>
 
         <!-- แผงจับเวลาสอบ + กระดาษคำตอบดิจิทัล & ตรวจเฉลยสำหรับไฟล์ PDF -->
         <aside id="pdfToolsPanel" class="hidden w-full lg:w-[340px] border-t lg:border-t-0 lg:border-l border-slate-200 bg-[#F7FAFC] flex flex-col overflow-hidden max-h-[45vh] lg:max-h-none">
@@ -1655,7 +1678,7 @@
           data-chat-tab="national"
           class="js-chat-room-tab seg-btn is-active flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate"
         >
-          แชทรวมทั้งประเทศ (Thailand)
+          แชทรวมทั้งประเทศ
         </button>
         <button
           type="button"
@@ -1738,11 +1761,11 @@
     </div>
   </aside>
 
-  <!-- Toasts (วางมุมขวาบนเพื่อไม่ให้ทับปุ่มและช่องพิมพ์แชทมุมขวาล่าง) -->
-  <div id="toastContainer" aria-live="polite" class="fixed top-20 right-4 left-4 sm:left-auto z-[70] flex flex-col items-end gap-2 pointer-events-none"></div>
+  <!-- Toasts (วางกลางด้านบนเพื่อไม่ให้ทับเมนูโปรไฟล์ขวาบนและปุ่มแชทขวาล่าง) -->
+  <div id="toastContainer" aria-live="polite" class="fixed top-20 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none"></div>
 
   <!-- FOOTER -->
-  <footer id="siteFooter" class="border-t border-slate-200/80 bg-white">
+  <footer id="siteFooter" class="border-t border-slate-200/80 bg-white pb-20 sm:pb-0">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-sm text-slate-500 text-center sm:text-left">
       PunPlookLoma ปันปลูกโลมา • พัฒนาโดย: ดุลยปัญญ์ กรณฑ์แสง |
       <a href="tel:0961491425" class="text-slate-600 hover:text-dolphin transition-colors duration-150">ติดต่อ: 096-149-1425</a>

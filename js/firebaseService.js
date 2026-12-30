@@ -733,6 +733,7 @@ const PunPlookFirebase = (() => {
       subject: String(itemPayload.subject || 'ทั่วไป'),
       gradeLevel: String(itemPayload.gradeLevel || 'ม.ปลาย'),
       relPath: itemPayload.relPath ? String(itemPayload.relPath) : '',
+      onlineUrl: itemPayload.onlineUrl ? String(itemPayload.onlineUrl) : '',
     };
 
     if (IS_FIREBASE_CONFIGURED && db && sdk && !currentUser.isDemo) {
@@ -823,6 +824,7 @@ const PunPlookFirebase = (() => {
             subject: data.subject || 'ทั่วไป',
             gradeLevel: data.gradeLevel || 'ม.ปลาย',
             relPath: data.relPath || '',
+            onlineUrl: data.onlineUrl || '',
             savedAtISO: ts,
           };
         });
@@ -880,6 +882,8 @@ const PunPlookFirebase = (() => {
                 title: data.title || '',
                 subject: data.subject || 'ทั่วไป',
                 gradeLevel: data.gradeLevel || 'ม.ปลาย',
+                relPath: data.relPath || '',
+                onlineUrl: data.onlineUrl || '',
                 savedAtISO: ts,
               };
             });
