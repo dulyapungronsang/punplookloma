@@ -309,13 +309,13 @@
               </div>
             </div>
 
-            <div class="shrink-0">
-              <div class="seg" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
-                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active">
-                  ซ้อมจับเวลาออนไลน์ (11 ชุด)
+            <div class="w-full md:w-auto shrink-0">
+              <div class="seg w-full sm:w-auto grid grid-cols-2 sm:inline-flex" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
+                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active !text-xs sm:!text-sm !px-2.5 sm:!px-4">
+                  ซ้อมจับเวลา (11 ชุด)
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn">
-                  คลังไฟล์ PDF (3,505 ไฟล์)
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-xs sm:!text-sm !px-2.5 sm:!px-4">
+                  คลัง PDF (3,505 ไฟล์)
                 </button>
               </div>
             </div>
@@ -382,9 +382,9 @@
               <p id="examResultCount" class="text-sm text-slate-500 mt-0.5"></p>
             </div>
 
-            <div id="interactiveFilterControls" class="flex flex-wrap items-center gap-2">
+            <div id="interactiveFilterControls" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
               <label class="sr-only" for="examLevelFilter">ระดับชั้น / หมวดหมู่</label>
-              <select id="examLevelFilter" class="input w-auto !min-h-[40px] text-sm">
+              <select id="examLevelFilter" class="input sm:w-auto !min-h-[40px] text-sm">
                 <option value="all">ทุกระดับชั้น</option>
                 <option value="junior">ม.ต้น</option>
                 <option value="senior">ม.ปลาย</option>
@@ -392,14 +392,14 @@
                 <option value="posn">สอวน.</option>
               </select>
               <label class="sr-only" for="examDifficultyFilter">ความยาก</label>
-              <select id="examDifficultyFilter" class="input w-auto !min-h-[40px] text-sm">
+              <select id="examDifficultyFilter" class="input sm:w-auto !min-h-[40px] text-sm">
                 <option value="all">ทุกความยาก</option>
                 <option value="easy">ง่าย</option>
                 <option value="medium">ปานกลาง</option>
                 <option value="hard">ยาก</option>
               </select>
               <label class="sr-only" for="examSortSelect">เรียงลำดับ</label>
-              <select id="examSortSelect" class="input w-auto !min-h-[40px] text-sm">
+              <select id="examSortSelect" class="input sm:w-auto !min-h-[40px] text-sm">
                 <option value="recommended">ยอดนิยม</option>
                 <option value="unattempted">ยังไม่ได้ทำ</option>
                 <option value="shortest">เวลาสั้นสุด</option>
@@ -1417,7 +1417,7 @@
         <!-- 1. ระบบจับเวลา -->
         <div class="space-y-2.5">
           <label class="block font-heading text-sm font-semibold text-ink">1. เลือกรูปแบบการจับเวลา</label>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button type="button" data-setup-timer-mode="countdown" class="js-setup-timer-mode btn btn-primary !min-h-[42px] text-sm">⏱ นับถอยหลัง (สอบจริง)</button>
             <button type="button" data-setup-timer-mode="stopwatch" class="js-setup-timer-mode btn btn-ghost !min-h-[42px] text-sm">⏲ จับเวลาเดินหน้า (ไม่จำกัด)</button>
           </div>
@@ -1443,7 +1443,7 @@
           <label class="block font-heading text-sm font-semibold text-ink">2. เลือกระบบแสดงเฉลยละเอียด</label>
           <div class="grid sm:grid-cols-2 gap-2.5">
             <button type="button" data-setup-sol-mode="after_submit" class="js-setup-sol-mode text-left p-3.5 rounded-lg border-2 border-[#681F7A] bg-[#F3ECFA]/60 transition cursor-pointer">
-              <span class="block font-heading text-sm font-semibold text-[#681F7A]">โหมดสอบจริง (เฉลยหลังส่ง)</span>
+              <span class="block font-heading text-sm font-semibold text-dolphin">โหมดสอบจริง (เฉลยหลังส่ง)</span>
               <span class="block text-xs text-slate-600 mt-0.5">ทำครบชุดแล้วส่งตรวจคะแนน พร้อมเฉลยละเอียดและเวลาที่ใช้รายข้อ</span>
             </button>
             <button type="button" data-setup-sol-mode="instant" class="js-setup-sol-mode text-left p-3.5 rounded-lg border border-slate-200 bg-white hover:border-[#c5a3e6] transition cursor-pointer">
