@@ -34,14 +34,16 @@ rules_version = '2';
 //   - createdAt: timestamp (optional)
 //
 // Collection: /exam_stats/{examId}
-// Document ID: exam identifier
-// Fields (aggregate counters & timestamps):
-//   - views: number (optional, 0..100000000)
-//   - completions: number (optional, 0..100000000)
-//   - totalTimeSpentSec: number (optional, 0..10000000000)
-//   - lastViewedAt: timestamp (optional)
-//   - lastCompletedAt: timestamp (optional)
-//   - updatedAt: timestamp (optional)
+// Document ID: exam identifier (1..128 chars)
+// Access: public read; guest & authenticated create/update strictly limited to
+//         monotonic counter increments and serverTimestamp() updates; no delete.
+// Fields (aggregate counters & timestamps, no PII):
+//   - views: number (optional, 0..100000000; create 0|1; update +0|+1)
+//   - completions: number (optional, 0..100000000; create 0|1; update +0|+1)
+//   - totalTimeSpentSec: number (optional, 0..10000000000; create/update +0..86400)
+//   - lastViewedAt: timestamp (optional, must equal request.time when created/modified)
+//   - lastCompletedAt: timestamp (optional, must equal request.time when created/modified)
+//   - updatedAt: timestamp (optional, must equal request.time when created/modified)
 //
 // Collection: /media_clips/{clipId}
 // Collection: /live_rooms/{roomId}
@@ -172,8 +174,20 @@ service cloud.firestore {
              isValidOptionalTimestamp(data, 'createdAt');
     }
 
+    function isValidOptionalServerTimestamp(data, field) {
+      return !(field in data) ||
+        (data[field] is timestamp && data[field] == request.time);
+    }
+
+    function isServerTimestampIfModified(newData, oldData, field) {
+      return !newData.diff(oldData).affectedKeys().hasAny([field]) ||
+        (field in newData &&
+         newData[field] is timestamp &&
+         newData[field] == request.time);
+    }
+
     function isValidExamStats(data) {
-      return hasOnlyAllowedFields([
+      return data.keys().hasOnly([
                'views',
                'completions',
                'totalTimeSpentSec',
@@ -188,6 +202,52 @@ service cloud.firestore {
              isValidOptionalTimestamp(data, 'lastViewedAt') &&
              isValidOptionalTimestamp(data, 'lastCompletedAt') &&
              isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidExamStatsInitialValues(data) {
+      let views = data.get('views', 0);
+      let completions = data.get('completions', 0);
+      let totalTime = data.get('totalTimeSpentSec', 0);
+      return (views == 0 || views == 1) &&
+             (completions == 0 || completions == 1) &&
+             totalTime >= 0 && totalTime <= 86400;
+    }
+
+    function isValidExamStatsCreate(data) {
+      return isValidExamStats(data) &&
+             isValidExamStatsInitialValues(data) &&
+             isValidOptionalServerTimestamp(data, 'lastViewedAt') &&
+             isValidOptionalServerTimestamp(data, 'lastCompletedAt') &&
+             isValidOptionalServerTimestamp(data, 'updatedAt');
+    }
+
+    function isValidExamStatsDeltas(newData, oldData) {
+      let oldViews = oldData.get('views', 0);
+      let newViews = newData.get('views', 0);
+      let oldCompletions = oldData.get('completions', 0);
+      let newCompletions = newData.get('completions', 0);
+      let oldTime = oldData.get('totalTimeSpentSec', 0);
+      let newTime = newData.get('totalTimeSpentSec', 0);
+      return (newViews - oldViews == 0 || newViews - oldViews == 1) &&
+             (newCompletions - oldCompletions == 0 || newCompletions - oldCompletions == 1) &&
+             (newTime - oldTime >= 0 && newTime - oldTime <= 86400) &&
+             (newViews > oldViews || newCompletions > oldCompletions || newTime > oldTime);
+    }
+
+    function isValidExamStatsUpdate(newData, oldData) {
+      return isValidExamStats(newData) &&
+             newData.diff(oldData).affectedKeys().hasOnly([
+               'views',
+               'completions',
+               'totalTimeSpentSec',
+               'lastViewedAt',
+               'lastCompletedAt',
+               'updatedAt'
+             ]) &&
+             isValidExamStatsDeltas(newData, oldData) &&
+             isServerTimestampIfModified(newData, oldData, 'lastViewedAt') &&
+             isServerTimestampIfModified(newData, oldData, 'lastCompletedAt') &&
+             isServerTimestampIfModified(newData, oldData, 'updatedAt');
     }
 
     function isValidOwnerManagedDoc(data) {
@@ -259,13 +319,16 @@ service cloud.firestore {
     }
 
     // ---------------------------------------------------------------
-    // 4. Aggregate Exam Stats (authenticated, strict schema & bounds)
+    // 4. Aggregate Exam Stats (public read; guest & auth monotonic increments)
     // ---------------------------------------------------------------
     match /exam_stats/{examId} {
       allow read: if true;
-      allow create, update: if isAuthenticated() &&
+      allow create: if examId.size() > 0 &&
         examId.size() <= 128 &&
-        isValidExamStats(request.resource.data);
+        isValidExamStatsCreate(request.resource.data);
+      allow update: if examId.size() > 0 &&
+        examId.size() <= 128 &&
+        isValidExamStatsUpdate(request.resource.data, resource.data);
       allow delete: if false;
     }
 

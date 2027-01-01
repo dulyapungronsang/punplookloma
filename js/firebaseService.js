@@ -216,6 +216,8 @@ const PunPlookFirebase = (() => {
   let sdk = null;
   let auth = null;
   let db = null;
+  let storage = null;
+  let storageSdk = null;
   let currentUser = null;
   let failedLoginCount = 0;
   let loginLockUntil = 0;
@@ -432,16 +434,25 @@ const PunPlookFirebase = (() => {
   async function init() {
     if (IS_FIREBASE_CONFIGURED) {
       try {
-        const [appMod, authMod, fsMod] = await Promise.all([
+        const [appMod, authMod, fsMod, stMod] = await Promise.all([
           import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
           import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
           import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js').catch(() => null),
         ]);
 
         const app = appMod.initializeApp(firebaseConfig);
         auth = authMod.getAuth(app);
         db = fsMod.getFirestore(app);
         sdk = { ...authMod, ...fsMod };
+        if (stMod && firebaseConfig.storageBucket) {
+          storageSdk = stMod;
+          try {
+            storage = stMod.getStorage(app);
+          } catch {
+            storage = null;
+          }
+        }
 
         sdk.onAuthStateChanged(auth, (fbUser) => {
           if (fbUser) {
@@ -1470,7 +1481,7 @@ const PunPlookFirebase = (() => {
   }
 
   async function incrementExamStat(examId, type = 'view', timeSpentSec = 0) {
-    if (!useFirestore()) return { ok: false, reason: 'local_only' };
+    if (!db || !sdk) return { ok: false, reason: 'local_only' };
     const docId = sanitizeDocId(examId, 120);
     if (!docId) return { ok: false };
     try {
@@ -1484,8 +1495,9 @@ const PunPlookFirebase = (() => {
       } else if (type === 'complete') {
         payload.completions = sdk.increment(1);
         payload.lastCompletedAt = sdk.serverTimestamp();
-        if (Number(timeSpentSec) > 0) {
-          payload.totalTimeSpentSec = sdk.increment(Math.round(Number(timeSpentSec)));
+        const clampedSec = Math.min(86400, Math.max(0, Math.round(Number(timeSpentSec) || 0)));
+        if (clampedSec > 0) {
+          payload.totalTimeSpentSec = sdk.increment(clampedSec);
         }
       }
       await sdk.setDoc(ref, payload, { merge: true });
@@ -1692,10 +1704,127 @@ const PunPlookFirebase = (() => {
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // 11. Cloud Video File Upload (Firebase Storage + optional unsigned Cloudinary)
+  // ---------------------------------------------------------------------------
+  const CLOUDINARY_CFG_KEY = 'punplook_cloudinary_unsigned_v1';
+
+  function getCloudinaryUnsignedConfig() {
+    try {
+      const raw = localStorage.getItem(CLOUDINARY_CFG_KEY);
+      if (!raw) return null;
+      const cfg = JSON.parse(raw);
+      if (cfg && typeof cfg.cloudName === 'string' && cfg.cloudName.trim() && typeof cfg.uploadPreset === 'string' && cfg.uploadPreset.trim()) {
+        return { cloudName: cfg.cloudName.trim(), uploadPreset: cfg.uploadPreset.trim() };
+      }
+    } catch { /* ignore */ }
+    return null;
+  }
+
+  function saveCloudinaryUnsignedConfig(cloudName, uploadPreset) {
+    const cn = String(cloudName || '').trim();
+    const up = String(uploadPreset || '').trim();
+    if (!cn || !up) {
+      try { localStorage.removeItem(CLOUDINARY_CFG_KEY); } catch { /* ignore */ }
+      return null;
+    }
+    const cfg = { cloudName: cn, uploadPreset: up };
+    try { localStorage.setItem(CLOUDINARY_CFG_KEY, JSON.stringify(cfg)); } catch { /* ignore */ }
+    return cfg;
+  }
+
+  async function uploadVideoUnsignedCloudinary(file, cloudName, uploadPreset, onProgress) {
+    const form = new FormData();
+    form.append('file', file);
+    form.append('upload_preset', uploadPreset);
+    return new Promise((resolve) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/video/upload`, true);
+      xhr.upload.onprogress = (ev) => {
+        if (ev.lengthComputable && typeof onProgress === 'function') {
+          onProgress(Math.round((ev.loaded / ev.total) * 100));
+        }
+      };
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            const data = JSON.parse(xhr.responseText);
+            if (data.secure_url) {
+              return resolve({ ok: true, url: data.secure_url, provider: 'cloudinary' });
+            }
+          } catch { /* ignore */ }
+        }
+        resolve({ ok: false, error: `Cloudinary HTTP ${xhr.status}` });
+      };
+      xhr.onerror = () => resolve({ ok: false, error: 'เชื่อมต่อ Cloudinary ไม่สำเร็จ' });
+      xhr.send(form);
+    });
+  }
+
+  async function uploadMediaVideoFile(file, onProgress) {
+    if (!file) return { ok: false, reason: 'no_file' };
+    if (!/^video\//i.test(file.type || '')) {
+      return { ok: false, reason: 'invalid_type', error: 'รองรับเฉพาะไฟล์วิดีโอ (MP4, WebM, MOV)' };
+    }
+    if (file.size > 100 * 1024 * 1024) {
+      return { ok: false, reason: 'too_large', error: 'ขนาดไฟล์เกิน 100 MB' };
+    }
+
+    // Option A: Optional unsigned Cloudinary config (no credit card needed)
+    const cld = getCloudinaryUnsignedConfig();
+    if (cld) {
+      const res = await uploadVideoUnsignedCloudinary(file, cld.cloudName, cld.uploadPreset, onProgress);
+      if (res.ok) return res;
+    }
+
+    // Option B: Firebase Storage (works immediately once Blaze/Storage is enabled)
+    if (storage && storageSdk && useFirestore()) {
+      const safeName = String(file.name || 'clip.mp4').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80);
+      const path = `media_videos/${currentUser.uid}/${Date.now()}_${safeName}`;
+      try {
+        const storageRef = storageSdk.ref(storage, path);
+        return await new Promise((resolve) => {
+          const task = storageSdk.uploadBytesResumable(storageRef, file, {
+            contentType: file.type || 'video/mp4',
+          });
+          task.on(
+            'state_changed',
+            (snap) => {
+              if (snap.totalBytes > 0 && typeof onProgress === 'function') {
+                onProgress(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
+              }
+            },
+            (err) => {
+              console.warn('Firebase Storage upload error:', err?.code || err?.message || err);
+              resolve({
+                ok: false,
+                reason: 'storage_unavailable',
+                error: err?.code || err?.message || 'Storage ยังไม่ได้เปิดใช้งาน',
+              });
+            },
+            async () => {
+              try {
+                const url = await storageSdk.getDownloadURL(task.snapshot.ref);
+                resolve({ ok: true, url, provider: 'firebase_storage' });
+              } catch (err) {
+                resolve({ ok: false, reason: 'download_url_failed', error: err?.message });
+              }
+            }
+          );
+        });
+      } catch (err) {
+        return { ok: false, reason: 'storage_unavailable', error: err?.message };
+      }
+    }
+
+    return { ok: false, reason: 'storage_unavailable' };
+  }
+
   return {
     isConfigured: () => IS_FIREBASE_CONFIGURED,
     isFirestoreReady: () => Boolean(db && sdk),
     isUsingFirestore: () => useFirestore(),
+    isStorageReady: () => Boolean(storage && storageSdk),
     getCurrentUser: () => currentUser,
     init,
     onAuthChange,
@@ -1738,5 +1867,8 @@ const PunPlookFirebase = (() => {
     deleteLiveRoom,
     subscribeLiveComments,
     addLiveComment,
+    getCloudinaryUnsignedConfig,
+    saveCloudinaryUnsignedConfig,
+    uploadMediaVideoFile,
   };
 })();

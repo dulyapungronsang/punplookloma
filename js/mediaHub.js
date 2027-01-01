@@ -398,8 +398,33 @@
               <option value="ม.4–ม.6" selected>ม.4–ม.6</option>
               <option value="ม.1–ม.3">ม.1–ม.3</option>
             </select>
-            <button type="submit" class="btn btn-primary !min-h-[36px] text-xs col-span-3 sm:col-span-1">โพสต์คลิป</button>
+            <button type="submit" id="mhClipSubmitBtn" class="btn btn-primary !min-h-[36px] text-xs col-span-3 sm:col-span-1">โพสต์คลิป</button>
           </div>
+          <div id="mhUploadProgressWrap" class="hidden space-y-1">
+            <div class="flex items-center justify-between text-[11px] text-slate-600">
+              <span id="mhUploadProgressLabel">กำลังอัปโหลดวิดีโอขึ้นคลาวด์...</span>
+              <span id="mhUploadProgressPct">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div id="mhUploadProgressBar" class="h-full bg-[#681F7A] transition-all duration-150" style="width:0%"></div>
+            </div>
+          </div>
+          <details class="text-[11px] text-slate-500 pt-1">
+            <summary class="cursor-pointer hover:text-ink font-medium select-none">
+              ☁️ สถานะอัปโหลดไฟล์วิดีโอข้ามเครื่อง:
+              <span class="${(window.FirebaseService?.getCloudinaryUnsignedConfig?.() || window.FirebaseService?.isStorageReady?.()) ? 'text-emerald-700' : 'text-amber-700'}">
+                ${window.FirebaseService?.getCloudinaryUnsignedConfig?.() ? 'พร้อมใช้ (Cloudinary)' : (window.FirebaseService?.isStorageReady?.() ? 'พร้อมใช้ (Firebase Storage)' : 'ใช้ลิงก์ข้ามเครื่องได้เลย / ตั้งค่า Cloudinary ฟรีได้')}
+              </span>
+            </summary>
+            <div class="mt-2 p-2.5 rounded-lg bg-white border border-slate-200 space-y-2">
+              <p class="leading-relaxed">ไม่ต้องผูกบัตรเครดิต: สมัครฟรีที่ Cloudinary → สร้าง <strong>Unsigned Upload Preset</strong> (ไม่ต้องใช้ API Secret) แล้วกรอก 2 ช่องนี้เพื่อให้ไฟล์วิดีโอจากเครื่องออนไลน์ข้ามเครื่องได้ 100%</p>
+              <div class="grid sm:grid-cols-3 gap-2">
+                <input type="text" id="mhCldCloudName" value="${esc(window.FirebaseService?.getCloudinaryUnsignedConfig?.()?.cloudName || '')}" placeholder="Cloud Name" class="input !min-h-[32px] text-[11px]" />
+                <input type="text" id="mhCldPreset" value="${esc(window.FirebaseService?.getCloudinaryUnsignedConfig?.()?.uploadPreset || '')}" placeholder="Unsigned Preset Name" class="input !min-h-[32px] text-[11px]" />
+                <button type="button" id="mhCldSaveBtn" class="btn btn-ghost !min-h-[32px] text-[11px]">บันทึกการตั้งค่า</button>
+              </div>
+            </div>
+          </details>
         </form>
 
         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -446,6 +471,16 @@
       if (fileLabel) fileLabel.textContent = f ? `เลือกแล้ว: ${f.name} (${(f.size / 1048576).toFixed(1)} MB)` : '';
     });
 
+    document.getElementById('mhCldSaveBtn')?.addEventListener('click', () => {
+      const cn = String(document.getElementById('mhCldCloudName')?.value || '').trim();
+      const up = String(document.getElementById('mhCldPreset')?.value || '').trim();
+      window.FirebaseService?.saveCloudinaryUnsignedConfig?.(cn, up);
+      if (typeof showToast === 'function') {
+        showToast(cn && up ? 'บันทึกการตั้งค่า Cloudinary แล้ว พร้อมอัปโหลดวิดีโอข้ามเครื่อง!' : 'ล้างการตั้งค่า Cloudinary แล้ว', 'success');
+      }
+      renderClipsTab(container);
+    });
+
     document.getElementById('mhClipFilterSubj')?.addEventListener('change', (e) => {
       mediaState.subjectFilter = e.target.value;
       renderClipsTab(container);
@@ -454,25 +489,54 @@
     document.getElementById('mhAddClipForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const title = String(document.getElementById('mhClipTitle')?.value || '').trim();
-      const url = String(document.getElementById('mhClipUrl')?.value || '').trim();
+      let url = String(document.getElementById('mhClipUrl')?.value || '').trim();
       const file = fileInput?.files?.[0] || null;
       if (!title || (!url && !file)) {
         if (typeof showToast === 'function') showToast('กรุณากรอกหัวข้อและวางลิงก์หรือเลือกไฟล์วิดีโอ', 'warn');
         return;
       }
 
+      const subjectVal = document.getElementById('mhClipSubject')?.value || 'ฟิสิกส์';
       const id = `clip_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+      let uploadedToCloud = false;
+
       if (file) {
-        try {
-          await saveVideoBlob(id, file);
-        } catch {
-          if (typeof showToast === 'function') showToast('บันทึกไฟล์วิดีโอไม่สำเร็จ (พื้นที่เบราว์เซอร์ไม่พอ)', 'warn');
-          return;
+        const submitBtn = document.getElementById('mhClipSubmitBtn');
+        const progWrap = document.getElementById('mhUploadProgressWrap');
+        const progBar = document.getElementById('mhUploadProgressBar');
+        const progPct = document.getElementById('mhUploadProgressPct');
+        const progLabel = document.getElementById('mhUploadProgressLabel');
+        if (submitBtn) submitBtn.disabled = true;
+        progWrap?.classList.remove('hidden');
+
+        const upRes = await (window.FirebaseService?.uploadMediaVideoFile
+          ? window.FirebaseService.uploadMediaVideoFile(file, (pct) => {
+              if (progBar) progBar.style.width = `${pct}%`;
+              if (progPct) progPct.textContent = `${pct}%`;
+            })
+          : Promise.resolve({ ok: false, reason: 'storage_unavailable' }));
+
+        if (upRes?.ok && upRes.url) {
+          url = upRes.url;
+          uploadedToCloud = true;
+          if (progLabel) progLabel.textContent = 'อัปโหลดขึ้นคลาวด์สำเร็จ!';
+        } else {
+          progWrap?.classList.add('hidden');
+          if (submitBtn) submitBtn.disabled = false;
+          if (upRes?.reason === 'too_large' || upRes?.reason === 'invalid_type') {
+            if (typeof showToast === 'function') showToast(upRes.error || 'ไฟล์ไม่รองรับ', 'warn');
+            return;
+          }
+          try {
+            await saveVideoBlob(id, file);
+          } catch {
+            if (typeof showToast === 'function') showToast('บันทึกไฟล์วิดีโอไม่สำเร็จ (พื้นที่เบราว์เซอร์ไม่พอ)', 'warn');
+            return;
+          }
         }
       }
 
-      const subjectVal = document.getElementById('mhClipSubject')?.value || 'ฟิสิกส์';
-      if (!file && window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+      if ((uploadedToCloud || !file) && window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
         const res = await window.FirebaseService.createMediaClip({
           title,
           url,
@@ -481,7 +545,8 @@
           authorName: getCurrentUserLabel(),
         });
         if (res?.ok) {
-          if (typeof showToast === 'function') showToast('โพสต์คลิปสั้นสอนขึ้นคลาวด์แล้ว! ทุกคนเห็นพร้อมกัน', 'success');
+          if (typeof showToast === 'function') showToast('โพสต์คลิปสั้นสอนขึ้นคลาวด์แล้ว! ทุกคนเห็นพร้อมกันข้ามเครื่อง', 'success');
+          renderClipsTab(container);
           return;
         }
       }
@@ -490,8 +555,8 @@
       s.clips.unshift({
         id,
         title,
-        url: file ? '' : url,
-        isLocalFile: Boolean(file),
+        url: file && !uploadedToCloud ? '' : url,
+        isLocalFile: Boolean(file && !uploadedToCloud),
         author: getCurrentUserLabel(),
         subject: subjectVal,
         difficulty: document.getElementById('mhClipDifficulty')?.value || 'ปานกลาง',
@@ -502,7 +567,14 @@
       });
       saveStore(s);
       renderClipsTab(container);
-      if (typeof showToast === 'function') showToast('โพสต์คลิปสั้นสอนเรียบร้อยแล้ว!', 'success');
+      if (typeof showToast === 'function') {
+        showToast(
+          file && !uploadedToCloud
+            ? 'บันทึกไฟล์วิดีโอไว้ในเครื่องนี้แล้ว (ตั้งค่า Cloudinary ฟรี หรือเปิด Firebase Storage เพื่อให้คนอื่นดูข้ามเครื่องได้)'
+            : 'โพสต์คลิปสั้นสอนเรียบร้อยแล้ว!',
+          file && !uploadedToCloud ? 'info' : 'success'
+        );
+      }
     });
 
     document.querySelectorAll('[data-mh-open-clip]').forEach((btn) => {

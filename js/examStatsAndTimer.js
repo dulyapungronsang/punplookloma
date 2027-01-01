@@ -129,7 +129,7 @@
     entry.views = (Number(entry.views) || 0) + 1;
     entry.lastViewedAt = Date.now();
     saveExamStats(examId);
-    if (window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+    if (window.FirebaseService?.isFirestoreReady && window.FirebaseService.isFirestoreReady()) {
       const dk = getDocKey(examId);
       if (firestoreStatsMap[dk]) {
         firestoreStatsMap[dk].views = (Number(firestoreStatsMap[dk].views) || 0) + 1;
@@ -152,7 +152,7 @@
     }
     entry.lastCompletedAt = Date.now();
     saveExamStats(examId);
-    if (window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+    if (window.FirebaseService?.isFirestoreReady && window.FirebaseService.isFirestoreReady()) {
       const dk = getDocKey(examId);
       if (firestoreStatsMap[dk]) {
         firestoreStatsMap[dk].completions = (Number(firestoreStatsMap[dk].completions) || 0) + 1;
