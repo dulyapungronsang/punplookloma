@@ -1,0 +1,317 @@
+rules_version = '2';
+
+// ===============================================================
+// PunPlookLoma v1.0 (punplookloma-app) — Cloud Firestore Security Rules
+// ===============================================================
+//
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: /users/{userId}/{document=**}
+// Private student data (exam_history, bookmarks, wrong_questions, stats/streak_data, stats/profile_meta).
+// Access: strictly owner-only (read, write).
+//
+// Collection: /leaderboard/{userId}
+// Document ID: Firebase Auth UID
+// Fields (public non-PII only — no email/phone):
+//   - uid: string (required, immutable, must match userId)
+//   - displayName: string (required, 1..40 chars)
+//   - avatarInitials: string (required, 0..4 chars)
+//   - photoURL: string (optional, empty or http(s) URL, <= 500 chars)
+//   - totalQuestionsSolved: number (required, 0..10000000)
+//   - totalExamsCompleted: number (required, 0..1000000)
+//   - currentStreak: number (required, 0..10000)
+//   - averageAccuracy: number (required, 0..100)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: /chat_rooms/{roomId}/messages/{messageId}
+// Document ID: auto-generated
+// Fields:
+//   - uid: string (required, immutable, must match request.auth.uid)
+//   - text: string (required, 1..500 chars)
+//   - senderName: string (optional, <= 60 chars)
+//   - senderStreak: number (optional, 0..10000)
+//   - createdAt: timestamp (optional)
+//
+// Collection: /exam_stats/{examId}
+// Document ID: exam identifier
+// Fields (aggregate counters & timestamps):
+//   - views: number (optional, 0..100000000)
+//   - completions: number (optional, 0..100000000)
+//   - totalTimeSpentSec: number (optional, 0..10000000000)
+//   - lastViewedAt: timestamp (optional)
+//   - lastCompletedAt: timestamp (optional)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: /media_clips/{clipId}
+// Collection: /live_rooms/{roomId}
+// Fields (owner-managed public content):
+//   - ownerUid: string (required, immutable, must match request.auth.uid)
+//   - title, description, url, videoUrl, thumbnailUrl: optional bounded strings
+//   - createdAt, updatedAt: optional timestamps
+//   - Maximum 40 top-level fields to prevent schema spam.
+//
+// Collection: /live_rooms/{roomId}/comments/{commentId}
+// Document ID: auto-generated
+// Fields:
+//   - uid: string (required, immutable, must match request.auth.uid)
+//   - text: string (required, 1..300 chars)
+//   - senderName / displayName / authorName: string (optional, <= 60 chars)
+//   - photoURL: string (optional, empty or http(s) URL, <= 500 chars)
+//   - createdAt: timestamp (optional)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------
+    // Helper Functions
+    // ---------------------------------------------------------------
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() <= 500 &&
+        (url.matches('^https://.*') || url.matches('^http://.*'));
+    }
+
+    function isValidOptionalPhotoUrl(data) {
+      return !('photoURL' in data) ||
+        (data.photoURL is string &&
+         (data.photoURL == '' || isValidUrl(data.photoURL)));
+    }
+
+    function isValidOptionalBoundedString(data, field, maxLen) {
+      return !(field in data) ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalBoundedNumber(data, field, minVal, maxVal) {
+      return !(field in data) ||
+        (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    // ---------------------------------------------------------------
+    // Domain Validators (used in both create and update)
+    // ---------------------------------------------------------------
+
+    function isValidUserSubDoc(data) {
+      return data.keys().size() <= 50;
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return hasOnlyAllowedFields([
+               'uid',
+               'displayName',
+               'avatarInitials',
+               'photoURL',
+               'totalQuestionsSolved',
+               'totalExamsCompleted',
+               'currentStreak',
+               'averageAccuracy',
+               'updatedAt'
+             ]) &&
+             data.uid is string &&
+             data.uid == userId &&
+             data.displayName is string &&
+             data.displayName.size() > 0 &&
+             data.displayName.size() <= 40 &&
+             data.avatarInitials is string &&
+             data.avatarInitials.size() <= 4 &&
+             isValidOptionalPhotoUrl(data) &&
+             data.totalQuestionsSolved is number &&
+             data.totalQuestionsSolved >= 0 &&
+             data.totalQuestionsSolved <= 10000000 &&
+             data.totalExamsCompleted is number &&
+             data.totalExamsCompleted >= 0 &&
+             data.totalExamsCompleted <= 1000000 &&
+             data.currentStreak is number &&
+             data.currentStreak >= 0 &&
+             data.currentStreak <= 10000 &&
+             data.averageAccuracy is number &&
+             data.averageAccuracy >= 0 &&
+             data.averageAccuracy <= 100 &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidChatMessage(data) {
+      return hasOnlyAllowedFields([
+               'uid',
+               'senderName',
+               'senderStreak',
+               'text',
+               'createdAt'
+             ]) &&
+             data.uid is string &&
+             data.uid == request.auth.uid &&
+             data.text is string &&
+             data.text.size() > 0 &&
+             data.text.size() <= 500 &&
+             isValidOptionalBoundedString(data, 'senderName', 60) &&
+             isValidOptionalBoundedNumber(data, 'senderStreak', 0, 10000) &&
+             isValidOptionalTimestamp(data, 'createdAt');
+    }
+
+    function isValidExamStats(data) {
+      return hasOnlyAllowedFields([
+               'views',
+               'completions',
+               'totalTimeSpentSec',
+               'lastViewedAt',
+               'lastCompletedAt',
+               'updatedAt'
+             ]) &&
+             data.keys().size() > 0 &&
+             isValidOptionalBoundedNumber(data, 'views', 0, 100000000) &&
+             isValidOptionalBoundedNumber(data, 'completions', 0, 100000000) &&
+             isValidOptionalBoundedNumber(data, 'totalTimeSpentSec', 0, 10000000000) &&
+             isValidOptionalTimestamp(data, 'lastViewedAt') &&
+             isValidOptionalTimestamp(data, 'lastCompletedAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidOwnerManagedDoc(data) {
+      return data.ownerUid is string &&
+             data.ownerUid == request.auth.uid &&
+             data.keys().size() <= 40 &&
+             isValidOptionalBoundedString(data, 'title', 160) &&
+             isValidOptionalBoundedString(data, 'description', 2000) &&
+             isValidOptionalBoundedString(data, 'url', 500) &&
+             isValidOptionalBoundedString(data, 'videoUrl', 500) &&
+             isValidOptionalBoundedString(data, 'thumbnailUrl', 500) &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidLiveComment(data) {
+      return hasOnlyAllowedFields([
+               'uid',
+               'senderName',
+               'displayName',
+               'authorName',
+               'photoURL',
+               'text',
+               'createdAt'
+             ]) &&
+             data.uid is string &&
+             data.uid == request.auth.uid &&
+             data.text is string &&
+             data.text.size() > 0 &&
+             data.text.size() <= 300 &&
+             isValidOptionalBoundedString(data, 'senderName', 60) &&
+             isValidOptionalBoundedString(data, 'displayName', 60) &&
+             isValidOptionalBoundedString(data, 'authorName', 60) &&
+             isValidOptionalPhotoUrl(data) &&
+             isValidOptionalTimestamp(data, 'createdAt');
+    }
+
+    // ---------------------------------------------------------------
+    // 1. Private User Data (exam_history, bookmarks, wrong_questions, stats)
+    // ---------------------------------------------------------------
+    match /users/{userId}/{document=**} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) &&
+        isValidUserSubDoc(request.resource.data);
+    }
+
+    // ---------------------------------------------------------------
+    // 2. Public Leaderboard (no PII; owner writes own stats only)
+    // ---------------------------------------------------------------
+    match /leaderboard/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId) &&
+        isValidLeaderboardEntry(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+        areImmutableFieldsUnchanged(['uid']) &&
+        isValidLeaderboardEntry(request.resource.data, userId);
+      allow delete: if isOwner(userId);
+    }
+
+    // ---------------------------------------------------------------
+    // 3. Realtime Chat Rooms (append-only, 1–500 chars)
+    // ---------------------------------------------------------------
+    match /chat_rooms/{roomId}/messages/{messageId} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+        roomId.size() <= 64 &&
+        isValidChatMessage(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ---------------------------------------------------------------
+    // 4. Aggregate Exam Stats (authenticated, strict schema & bounds)
+    // ---------------------------------------------------------------
+    match /exam_stats/{examId} {
+      allow read: if true;
+      allow create, update: if isAuthenticated() &&
+        examId.size() <= 128 &&
+        isValidExamStats(request.resource.data);
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------------
+    // 5. Media Clips & Live Rooms (public read, owner-managed)
+    // ---------------------------------------------------------------
+    match /media_clips/{clipId} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+        isValidOwnerManagedDoc(request.resource.data);
+      allow update: if isAuthenticated() &&
+        resource.data.ownerUid == request.auth.uid &&
+        areImmutableFieldsUnchanged(['ownerUid', 'createdAt']) &&
+        isValidOwnerManagedDoc(request.resource.data);
+      allow delete: if isAuthenticated() &&
+        resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /live_rooms/{roomId} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+        isValidOwnerManagedDoc(request.resource.data);
+      allow update: if isAuthenticated() &&
+        resource.data.ownerUid == request.auth.uid &&
+        areImmutableFieldsUnchanged(['ownerUid', 'createdAt']) &&
+        isValidOwnerManagedDoc(request.resource.data);
+      allow delete: if isAuthenticated() &&
+        resource.data.ownerUid == request.auth.uid;
+
+      // -------------------------------------------------------------
+      // 6. Live Room Comments (append-only, 1–300 chars)
+      // -------------------------------------------------------------
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if isAuthenticated() &&
+          roomId.size() <= 128 &&
+          isValidLiveComment(request.resource.data);
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------------------------------------------------------------
+    // 7. Default Deny Everything Else
+    // ---------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

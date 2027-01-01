@@ -42,12 +42,12 @@
 
 const firebaseConfig = (() => {
   const base = {
-    apiKey: 'YOUR_FIREBASE_API_KEY',               // <-- วาง apiKey จาก Firebase Console ที่นี่
-    authDomain: 'YOUR_PROJECT_ID.firebaseapp.com', // <-- วาง authDomain ที่นี่
-    projectId: 'YOUR_PROJECT_ID',                  // <-- วาง projectId ที่นี่
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',  // <-- วาง storageBucket ที่นี่
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID', // <-- วาง messagingSenderId ที่นี่
-    appId: 'YOUR_APP_ID',                          // <-- วาง appId ที่นี่
+    apiKey: 'AIzaSyC4Rd4CS0wBsHFE_jttc2Dk0pt2eH11Ki4',
+    authDomain: 'punplookloma-app.firebaseapp.com',
+    projectId: 'punplookloma-app',
+    storageBucket: 'punplookloma-app.firebasestorage.app',
+    messagingSenderId: '648227839229',
+    appId: '1:648227839229:web:71a7c0281943b6ab40b294',
   };
   try {
     const raw = localStorage.getItem('punplook_firebase_config_v1');
