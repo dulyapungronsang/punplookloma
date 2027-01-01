@@ -22,6 +22,28 @@ function encodeRelativeFileUrl(relPath) {
   return '../' + String(relPath).split('/').map((seg) => encodeURIComponent(seg)).join('/');
 }
 
+function getArchiveOnlineUrl(idx) {
+  if (typeof REAL_ARCHIVE_URLS === 'undefined' || typeof REAL_ARCHIVE_RELEASE_TAGS === 'undefined' || typeof REAL_ARCHIVE_RELEASE_BASE === 'undefined') {
+    return '';
+  }
+  const pair = REAL_ARCHIVE_URLS[idx];
+  if (!pair || !Array.isArray(pair)) return '';
+  const tag = REAL_ARCHIVE_RELEASE_TAGS[pair[0]];
+  if (!tag || !pair[1]) return '';
+  return `${REAL_ARCHIVE_RELEASE_BASE}${tag}/${pair[1]}`;
+}
+
+function getPhysicsCdnUrl(relPath) {
+  if (typeof PHYSICS_20_CDN_MAP === 'undefined' || typeof REAL_ARCHIVE_RELEASE_TAGS === 'undefined' || typeof REAL_ARCHIVE_RELEASE_BASE === 'undefined') {
+    return '';
+  }
+  const pair = PHYSICS_20_CDN_MAP[relPath];
+  if (!pair || !Array.isArray(pair)) return '';
+  const tag = REAL_ARCHIVE_RELEASE_TAGS[pair[0]];
+  if (!tag || !pair[1]) return '';
+  return `${REAL_ARCHIVE_RELEASE_BASE}${tag}/${pair[1]}`;
+}
+
 function ensureArchiveUnpacked() {
   if (archiveState.items) return archiveState.items;
   if (typeof REAL_ARCHIVE_RAW === 'undefined') {
@@ -42,11 +64,13 @@ function ensureArchiveUnpacked() {
     const ext = (fileName.match(/\.(pdf|zip)$/i)?.[1] || 'pdf').toLowerCase();
     const isSolution = SOLUTION_KEYWORDS_RE.test(fileName) || SOLUTION_KEYWORDS_RE.test(subFolder);
     const catInfo = catMap.get(topCat);
+    const onlineUrl = getArchiveOnlineUrl(idx);
 
     return {
       id: `realfile_${idx}`,
       relPath,
       url: encodeRelativeFileUrl(relPath),
+      onlineUrl,
       fileName,
       title: cleanTitle,
       topCat,
@@ -408,6 +432,10 @@ async function openRealPdfModal(itemOrId) {
 
   if (item.ext !== 'pdf') {
     if (isHostedOnline()) {
+      if (item.onlineUrl) {
+        window.open(item.onlineUrl, '_blank', 'noopener');
+        return;
+      }
       archiveState.activePdfItem = item;
       document.getElementById('pdfModalCatBadge').textContent = item.catShort;
       document.getElementById('pdfModalTitle').textContent = item.title;
@@ -436,7 +464,21 @@ async function openRealPdfModal(itemOrId) {
   syncPdfModalBookmarkUI();
   document.getElementById('pdfReaderModal')?.classList.remove('hidden');
 
+  const showOnlineReleasePdf = () => {
+    hidePdfFallbackView();
+    const cdnUrl = item.onlineUrl;
+    const gviewUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(cdnUrl)}`;
+    if (newTabLink) { newTabLink.classList.remove('hidden'); newTabLink.href = cdnUrl; }
+    if (dlLink) { dlLink.classList.remove('hidden'); dlLink.href = cdnUrl; dlLink.setAttribute('download', item.fileName); }
+    const frame = document.getElementById('pdfReaderFrame');
+    if (frame) frame.src = gviewUrl;
+  };
+
   const showOfflineUnavailable = () => {
+    if (item.onlineUrl) {
+      showOnlineReleasePdf();
+      return;
+    }
     if (newTabLink) newTabLink.classList.add('hidden');
     if (dlLink) dlLink.classList.add('hidden');
     showPdfFallbackView(
@@ -977,11 +1019,20 @@ function isHostedOnline() {
 
 function getPhysicsPdfUrls(fileObj, forceOnline = false) {
   const localUrl = encodeRelativeFileUrl(fileObj.relPath || '');
-  const online = fileObj.onlineUrl || localUrl;
+  const cdnUrl = getPhysicsCdnUrl(fileObj.relPath || '');
+  const online = cdnUrl || fileObj.onlineUrl || localUrl;
   if (!forceOnline && !isHostedOnline()) {
     return { viewUrl: localUrl, downloadUrl: localUrl, openUrl: localUrl, isOnline: false };
   }
-  // เมื่อเปิดบน GitHub Pages หรือไม่พบไฟล์โลคอล ให้ใช้ลิงก์ออนไลน์ที่ฝังอ่านได้จริงใน iframe + ดาวน์โหลดตรงได้
+  // เมื่อเปิดบน GitHub Pages หรือไม่พบไฟล์โลคอล ให้ใช้ GitHub Releases CDN (เร็วสุด) หรือ fallback เป็น Google Drive/Dropbox
+  if (cdnUrl) {
+    return {
+      viewUrl: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(cdnUrl)}`,
+      downloadUrl: cdnUrl,
+      openUrl: cdnUrl,
+      isOnline: true,
+    };
+  }
   const driveMatch = online.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (driveMatch) {
     const id = driveMatch[1];
