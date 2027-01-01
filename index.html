@@ -215,6 +215,13 @@
             <span class="hidden sm:inline">คลิป &amp; Live</span>
           </button>
 
+          <!-- ปุ่มเปิดคลังหนังสือเรียน & ตำราฟรีถูกลิขสิทธิ์ครบเล่ม -->
+          <button type="button" id="navBooksHubBtn" aria-label="เปิดคลังหนังสือฟรีถูกลิขสิทธิ์"
+            class="inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-heading text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+            <span aria-hidden="true">📚</span>
+            <span class="hidden sm:inline">หนังสือ</span>
+          </button>
+
           <!-- ปุ่มเปิดเครื่องมือวางแผนสอบ & คำนวณคะแนน -->
           <button type="button" id="navToolkitBtn" aria-label="เปิดเครื่องมือวางแผนสอบและคำนวณคะแนน"
             class="hidden xl:inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-[13px] whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
@@ -301,6 +308,7 @@
         <button type="button" id="mobileUniversalSearchBtn" class="mobile-nav-link w-full text-left cursor-pointer">🔍 ค้นหาทั้งระบบ</button>
         <button type="button" id="mobileTimedExamBtn" class="mobile-nav-link w-full text-left cursor-pointer">⏱ โหมดจับเวลาแบ่งช่วง</button>
         <button type="button" id="mobileMediaHubBtn" class="mobile-nav-link w-full text-left cursor-pointer">🎬 คลิปสั้นสอน &amp; Live สด</button>
+        <button type="button" id="mobileBooksHubBtn" class="mobile-nav-link w-full text-left cursor-pointer">📚 หนังสือเรียน &amp; ตำราฟรีครบเล่ม</button>
         <button type="button" id="mobileToolkitBtn" class="mobile-nav-link w-full text-left cursor-pointer">วางแผนสอบ &amp; คำนวณคะแนน กสพท</button>
         <button type="button" id="mobileChatBtn" class="mobile-nav-link w-full text-left gap-2 cursor-pointer">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -2202,6 +2210,37 @@
     </div>
   </div>
 
+  <!-- MODAL: คลังหนังสือและตำราฟรีถูกลิขสิทธิ์ฉบับเต็ม (Open Textbooks) -->
+  <div id="booksHubModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="booksHubModalTitle">
+    <div class="bg-white w-full max-w-5xl max-h-[90vh] rounded-xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-white">
+        <div class="min-w-0">
+          <h3 id="booksHubModalTitle" class="font-heading text-base sm:text-lg font-semibold text-ink">📚 หนังสือ &amp; ตำราฉบับเต็ม (แจกฟรีถูกลิขสิทธิ์ครบทุกหน้า)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">รวมตำราคุณภาพสูงที่มีฉบับพิมพ์ขาย แต่ผู้จัดทำ/มหาวิทยาลัยเปิดให้อ่านและดาวน์โหลด PDF ฟรีครบเล่ม (OpenStax CC-BY 4.0 • Siyavula)</p>
+        </div>
+        <button type="button" id="closeBooksHubBtn" aria-label="ปิดหน้าต่างหนังสือ" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 cursor-pointer shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="px-4 sm:px-6 py-3 border-b border-slate-100 bg-[#F8FAFC] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+          <button type="button" data-bh-subj="all" class="js-bh-subj pill is-active !min-h-[34px] !px-3 !text-xs">ทั้งหมด (13)</button>
+          <button type="button" data-bh-subj="ฟิสิกส์" class="js-bh-subj pill !min-h-[34px] !px-3 !text-xs">⚡ ฟิสิกส์</button>
+          <button type="button" data-bh-subj="เคมี" class="js-bh-subj pill !min-h-[34px] !px-3 !text-xs">🧪 เคมี</button>
+          <button type="button" data-bh-subj="ชีววิทยา" class="js-bh-subj pill !min-h-[34px] !px-3 !text-xs">🌿 ชีววิทยา</button>
+          <button type="button" data-bh-subj="คณิตศาสตร์" class="js-bh-subj pill !min-h-[34px] !px-3 !text-xs">📐 คณิตศาสตร์</button>
+          <button type="button" data-bh-subj="ภาษาอังกฤษ" class="js-bh-subj pill !min-h-[34px] !px-3 !text-xs">🇬🇧 ภาษาอังกฤษ</button>
+          <button type="button" data-bh-subj="คลังหนังสือรวม" class="js-bh-subj pill !min-h-[34px] !px-3 !text-xs">🌐 คลังรวม</button>
+        </div>
+        <input type="search" id="bhSearchInput" placeholder="ค้นหาชื่อหนังสือหรือวิชา..." class="input !min-h-[36px] text-xs sm:w-64" />
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#F8FAFC] space-y-3">
+        <p id="bhBooksCount" class="text-xs font-heading text-slate-600"></p>
+        <div id="bhBooksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts (ลำดับสำคัญ: ข้อมูล → utils → service → ฟีเจอร์ → app) -->
   <script src="./js/examData.js?v=1.0.0"></script>
   <script src="./js/booksData.js?v=1.0.0"></script>
@@ -2227,6 +2266,7 @@
   <script src="./js/chat.js?v=1.0.0"></script>
   <script src="./js/chatRooms.js?v=1.0.0"></script>
   <script src="./js/mediaHub.js?v=1.0.0"></script>
+  <script src="./js/booksHub.js?v=1.0.0"></script>
   <script src="./js/universalSearch.js?v=1.0.0"></script>
   <script src="./js/itemTags.js?v=1.0.0"></script>
   <script src="./js/examStatsAndTimer.js?v=1.0.0"></script>
