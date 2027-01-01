@@ -81,13 +81,15 @@ function buildArchiveBookmarkPayload(item) {
 }
 
 function setCatalogMode(mode) {
-  const valid = mode === 'archive' || mode === 'physics20' ? mode : 'interactive';
+  const valid = mode === 'archive' || mode === 'physics20' || mode === 'tcas' ? mode : 'interactive';
   archiveState.catalogMode = valid;
   const isInteractive = valid === 'interactive';
+  const isTcas = valid === 'tcas';
   const isPhysics20 = valid === 'physics20';
   const isArchive = valid === 'archive';
 
   document.getElementById('interactiveExamsPanel')?.classList.toggle('hidden', !isInteractive);
+  document.getElementById('tcasVaultPanel')?.classList.toggle('hidden', !isTcas);
   document.getElementById('physics20Panel')?.classList.toggle('hidden', !isPhysics20);
   document.getElementById('realArchivePanel')?.classList.toggle('hidden', !isArchive);
   document.getElementById('subjectChips')?.classList.toggle('hidden', !isInteractive);
@@ -106,14 +108,10 @@ function setCatalogMode(mode) {
 
   const searchInput = document.getElementById('landingSearchInput');
   if (searchInput) {
-    const archNotice = document.getElementById('realArchiveOnlineNotice');
-  if (archNotice) {
-    archNotice.classList.toggle('hidden', !(isArchive && isHostedOnline()));
-    archNotice.classList.toggle('flex', isArchive && isHostedOnline());
-  }
-
-  if (isArchive) {
+    if (isArchive) {
       searchInput.placeholder = 'ค้นหาในข้อสอบจริง 3,505 ไฟล์ เช่น สอวน ฟิสิกส์ 2566, TPAT1, A-Level, BMAT, SAT…';
+    } else if (isTcas) {
+      searchInput.placeholder = 'ค้นหา TGAT, TPAT3, PAT3, A-Level คณิต 1/2, 9 วิชาสามัญ, PAT1 หรือปี เช่น 2568, เฉลย…';
     } else if (isPhysics20) {
       searchInput.placeholder = 'ค้นหาบทฟิสิกส์ ม.ปลาย เช่น การเคลื่อนที่แนวตรง, ไฟฟ้าสถิต, คลื่น, อะตอม, โกเอก…';
     } else {
@@ -131,6 +129,10 @@ function setCatalogMode(mode) {
     archiveState.searchQuery = searchInput?.value || '';
     archiveState.currentPage = 1;
     renderRealArchive();
+  } else if (isTcas) {
+    archiveState.searchQuery = searchInput?.value || '';
+    tcasVaultState.page = 1;
+    renderTcasVaultView();
   } else if (isPhysics20) {
     archiveState.searchQuery = searchInput?.value || '';
     renderPhysics20View();
@@ -361,10 +363,17 @@ async function openRealPdfModal(itemOrId) {
   const all = ensureArchiveUnpacked();
   let item = typeof itemOrId === 'object' ? itemOrId : all.find((x) => x.id === itemOrId);
 
-  // รองรับกรณีเปิดจากหน้า Bookmarks (ทั้งไฟล์คลัง 3,505 ไฟล์ และฟิสิกส์ 20 บท)
+  // รองรับกรณีเปิดจากหน้า Bookmarks (ทั้งไฟล์คลัง 3,505 ไฟล์, TGAT/TPAT3/คณิต 296 ไฟล์ และฟิสิกส์ 20 บท)
   if (!item && typeof itemOrId === 'string') {
     const saved = state.bookmarksMap.get(itemOrId);
     if (saved) {
+      if (typeof TCAS_VAULT_FILES !== 'undefined') {
+        const tvHit = TCAS_VAULT_FILES.find((x) => x.id === saved.itemId || (saved.relPath && x.relPath === saved.relPath));
+        if (tvHit) {
+          openTcasVaultPdf(tvHit.id);
+          return;
+        }
+      }
       const p20Hit = findPhysics20ByBookmark(saved);
       if (p20Hit) {
         openPhysics20PdfDirect(p20Hit.ch, p20Hit.kind, p20Hit.file);
@@ -386,6 +395,15 @@ async function openRealPdfModal(itemOrId) {
   if (!item) {
     if (typeof showToast === 'function') showToast('ไม่พบไฟล์ PDF รายการนี้ในคลัง', 'warn');
     return;
+  }
+
+  // หากไฟล์นี้ถูกอัปโหลดไว้ใน TGAT/TPAT3/Math GitHub Releases แล้ว ให้เปิดออนไลน์ได้ทันทีแม้กดจากแท็บคลัง 3,505 ไฟล์
+  if (item.relPath && typeof TCAS_VAULT_FILES !== 'undefined') {
+    const tvMatch = TCAS_VAULT_FILES.find((x) => x.relPath === item.relPath);
+    if (tvMatch && isHostedOnline()) {
+      openTcasVaultPdf(tvMatch.id);
+      return;
+    }
   }
 
   if (item.ext !== 'pdf') {
@@ -541,6 +559,10 @@ function initRealArchiveEvents() {
       archiveState.searchQuery = q;
       archiveState.currentPage = 1;
       renderRealArchive();
+    } else if (archiveState.catalogMode === 'tcas') {
+      archiveState.searchQuery = q;
+      tcasVaultState.page = 1;
+      renderTcasVaultView();
     } else if (archiveState.catalogMode === 'physics20') {
       archiveState.searchQuery = q;
       renderPhysics20View();
@@ -554,6 +576,8 @@ function initRealArchiveEvents() {
     document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
     if (archiveState.catalogMode === 'archive') {
       document.getElementById('realArchiveResetBtn')?.click();
+    } else if (archiveState.catalogMode === 'tcas') {
+      document.getElementById('tcasVaultResetBtn')?.click();
     } else if (archiveState.catalogMode === 'physics20') {
       document.getElementById('physics20ResetBtn')?.click();
     } else {
@@ -632,8 +656,310 @@ function initRealArchiveEvents() {
   // --- Built-in PDF Exam Timer & Digital OMR Answer Sheet + Auto-Grader ---
   initPdfTimerAndOmrTools();
 
+  // --- TGAT • TPAT3 • A-Level Math 1 & 2 Online Vault (296 PDFs) ---
+  initTcasVaultEvents();
+
   // --- Physics 20 Chapters (168 PDFs: 78 Summaries + 90 Exams) ---
   initPhysics20Events();
+}
+
+// ============================================================================
+// TGAT • TPAT3 • A-LEVEL MATH 1 & 2 ONLINE VAULT (296 PDFs on GitHub Releases)
+// ============================================================================
+const tcasVaultState = {
+  group: 'all',
+  kind: 'all', // 'all' | 'exam' | 'solution' | 'content'
+  year: 'all',
+  page: 1,
+  pageSize: 12,
+};
+
+const TCAS_KIND_META = {
+  exam: { label: 'ข้อสอบ', cls: 'badge-sky' },
+  solution: { label: 'เฉลย', cls: 'bg-emerald-50 text-emerald-700' },
+  content: { label: 'สรุปเนื้อหา', cls: 'bg-amber-50 text-amber-800' },
+};
+
+function getFilteredTcasFiles() {
+  if (typeof TCAS_VAULT_FILES === 'undefined') return [];
+  const terms = (archiveState.searchQuery || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return TCAS_VAULT_FILES.filter((f) => {
+    if (tcasVaultState.group !== 'all' && f.group !== tcasVaultState.group) return false;
+    if (tcasVaultState.kind !== 'all' && f.kind !== tcasVaultState.kind) return false;
+    if (tcasVaultState.year !== 'all') {
+      if (tcasVaultState.year === '0') {
+        if (f.year !== 0) return false;
+      } else if (String(f.year) !== tcasVaultState.year) {
+        return false;
+      }
+    }
+    if (terms.length) {
+      const hay = `${f.title} ${f.catLabel} ${f.year || ''} ${TCAS_KIND_META[f.kind]?.label || ''}`.toLowerCase();
+      if (!terms.every((t) => hay.includes(t))) return false;
+    }
+    return true;
+  }).sort((a, b) => (b.year || 0) - (a.year || 0) || a.id.localeCompare(b.id));
+}
+
+function renderTcasBlueprint() {
+  const el = document.getElementById('tcasBlueprintCard');
+  if (!el || typeof TCAS_VAULT_BLUEPRINTS === 'undefined') return;
+  const bp = TCAS_VAULT_BLUEPRINTS[tcasVaultState.group] || TCAS_VAULT_BLUEPRINTS.all;
+  el.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="font-heading text-base font-semibold text-ink">📘 ${escapeHtml(bp.title)}</h3>
+      <span class="badge badge-sky">${escapeHtml(bp.meta)}</span>
+    </div>
+    <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+      ${bp.topics.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
+    </ul>
+    <p class="text-xs sm:text-sm text-slate-600 bg-surface border border-slate-200/80 rounded-lg px-3.5 py-2.5">
+      <strong class="font-heading text-dolphin">เทคนิคเตรียมสอบ:</strong> ${escapeHtml(bp.tips)}
+    </p>
+  `;
+}
+
+function renderTcasVaultView() {
+  const grid = document.getElementById('tcasVaultGrid');
+  const countEl = document.getElementById('tcasVaultCountText');
+  const emptyEl = document.getElementById('tcasVaultEmpty');
+  const pagEl = document.getElementById('tcasVaultPagination');
+  const chipsEl = document.getElementById('tcasGroupChips');
+  const yearSel = document.getElementById('tcasYearSelect');
+  if (!grid || typeof TCAS_VAULT_FILES === 'undefined') return;
+
+  if (chipsEl && typeof TCAS_VAULT_GROUPS !== 'undefined' && !chipsEl.dataset.rendered) {
+    chipsEl.dataset.rendered = '1';
+    chipsEl.innerHTML = TCAS_VAULT_GROUPS.map((g) => `
+      <button type="button" data-tcas-group="${escapeHtml(g.id)}" class="pill !min-h-[38px] text-xs ${tcasVaultState.group === g.id ? 'is-active' : ''}">
+        ${escapeHtml(g.short)} <span class="pill-count">${g.count}</span>
+      </button>
+    `).join('');
+  }
+
+  if (yearSel && !yearSel.dataset.rendered) {
+    yearSel.dataset.rendered = '1';
+    const years = [...new Set(TCAS_VAULT_FILES.map((f) => f.year).filter((y) => y > 0))].sort((a, b) => b - a);
+    yearSel.innerHTML =
+      '<option value="all">ทุกปี (2551–2569)</option>' +
+      years.map((y) => `<option value="${y}">ปี ${y}</option>`).join('') +
+      '<option value="0">ชุดรวม / สรุป / ไม่ระบุปี</option>';
+  }
+
+  document.querySelectorAll('[data-tcas-group]').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.tcasGroup === tcasVaultState.group);
+  });
+  document.querySelectorAll('.js-tcas-kind').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.tcasKind === tcasVaultState.kind);
+  });
+  if (yearSel) yearSel.value = tcasVaultState.year;
+
+  renderTcasBlueprint();
+
+  const filtered = getFilteredTcasFiles();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / tcasVaultState.pageSize));
+  if (tcasVaultState.page > totalPages) tcasVaultState.page = totalPages;
+  if (tcasVaultState.page < 1) tcasVaultState.page = 1;
+  const start = (tcasVaultState.page - 1) * tcasVaultState.pageSize;
+  const slice = filtered.slice(start, start + tcasVaultState.pageSize);
+
+  const examCnt = filtered.filter((f) => f.kind === 'exam').length;
+  const solCnt = filtered.filter((f) => f.kind === 'solution').length;
+  const contCnt = filtered.filter((f) => f.kind === 'content').length;
+  if (countEl) {
+    countEl.textContent = `พบ ${filtered.length} ไฟล์ (ข้อสอบ ${examCnt} • เฉลย ${solCnt} • สรุปเนื้อหา ${contCnt}) • หน้า ${tcasVaultState.page}/${totalPages}`;
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = '';
+    if (pagEl) pagEl.innerHTML = '';
+    emptyEl?.classList.remove('hidden');
+    return;
+  }
+
+  emptyEl?.classList.add('hidden');
+  grid.innerHTML = slice.map((f) => {
+    const km = TCAS_KIND_META[f.kind] || TCAS_KIND_META.exam;
+    const saved = state.bookmarksMap.has(f.id);
+    return `
+      <article class="exam-item">
+        <div class="space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="badge ${km.cls}">${km.label}</span>
+              ${f.year ? `<span class="badge bg-slate-100 text-slate-700">ปี ${f.year}</span>` : ''}
+              <span class="text-slate-400">${formatFileSizeKB(f.sizeKB)}</span>
+            </div>
+            <button type="button" data-tcas-bm="${escapeHtml(f.id)}" aria-pressed="${saved}"
+              title="${saved ? 'นำออกจากรายการโปรด' : 'บันทึกไฟล์นี้'}"
+              class="bookmark-btn ${saved ? 'is-saved' : ''} w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${saved ? '#FACC15' : 'none'}" stroke="${saved ? '#681F7A' : 'currentColor'}" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </button>
+          </div>
+          <h3 class="font-heading text-[15px] font-semibold text-ink leading-snug break-words">${escapeHtml(f.title)}</h3>
+          <p class="text-xs text-slate-500 truncate">${escapeHtml(f.catLabel)}</p>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" data-tcas-open="${escapeHtml(f.id)}" class="btn btn-primary flex-1 !min-h-[40px] text-sm">เปิดอ่าน</button>
+          <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="btn btn-ghost !min-h-[40px] !px-3 text-xs" title="ดาวน์โหลดตรงจาก GitHub Releases CDN">ดาวน์โหลด ⬇</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  renderTcasPagination(pagEl, tcasVaultState.page, totalPages);
+}
+
+function renderTcasPagination(container, current, total) {
+  if (!container) return;
+  if (total <= 1) { container.innerHTML = ''; return; }
+  const pages = [];
+  const add = (p) => { if (!pages.includes(p)) pages.push(p); };
+  add(1);
+  for (let p = Math.max(2, current - 2); p <= Math.min(total - 1, current + 2); p++) add(p);
+  add(total);
+  pages.sort((a, b) => a - b);
+  let html = `<button type="button" class="page-numbers" data-tcas-page="${current - 1}" ${current <= 1 ? 'disabled' : ''}>← ก่อนหน้า</button>`;
+  let prev = 0;
+  for (const p of pages) {
+    if (prev && p - prev > 1) html += '<span class="px-1.5 text-slate-400">…</span>';
+    html += `<button type="button" class="page-numbers ${p === current ? 'current' : ''}" data-tcas-page="${p}">${p}</button>`;
+    prev = p;
+  }
+  html += `<button type="button" class="page-numbers" data-tcas-page="${current + 1}" ${current >= total ? 'disabled' : ''}>ถัดไป →</button>`;
+  container.innerHTML = html;
+}
+
+async function openTcasVaultPdf(fileId) {
+  if (typeof TCAS_VAULT_FILES === 'undefined') return;
+  const f = TCAS_VAULT_FILES.find((x) => x.id === fileId);
+  if (!f) return;
+
+  const localUrl = encodeRelativeFileUrl(f.relPath || '');
+  let viewUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(f.url)}`;
+  let downloadUrl = f.url;
+  let openUrl = f.url;
+  let modeLabel = 'ออนไลน์';
+
+  if (!isHostedOnline() && f.relPath) {
+    try {
+      const probe = await fetch(localUrl, { method: 'HEAD' });
+      if (probe.ok) {
+        viewUrl = localUrl;
+        downloadUrl = localUrl;
+        openUrl = localUrl;
+        modeLabel = 'ออฟไลน์ในเครื่อง';
+      }
+    } catch {
+      // keep online release URL
+    }
+  }
+
+  hidePdfFallbackView();
+  const km = TCAS_KIND_META[f.kind] || TCAS_KIND_META.exam;
+  archiveState.activePdfItem = {
+    id: f.id,
+    relPath: f.relPath || '',
+    onlineUrl: f.url,
+    title: f.title,
+    catShort: f.catLabel,
+    ext: 'pdf',
+    sizeKB: f.sizeKB || 0,
+    isSolution: f.kind === 'solution',
+  };
+
+  document.getElementById('pdfModalCatBadge').textContent = `${f.catLabel} • ${km.label}`;
+  document.getElementById('pdfModalTitle').textContent = f.title;
+  document.getElementById('pdfModalSize').textContent = `${f.year ? `ปี ${f.year} • ` : ''}${formatFileSizeKB(f.sizeKB)} (${modeLabel})`;
+
+  const frame = document.getElementById('pdfReaderFrame');
+  if (frame) frame.src = viewUrl;
+
+  const newTabLink = document.getElementById('pdfModalOpenNewTab');
+  if (newTabLink) { newTabLink.classList.remove('hidden'); newTabLink.href = openUrl; }
+  const dlLink = document.getElementById('pdfModalDownloadLink');
+  if (dlLink) { dlLink.classList.remove('hidden'); dlLink.href = downloadUrl; dlLink.setAttribute('download', f.assetName); }
+
+  syncPdfModalBookmarkUI();
+  document.getElementById('pdfReaderModal')?.classList.remove('hidden');
+}
+
+function initTcasVaultEvents() {
+  document.getElementById('tcasGroupChips')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tcas-group]');
+    if (!btn) return;
+    tcasVaultState.group = btn.dataset.tcasGroup;
+    tcasVaultState.page = 1;
+    renderTcasVaultView();
+  });
+
+  document.querySelectorAll('.js-tcas-kind').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tcasVaultState.kind = btn.dataset.tcasKind;
+      tcasVaultState.page = 1;
+      renderTcasVaultView();
+    });
+  });
+
+  document.getElementById('tcasYearSelect')?.addEventListener('change', (e) => {
+    tcasVaultState.year = e.target.value;
+    tcasVaultState.page = 1;
+    renderTcasVaultView();
+  });
+
+  document.getElementById('tcasVaultPagination')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tcas-page]');
+    if (!btn || btn.disabled) return;
+    tcasVaultState.page = Number(btn.dataset.tcasPage) || 1;
+    renderTcasVaultView();
+    document.getElementById('tcasVaultPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('tcasVaultResetBtn')?.addEventListener('click', () => {
+    tcasVaultState.group = 'all';
+    tcasVaultState.kind = 'all';
+    tcasVaultState.year = 'all';
+    tcasVaultState.page = 1;
+    archiveState.searchQuery = '';
+    document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
+    renderTcasVaultView();
+  });
+
+  document.getElementById('tcasVaultGrid')?.addEventListener('click', (e) => {
+    const openBtn = e.target.closest('[data-tcas-open]');
+    if (openBtn) {
+      openTcasVaultPdf(openBtn.dataset.tcasOpen);
+      return;
+    }
+    const bmBtn = e.target.closest('[data-tcas-bm]');
+    if (bmBtn && typeof TCAS_VAULT_FILES !== 'undefined') {
+      const f = TCAS_VAULT_FILES.find((x) => x.id === bmBtn.dataset.tcasBm);
+      if (f) {
+        handleToggleBookmark({
+          itemId: f.id,
+          itemType: 'pdf',
+          title: f.title,
+          subject: f.catLabel,
+          gradeLevel: `${f.year ? `ปี ${f.year} • ` : ''}${TCAS_KIND_META[f.kind]?.label || 'PDF'}`,
+          relPath: f.relPath || '',
+          onlineUrl: f.url,
+        });
+      }
+    }
+  });
+
+  document.querySelectorAll('[data-posn-jump-tcas]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tcasVaultState.group = btn.dataset.posnJumpTcas || 'all';
+      tcasVaultState.kind = 'all';
+      tcasVaultState.year = 'all';
+      tcasVaultState.page = 1;
+      setCatalogMode('tcas');
+      document.getElementById('examListSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 }
 
 // ============================================================================

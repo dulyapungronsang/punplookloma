@@ -321,14 +321,17 @@
             </div>
 
             <div class="w-full md:w-auto shrink-0">
-              <div class="seg w-full sm:w-auto grid grid-cols-3 sm:inline-flex" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
-                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active !text-[11px] sm:!text-sm !px-1.5 sm:!px-3.5 !whitespace-normal sm:!whitespace-nowrap !leading-tight !py-1.5">
+              <div class="seg w-full sm:w-auto grid grid-cols-2 sm:inline-flex" role="tablist" aria-label="สลับโหมดคลังข้อสอบ">
+                <button type="button" role="tab" aria-selected="true" data-catalog-mode="interactive" class="js-catalog-mode seg-btn is-active !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
                   ซ้อมจับเวลา (11)
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-catalog-mode="physics20" class="js-catalog-mode seg-btn !text-[11px] sm:!text-sm !px-1.5 sm:!px-3.5 !whitespace-normal sm:!whitespace-nowrap !leading-tight !py-1.5">
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="tcas" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
+                  TGAT•TPAT3•คณิต (296)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="physics20" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
                   ฟิสิกส์ 20 บท (168)
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-[11px] sm:!text-sm !px-1.5 sm:!px-3.5 !whitespace-normal sm:!whitespace-nowrap !leading-tight !py-1.5">
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
                   คลัง PDF (3,505)
                 </button>
               </div>
@@ -433,6 +436,40 @@
               <button type="button" id="examEmptyResetBtn" class="btn btn-ghost">รีเซ็ตตัวกรอง</button>
               <button type="button" id="examEmptyBooksBtn" class="btn btn-primary">ไปดูชีทสรุป ม.ปลาย</button>
             </div>
+          </div>
+        </div>
+
+        <!-- PANEL D: คลังออนไลน์ TGAT • TPAT3 • A-Level คณิต 1 & 2 (296 PDF บน GitHub Releases) -->
+        <div id="tcasVaultPanel" class="hidden space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">TGAT • TPAT3 • A-Level คณิตศาสตร์ 1 &amp; 2 (ครบทุกปี)</h2>
+              <p id="tcasVaultCountText" class="text-sm text-slate-500 mt-0.5">รวม 296 ไฟล์ PDF (ข้อสอบ เฉลย และสรุปเนื้อหา ย้อนหลังปี 2551–2569) อัปโหลดออนไลน์พร้อมเปิดอ่านและดาวน์โหลดทันที</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="seg" role="tablist" aria-label="กรองประเภทเอกสาร TCAS">
+                <button type="button" data-tcas-kind="all" class="js-tcas-kind seg-btn is-active !min-h-[36px] text-xs">ทั้งหมด</button>
+                <button type="button" data-tcas-kind="exam" class="js-tcas-kind seg-btn !min-h-[36px] text-xs">ข้อสอบ</button>
+                <button type="button" data-tcas-kind="solution" class="js-tcas-kind seg-btn !min-h-[36px] text-xs">เฉลย</button>
+                <button type="button" data-tcas-kind="content" class="js-tcas-kind seg-btn !min-h-[36px] text-xs">สรุปเนื้อหา</button>
+              </div>
+              <label for="tcasYearSelect" class="sr-only">เลือกปี พ.ศ.</label>
+              <select id="tcasYearSelect" class="input w-auto min-w-[130px] text-xs !min-h-[38px]"></select>
+            </div>
+          </div>
+
+          <div id="tcasGroupChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="เลือกหมวด TGAT TPAT3 คณิต"></div>
+
+          <!-- กล่องสรุปโครงสร้างข้อสอบและเนื้อหาที่ออกสอบ (เปลี่ยนตามหมวดที่เลือก) -->
+          <div id="tcasBlueprintCard" class="card p-5 space-y-3 border-l-4" style="border-left-color: var(--primary);"></div>
+
+          <div id="tcasVaultGrid" class="posn-exam-list"></div>
+
+          <nav id="tcasVaultPagination" class="posn-pagination" aria-label="เลขหน้าข้อสอบ TCAS"></nav>
+
+          <div id="tcasVaultEmpty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ที่ตรงกับตัวกรอง</p>
+            <button type="button" id="tcasVaultResetBtn" class="btn btn-ghost">ล้างตัวกรอง TGAT/TPAT3/คณิต</button>
           </div>
         </div>
 
@@ -552,6 +589,22 @@
           <div>
             <h3 class="font-heading text-lg sm:text-xl font-semibold title-gradient mb-4">ข้อสอบเข้ามหาวิทยาลัย (TCAS / A-Level / TPAT / NETSAT)</h3>
             <div class="card-collection">
+              <button type="button" data-posn-jump-tcas="tgat1" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">📝</span>
+                <span><span class="card-item-label block">TGAT1–3 &amp; GAT ออนไลน์</span><span class="card-item-sub">106 PDF พร้อมเฉลย &amp; สรุป</span></span>
+              </button>
+              <button type="button" data-posn-jump-tcas="tpat3" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">⚙️</span>
+                <span><span class="card-item-label block">TPAT3 &amp; PAT3 วิศวะ</span><span class="card-item-sub">79 PDF ปี 2551–2569</span></span>
+              </button>
+              <button type="button" data-posn-jump-tcas="alevel_math1" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">∫</span>
+                <span><span class="card-item-label block">A-Level คณิต 1 + 9 สามัญ + PAT1</span><span class="card-item-sub">90 PDF ปี 2552–2569</span></span>
+              </button>
+              <button type="button" data-posn-jump-tcas="alevel_math2" class="card-item">
+                <span class="card-item-icon" aria-hidden="true">📊</span>
+                <span><span class="card-item-label block">A-Level คณิต 2 + 9 สามัญ</span><span class="card-item-sub">21 PDF ปี 2559–2569</span></span>
+              </button>
               <button type="button" data-posn-jump-archive="03_A-Level_ครบทุกวิชา_(2566-ปัจจุบัน)" class="card-item">
                 <span class="card-item-icon" aria-hidden="true">📘</span>
                 <span><span class="card-item-label block">ข้อสอบ A-Level ทุกวิชา</span><span class="card-item-sub">ปี 2566 – ปัจจุบัน</span></span>
@@ -1783,6 +1836,7 @@
   <script src="./js/examData.js?v=20261230c"></script>
   <script src="./js/booksData.js?v=20261230c"></script>
   <script src="./js/physics20Data.js?v=20261230c"></script>
+  <script src="./js/tcasVaultData.js?v=20260101a"></script>
   <script src="./js/realArchiveData.js?v=20261230c"></script>
   <script src="./js/leaderboardData.js?v=20261230c"></script>
   <script src="./js/chatData.js?v=20261230c"></script>
@@ -1793,9 +1847,9 @@
   <script src="./js/mistakeBank.js?v=20261230c"></script>
   <script src="./js/leaderboard.js?v=20261230c"></script>
   <script src="./js/chat.js?v=20261230c"></script>
-  <script src="./js/realArchive.js?v=20261230c"></script>
+  <script src="./js/realArchive.js?v=20260101a"></script>
   <script src="./js/flashcards.js?v=20261230c"></script>
   <script src="./js/studyToolkit.js?v=20261230c"></script>
-  <script src="./js/app.js?v=20261230d"></script>
+  <script src="./js/app.js?v=20260101a"></script>
 </body>
 </html>

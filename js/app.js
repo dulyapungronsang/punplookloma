@@ -1428,8 +1428,9 @@ function syncBookmarkViewsAndBadges() {
   renderBooksGrid();
   syncModalBookBookmarkUI();
   if (typeof syncPdfModalBookmarkUI === 'function') syncPdfModalBookmarkUI();
-  if (typeof renderRealArchive === 'function' && typeof archiveState !== 'undefined' && archiveState.catalogMode === 'archive') {
-    renderRealArchive();
+  if (typeof renderRealArchive === 'function' && typeof archiveState !== 'undefined') {
+    if (archiveState.catalogMode === 'archive') renderRealArchive();
+    else if (archiveState.catalogMode === 'tcas' && typeof renderTcasVaultView === 'function') renderTcasVaultView();
   }
   if (state.currentView === 'profile') renderProfileBookmarksPanel();
 }
@@ -1802,6 +1803,9 @@ function initEvents() {
         archiveState.currentPage = 1;
         if (archiveState.catalogMode === 'archive' && typeof renderRealArchive === 'function') {
           renderRealArchive();
+        } else if (archiveState.catalogMode === 'tcas' && typeof renderTcasVaultView === 'function') {
+          tcasVaultState.page = 1;
+          renderTcasVaultView();
         } else if (archiveState.catalogMode === 'physics20' && typeof renderPhysics20View === 'function') {
           renderPhysics20View();
         }
