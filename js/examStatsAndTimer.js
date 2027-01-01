@@ -57,23 +57,16 @@
   }
 
   function getExamStats(examId) {
+    const id = String(examId || '').trim();
     const store = loadExamStats();
-    const entry = store[String(examId || '').trim()];
-    if (!entry) {
-      return {
-        views: 0,
-        completions: 0,
-        totalTimeSpentSec: 0,
-        lastViewedAt: null,
-        lastCompletedAt: null,
-      };
-    }
+    const entry = store[id] || {};
+    const remote = firestoreStatsMap[getDocKey(id)] || {};
     return {
-      views: Number(entry.views) || 0,
-      completions: Number(entry.completions) || 0,
-      totalTimeSpentSec: Number(entry.totalTimeSpentSec) || 0,
-      lastViewedAt: entry.lastViewedAt || null,
-      lastCompletedAt: entry.lastCompletedAt || null,
+      views: Math.max(Number(entry.views) || 0, Number(remote.views) || 0),
+      completions: Math.max(Number(entry.completions) || 0, Number(remote.completions) || 0),
+      totalTimeSpentSec: Math.max(Number(entry.totalTimeSpentSec) || 0, Number(remote.totalTimeSpentSec) || 0),
+      lastViewedAt: entry.lastViewedAt || remote.lastViewedAt || null,
+      lastCompletedAt: entry.lastCompletedAt || remote.lastCompletedAt || null,
     };
   }
 
@@ -104,12 +97,47 @@
     }
   }
 
+  function getDocKey(examId) {
+    if (window.FirebaseService?.sanitizeDocId) {
+      return window.FirebaseService.sanitizeDocId(examId, 120);
+    }
+    return String(examId || '').trim().replace(/[\/\\?#%]/g, '_').slice(0, 120);
+  }
+
+  let firestoreStatsMap = {};
+  let firestoreHydrated = false;
+
+  async function hydrateStatsFromFirestore() {
+    if (!window.FirebaseService?.isFirestoreReady || !window.FirebaseService.isFirestoreReady()) return;
+    try {
+      const remote = await window.FirebaseService.fetchAllExamStats();
+      if (remote && typeof remote === 'object') {
+        firestoreStatsMap = remote;
+        firestoreHydrated = true;
+        // Refresh all visible stat badges in DOM
+        document.querySelectorAll('[data-stat-views]').forEach((el) => {
+          const id = el.getAttribute('data-stat-views');
+          if (id) updateDomStatBadges(id);
+        });
+      }
+    } catch { /* ignore */ }
+  }
+
   function recordExamView(examId) {
     const entry = ensureEntry(examId);
     if (!entry) return null;
     entry.views = (Number(entry.views) || 0) + 1;
     entry.lastViewedAt = Date.now();
     saveExamStats(examId);
+    if (window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+      const dk = getDocKey(examId);
+      if (firestoreStatsMap[dk]) {
+        firestoreStatsMap[dk].views = (Number(firestoreStatsMap[dk].views) || 0) + 1;
+      } else {
+        firestoreStatsMap[dk] = { views: entry.views, completions: entry.completions || 0 };
+      }
+      window.FirebaseService.incrementExamStat(examId, 'view');
+    }
     updateDomStatBadges(examId);
     document.dispatchEvent(new CustomEvent('punplook:examstatschange', { detail: { examId, type: 'view', stats: { ...entry } } }));
     return getExamStats(examId);
@@ -124,10 +152,24 @@
     }
     entry.lastCompletedAt = Date.now();
     saveExamStats(examId);
+    if (window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+      const dk = getDocKey(examId);
+      if (firestoreStatsMap[dk]) {
+        firestoreStatsMap[dk].completions = (Number(firestoreStatsMap[dk].completions) || 0) + 1;
+      } else {
+        firestoreStatsMap[dk] = { views: entry.views || 0, completions: entry.completions };
+      }
+      window.FirebaseService.incrementExamStat(examId, 'complete', opts.timeSpentSec || 0);
+    }
     updateDomStatBadges(examId);
     document.dispatchEvent(new CustomEvent('punplook:examstatschange', { detail: { examId, type: 'complete', stats: { ...entry } } }));
     return getExamStats(examId);
   }
+
+  // Trigger Firestore hydration shortly after startup & whenever auth settles
+  setTimeout(hydrateStatsFromFirestore, 1500);
+  setTimeout(() => { if (!firestoreHydrated) hydrateStatsFromFirestore(); }, 4000);
+  document.addEventListener('punplook:authchange', () => { hydrateStatsFromFirestore(); });
 
   function getTotalSiteExamStats() {
     const store = loadExamStats();

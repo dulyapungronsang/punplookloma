@@ -1443,8 +1443,259 @@ const PunPlookFirebase = (() => {
     return { ok: true };
   }
 
+  function sanitizeDocId(rawId, maxLen = 120) {
+    return String(rawId || '')
+      .trim()
+      .replace(/[\/\\?#%]/g, '_')
+      .slice(0, maxLen);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8. Aggregate Exam Stats (/exam_stats/{examId})
+  // ---------------------------------------------------------------------------
+  async function fetchAllExamStats() {
+    if (!db || !sdk) return {};
+    try {
+      const colRef = sdk.collection(db, 'exam_stats');
+      const snap = await sdk.getDocs(colRef);
+      const out = {};
+      snap.forEach((docSnap) => {
+        out[docSnap.id] = docSnap.data() || {};
+      });
+      return out;
+    } catch (err) {
+      console.warn('Firestore fetchAllExamStats:', err?.message || err);
+      return {};
+    }
+  }
+
+  async function incrementExamStat(examId, type = 'view', timeSpentSec = 0) {
+    if (!useFirestore()) return { ok: false, reason: 'local_only' };
+    const docId = sanitizeDocId(examId, 120);
+    if (!docId) return { ok: false };
+    try {
+      const ref = sdk.doc(db, 'exam_stats', docId);
+      const payload = {
+        updatedAt: sdk.serverTimestamp(),
+      };
+      if (type === 'view') {
+        payload.views = sdk.increment(1);
+        payload.lastViewedAt = sdk.serverTimestamp();
+      } else if (type === 'complete') {
+        payload.completions = sdk.increment(1);
+        payload.lastCompletedAt = sdk.serverTimestamp();
+        if (Number(timeSpentSec) > 0) {
+          payload.totalTimeSpentSec = sdk.increment(Math.round(Number(timeSpentSec)));
+        }
+      }
+      await sdk.setDoc(ref, payload, { merge: true });
+      return { ok: true };
+    } catch (err) {
+      console.warn('Firestore incrementExamStat:', err?.message || err);
+      return { ok: false, error: err?.message };
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 9. Media Clips (/media_clips/{clipId})
+  // ---------------------------------------------------------------------------
+  function subscribeMediaClips(cb) {
+    if (!db || !sdk) {
+      cb([]);
+      return () => {};
+    }
+    try {
+      const colRef = sdk.collection(db, 'media_clips');
+      const q = sdk.query(colRef, sdk.orderBy('createdAt', 'desc'), sdk.limit(80));
+      return sdk.onSnapshot(
+        q,
+        (snap) => {
+          const items = [];
+          snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          cb(items);
+        },
+        (err) => {
+          console.warn('Firestore subscribeMediaClips:', err?.message || err);
+          cb([]);
+        }
+      );
+    } catch (err) {
+      console.warn('Firestore subscribeMediaClips setup:', err?.message || err);
+      cb([]);
+      return () => {};
+    }
+  }
+
+  async function createMediaClip(clipData = {}) {
+    if (!useFirestore()) return { ok: false, reason: 'not_logged_in' };
+    try {
+      const colRef = sdk.collection(db, 'media_clips');
+      const docData = {
+        ownerUid: currentUser.uid,
+        title: String(clipData.title || '').slice(0, 160),
+        description: String(clipData.description || '').slice(0, 2000),
+        url: String(clipData.url || '').slice(0, 500),
+        videoUrl: String(clipData.videoUrl || clipData.url || '').slice(0, 500),
+        thumbnailUrl: String(clipData.thumbnailUrl || '').slice(0, 500),
+        subject: String(clipData.subject || 'ทั่วไป').slice(0, 60),
+        authorName: String(clipData.authorName || currentUser.displayName || 'ผู้สอน').slice(0, 60),
+        createdAt: sdk.serverTimestamp(),
+        updatedAt: sdk.serverTimestamp(),
+      };
+      const ref = await sdk.addDoc(colRef, docData);
+      return { ok: true, id: ref.id };
+    } catch (err) {
+      console.error('Firestore createMediaClip error:', err);
+      return { ok: false, error: err?.message };
+    }
+  }
+
+  async function deleteMediaClip(clipId) {
+    if (!useFirestore() || !clipId) return { ok: false };
+    try {
+      await sdk.deleteDoc(sdk.doc(db, 'media_clips', String(clipId)));
+      return { ok: true };
+    } catch (err) {
+      console.error('Firestore deleteMediaClip error:', err);
+      return { ok: false, error: err?.message };
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 10. Live Rooms (/live_rooms/{roomId}) & Comments
+  // ---------------------------------------------------------------------------
+  function subscribeLiveRooms(cb) {
+    if (!db || !sdk) {
+      cb([]);
+      return () => {};
+    }
+    try {
+      const colRef = sdk.collection(db, 'live_rooms');
+      const q = sdk.query(colRef, sdk.orderBy('createdAt', 'desc'), sdk.limit(50));
+      return sdk.onSnapshot(
+        q,
+        (snap) => {
+          const items = [];
+          snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          cb(items);
+        },
+        (err) => {
+          console.warn('Firestore subscribeLiveRooms:', err?.message || err);
+          cb([]);
+        }
+      );
+    } catch (err) {
+      console.warn('Firestore subscribeLiveRooms setup:', err?.message || err);
+      cb([]);
+      return () => {};
+    }
+  }
+
+  async function createLiveRoom(roomData = {}) {
+    if (!useFirestore()) return { ok: false, reason: 'not_logged_in' };
+    try {
+      const colRef = sdk.collection(db, 'live_rooms');
+      const docData = {
+        ownerUid: currentUser.uid,
+        title: String(roomData.title || '').slice(0, 160),
+        description: String(roomData.description || '').slice(0, 2000),
+        url: String(roomData.url || '').slice(0, 500),
+        subject: String(roomData.subject || 'ทั่วไป').slice(0, 60),
+        roomCode: String(roomData.roomCode || '').slice(0, 40),
+        hostName: String(roomData.hostName || currentUser.displayName || 'ผู้สอน').slice(0, 60),
+        isLive: roomData.isLive !== false,
+        createdAt: sdk.serverTimestamp(),
+        updatedAt: sdk.serverTimestamp(),
+      };
+      const ref = await sdk.addDoc(colRef, docData);
+      return { ok: true, id: ref.id };
+    } catch (err) {
+      console.error('Firestore createLiveRoom error:', err);
+      return { ok: false, error: err?.message };
+    }
+  }
+
+  async function updateLiveRoom(roomId, patch = {}) {
+    if (!useFirestore() || !roomId) return { ok: false };
+    try {
+      await sdk.updateDoc(sdk.doc(db, 'live_rooms', String(roomId)), {
+        ...patch,
+        updatedAt: sdk.serverTimestamp(),
+      });
+      return { ok: true };
+    } catch (err) {
+      console.error('Firestore updateLiveRoom error:', err);
+      return { ok: false, error: err?.message };
+    }
+  }
+
+  async function deleteLiveRoom(roomId) {
+    if (!useFirestore() || !roomId) return { ok: false };
+    try {
+      await sdk.deleteDoc(sdk.doc(db, 'live_rooms', String(roomId)));
+      return { ok: true };
+    } catch (err) {
+      console.error('Firestore deleteLiveRoom error:', err);
+      return { ok: false, error: err?.message };
+    }
+  }
+
+  function subscribeLiveComments(roomId, cb) {
+    if (!db || !sdk || !roomId) {
+      cb([]);
+      return () => {};
+    }
+    try {
+      const colRef = sdk.collection(db, 'live_rooms', String(roomId), 'comments');
+      const q = sdk.query(colRef, sdk.orderBy('createdAt', 'asc'), sdk.limit(100));
+      return sdk.onSnapshot(
+        q,
+        (snap) => {
+          const items = [];
+          snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          cb(items);
+        },
+        (err) => {
+          console.warn('Firestore subscribeLiveComments:', err?.message || err);
+          cb([]);
+        }
+      );
+    } catch (err) {
+      console.warn('Firestore subscribeLiveComments setup:', err?.message || err);
+      cb([]);
+      return () => {};
+    }
+  }
+
+  async function addLiveComment(roomId, text) {
+    if (!useFirestore()) return { ok: false, reason: 'not_logged_in' };
+    const clean = String(text || '').trim();
+    if (!clean || clean.length > 300) {
+      return { ok: false, error: 'ข้อความต้องมีความยาว 1–300 ตัวอักษร' };
+    }
+    try {
+      const colRef = sdk.collection(db, 'live_rooms', String(roomId), 'comments');
+      await sdk.addDoc(colRef, {
+        uid: currentUser.uid,
+        senderName: String(currentUser.displayName || currentUser.email || 'นักเรียน').slice(0, 60),
+        displayName: String(currentUser.displayName || 'นักเรียน').slice(0, 60),
+        photoURL: typeof currentUser.photoURL === 'string' && /^https?:\/\//.test(currentUser.photoURL)
+          ? currentUser.photoURL.slice(0, 500)
+          : '',
+        text: clean,
+        createdAt: sdk.serverTimestamp(),
+      });
+      return { ok: true };
+    } catch (err) {
+      console.error('Firestore addLiveComment error:', err);
+      return { ok: false, error: err?.message };
+    }
+  }
+
   return {
     isConfigured: () => IS_FIREBASE_CONFIGURED,
+    isFirestoreReady: () => Boolean(db && sdk),
+    isUsingFirestore: () => useFirestore(),
     getCurrentUser: () => currentUser,
     init,
     onAuthChange,
@@ -1475,5 +1726,17 @@ const PunPlookFirebase = (() => {
     fetchLeaderboard,
     subscribeChatRoom,
     sendChatMessage,
+    sanitizeDocId,
+    fetchAllExamStats,
+    incrementExamStat,
+    subscribeMediaClips,
+    createMediaClip,
+    deleteMediaClip,
+    subscribeLiveRooms,
+    createLiveRoom,
+    updateLiveRoom,
+    deleteLiveRoom,
+    subscribeLiveComments,
+    addLiveComment,
   };
 })();

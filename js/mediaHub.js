@@ -48,6 +48,113 @@
     } catch { /* ignore */ }
   }
 
+  let fsMediaSubscribed = false;
+  let unsubLiveComments = null;
+  let activeCommentRoomId = null;
+
+  function stopLiveCommentsSub() {
+    if (typeof unsubLiveComments === 'function') {
+      try { unsubLiveComments(); } catch { /* ignore */ }
+    }
+    unsubLiveComments = null;
+    activeCommentRoomId = null;
+  }
+
+  function ensureFirestoreMediaSync() {
+    if (fsMediaSubscribed) return;
+    if (!window.FirebaseService?.isFirestoreReady || !window.FirebaseService.isFirestoreReady()) return;
+    fsMediaSubscribed = true;
+
+    window.FirebaseService.subscribeMediaClips((remoteClips) => {
+      const s = loadStore();
+      const localOnly = s.clips.filter((c) => c.isLocalFile);
+      const mapped = (Array.isArray(remoteClips) ? remoteClips : []).map((c) => ({
+        id: c.id,
+        ownerUid: c.ownerUid || '',
+        title: c.title || 'คลิปสั้นสอน',
+        url: c.url || c.videoUrl || '',
+        isLocalFile: false,
+        author: c.authorName || 'ผู้สอน',
+        subject: c.subject || 'ทั่วไป',
+        difficulty: 'ปานกลาง',
+        grade: 'ม.4–ม.6',
+        views: 0,
+        likes: 0,
+        createdAt: c.createdAt?.toMillis ? c.createdAt.toMillis() : Date.now(),
+        isRemote: true,
+      }));
+      s.clips = [...localOnly, ...mapped];
+      saveStore(s);
+      const modal = document.getElementById('mediaHubModal');
+      if (modal && !modal.classList.contains('hidden') && mediaState.tab === 'clips' && !mediaState.activeClipId) {
+        renderMediaHub();
+      }
+    });
+
+    window.FirebaseService.subscribeLiveRooms((remoteLives) => {
+      const s = loadStore();
+      const existingById = new Map(s.lives.map((l) => [l.id, l]));
+      const mapped = (Array.isArray(remoteLives) ? remoteLives : []).map((l) => {
+        const prev = existingById.get(l.id);
+        return {
+          id: l.id,
+          ownerUid: l.ownerUid || '',
+          roomCode: l.roomCode || l.id.slice(0, 6).toUpperCase(),
+          title: l.title || 'Live สดสอน',
+          mode: l.url && !l.url.includes('meet.jit.si') ? 'link' : 'jitsi',
+          url: l.url || '',
+          subject: l.subject || 'ทั่วไป',
+          difficulty: 'ปานกลาง',
+          grade: 'ม.4–ม.6',
+          host: l.hostName || 'ผู้สอน',
+          isLive: l.isLive !== false,
+          comments: prev?.comments || [],
+          createdAt: l.createdAt?.toMillis ? l.createdAt.toMillis() : Date.now(),
+          isRemote: true,
+        };
+      });
+      s.lives = mapped;
+      saveStore(s);
+      const modal = document.getElementById('mediaHubModal');
+      if (modal && !modal.classList.contains('hidden') && mediaState.tab === 'live' && !mediaState.activeLiveId) {
+        renderMediaHub();
+      }
+    });
+  }
+
+  function startLiveCommentsSub(liveId, container) {
+    if (!window.FirebaseService?.isFirestoreReady || !window.FirebaseService.isFirestoreReady()) return;
+    if (activeCommentRoomId === liveId && unsubLiveComments) return;
+    stopLiveCommentsSub();
+    activeCommentRoomId = liveId;
+    unsubLiveComments = window.FirebaseService.subscribeLiveComments(liveId, (remoteComments) => {
+      if (activeCommentRoomId !== liveId) return;
+      const s = loadStore();
+      const hit = s.lives.find((l) => l.id === liveId);
+      if (hit) {
+        hit.comments = (Array.isArray(remoteComments) ? remoteComments : []).map((c) => ({
+          author: c.senderName || c.displayName || 'นักเรียน',
+          text: c.text || '',
+          ts: c.createdAt?.toMillis ? c.createdAt.toMillis() : Date.now(),
+        }));
+        saveStore(s);
+        const modal = document.getElementById('mediaHubModal');
+        if (modal && !modal.classList.contains('hidden') && mediaState.tab === 'live' && mediaState.activeLiveId === liveId) {
+          const chatInputFocused = document.activeElement?.id === 'mhLiveChatInput';
+          const draft = chatInputFocused ? document.activeElement.value : '';
+          renderLiveTab(container);
+          if (chatInputFocused) {
+            const inp = document.getElementById('mhLiveChatInput');
+            if (inp) { inp.value = draft; inp.focus(); }
+          }
+        }
+      }
+    });
+  }
+
+  setTimeout(ensureFirestoreMediaSync, 1600);
+  document.addEventListener('punplook:authchange', () => { ensureFirestoreMediaSync(); });
+
   // IndexedDB helpers for real uploaded video files
   function openVideoDb() {
     return new Promise((resolve, reject) => {
@@ -133,13 +240,16 @@
     mediaState.tab = tab === 'live' ? 'live' : 'clips';
     mediaState.activeClipId = null;
     mediaState.activeLiveId = null;
+    stopLiveCommentsSub();
     revokeActiveBlob();
+    ensureFirestoreMediaSync();
     modal.classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
     renderMediaHub();
   }
 
   function closeMediaHubModal() {
+    stopLiveCommentsSub();
     revokeActiveBlob();
     const modal = document.getElementById('mediaHubModal');
     if (!modal) return;
@@ -361,6 +471,21 @@
         }
       }
 
+      const subjectVal = document.getElementById('mhClipSubject')?.value || 'ฟิสิกส์';
+      if (!file && window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+        const res = await window.FirebaseService.createMediaClip({
+          title,
+          url,
+          videoUrl: url,
+          subject: subjectVal,
+          authorName: getCurrentUserLabel(),
+        });
+        if (res?.ok) {
+          if (typeof showToast === 'function') showToast('โพสต์คลิปสั้นสอนขึ้นคลาวด์แล้ว! ทุกคนเห็นพร้อมกัน', 'success');
+          return;
+        }
+      }
+
       const s = loadStore();
       s.clips.unshift({
         id,
@@ -368,7 +493,7 @@
         url: file ? '' : url,
         isLocalFile: Boolean(file),
         author: getCurrentUserLabel(),
-        subject: document.getElementById('mhClipSubject')?.value || 'ฟิสิกส์',
+        subject: subjectVal,
         difficulty: document.getElementById('mhClipDifficulty')?.value || 'ปานกลาง',
         grade: document.getElementById('mhClipGrade')?.value || 'ม.4–ม.6',
         views: 0,
@@ -476,7 +601,10 @@
         </div>
       `;
 
+      if (live.isRemote) startLiveCommentsSub(live.id, container);
+
       document.getElementById('mhLiveBackBtn')?.addEventListener('click', () => {
+        stopLiveCommentsSub();
         mediaState.activeLiveId = null;
         renderLiveTab(container);
       });
@@ -484,22 +612,43 @@
         navigator.clipboard?.writeText(roomUrl).catch(() => {});
         if (typeof showToast === 'function') showToast('คัดลอกลิงก์ห้อง Live แล้ว! ส่งให้เพื่อนเข้าเรียนได้เลย', 'success');
       });
-      document.getElementById('mhToggleLiveStatusBtn')?.addEventListener('click', () => {
+      document.getElementById('mhToggleLiveStatusBtn')?.addEventListener('click', async () => {
         const s = loadStore();
         const hit = s.lives.find((l) => l.id === live.id);
-        if (hit) { hit.isLive = !hit.isLive; saveStore(s); renderLiveTab(container); }
+        if (hit) {
+          const nextState = !hit.isLive;
+          hit.isLive = nextState;
+          saveStore(s);
+          if (hit.isRemote && window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+            await window.FirebaseService.updateLiveRoom(hit.id, { isLive: nextState });
+          }
+          renderLiveTab(container);
+        }
       });
-      document.getElementById('mhDeleteLiveBtn')?.addEventListener('click', () => {
+      document.getElementById('mhDeleteLiveBtn')?.addEventListener('click', async () => {
+        stopLiveCommentsSub();
+        if (live.isRemote && window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+          await window.FirebaseService.deleteLiveRoom(live.id);
+        }
         const s = loadStore();
         s.lives = s.lives.filter((l) => l.id !== live.id);
         saveStore(s);
         mediaState.activeLiveId = null;
         renderLiveTab(container);
       });
-      document.getElementById('mhLiveChatForm')?.addEventListener('submit', (e) => {
+      document.getElementById('mhLiveChatForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const text = String(document.getElementById('mhLiveChatInput')?.value || '').trim();
+        const inp = document.getElementById('mhLiveChatInput');
+        const text = String(inp?.value || '').trim();
         if (!text) return;
+        if (live.isRemote && window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+          if (inp) inp.value = '';
+          const res = await window.FirebaseService.addLiveComment(live.id, text);
+          if (!res?.ok && typeof showToast === 'function') {
+            showToast(res?.error || 'ส่งคอมเมนต์ไม่สำเร็จ', 'warn');
+          }
+          return;
+        }
         const s = loadStore();
         const hit = s.lives.find((l) => l.id === live.id);
         if (!hit) return;
@@ -591,21 +740,22 @@
       if (urlInp) urlInp.required = isLink;
     });
 
-    document.getElementById('mhAddLiveForm')?.addEventListener('submit', (e) => {
+    document.getElementById('mhAddLiveForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const title = String(document.getElementById('mhLiveTitle')?.value || '').trim();
       const mode = modeSel?.value || 'jitsi';
       const url = String(urlInp?.value || '').trim();
       if (!title || (mode === 'link' && !url)) return;
       const roomCode = Math.random().toString(36).slice(2, 8).toUpperCase();
-      const s = loadStore();
+      const subjectVal = document.getElementById('mhLiveSubject')?.value || 'ฟิสิกส์';
+      const liveUrl = mode === 'link' ? url : makeJitsiRoomUrl(roomCode);
       const item = {
         id: `live_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
         roomCode,
         title,
         mode,
-        url,
-        subject: document.getElementById('mhLiveSubject')?.value || 'ฟิสิกส์',
+        url: liveUrl,
+        subject: subjectVal,
         difficulty: document.getElementById('mhLiveDifficulty')?.value || 'ปานกลาง',
         grade: document.getElementById('mhLiveGrade')?.value || 'ม.4–ม.6',
         host: getCurrentUserLabel(),
@@ -613,6 +763,23 @@
         comments: [],
         createdAt: Date.now(),
       };
+
+      if (window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+        const res = await window.FirebaseService.createLiveRoom({
+          title,
+          url: liveUrl,
+          subject: subjectVal,
+          roomCode,
+          hostName: getCurrentUserLabel(),
+          isLive: true,
+        });
+        if (res?.ok && res.id) {
+          item.id = res.id;
+          item.isRemote = true;
+        }
+      }
+
+      const s = loadStore();
       s.lives.unshift(item);
       saveStore(s);
       mediaState.activeLiveId = item.id;

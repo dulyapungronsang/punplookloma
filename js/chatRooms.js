@@ -13,7 +13,67 @@
   const uiState = {
     mode: 'public', // 'public' | 'dm' | 'group'
     activeRoomId: null,
+    activeFsRoomId: null,
+    remoteMessages: [],
+    unsubRoom: null,
   };
+
+  function getFsRoomId(room) {
+    const code = String(room?.inviteCode || room?.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+    return `room_${code}`.slice(0, 60);
+  }
+
+  function stopRoomSubscription() {
+    if (typeof uiState.unsubRoom === 'function') {
+      try { uiState.unsubRoom(); } catch { /* ignore */ }
+    }
+    uiState.unsubRoom = null;
+    uiState.activeFsRoomId = null;
+    uiState.remoteMessages = [];
+  }
+
+  function startRoomSubscription(room) {
+    const fsId = getFsRoomId(room);
+    if (uiState.activeFsRoomId === fsId && uiState.unsubRoom) return;
+    stopRoomSubscription();
+    if (!window.FirebaseService?.isFirestoreReady || !window.FirebaseService.isFirestoreReady()) return;
+    uiState.activeFsRoomId = fsId;
+    uiState.unsubRoom = window.FirebaseService.subscribeChatRoom(fsId, (msgs) => {
+      if (uiState.activeFsRoomId !== fsId) return;
+      uiState.remoteMessages = (Array.isArray(msgs) ? msgs : []).map((m) => ({
+        id: m.id,
+        senderId: m.uid || '',
+        senderName: m.senderName || 'เพื่อนร่วมห้อง',
+        text: m.text || '',
+        ts: m.createdAtISO ? Date.parse(m.createdAtISO) : (m.ts || Date.now()),
+      }));
+      // Re-render only the messages scroll area to preserve composer focus
+      const scrollEl = document.getElementById('erMessagesScroll');
+      if (scrollEl && uiState.activeRoomId === room.id) {
+        const me = getCurrentSender();
+        scrollEl.innerHTML = uiState.remoteMessages.length === 0
+          ? `<div class="h-full flex flex-col items-center justify-center text-center py-10 text-slate-400 space-y-1">
+               <p class="text-2xl">${uiState.mode === 'dm' ? '💬' : '📚'}</p>
+               <p class="font-heading text-xs font-medium text-slate-600">ยังไม่มีข้อความในห้องนี้</p>
+               <p class="text-[11px]">เริ่มทักทายหรือส่งโจทย์มาคุยกันได้เลยครับ (ซิงก์เรียลไทม์)</p>
+             </div>`
+          : uiState.remoteMessages.map((m) => {
+              const mine = m.senderId === me.id;
+              return `
+                <div class="flex flex-col ${mine ? 'items-end' : 'items-start'}">
+                  <div class="max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed shadow-sm ${
+                    mine ? 'bg-[#681F7A] text-white rounded-br-sm' : 'bg-white border border-slate-200 text-ink rounded-bl-sm'
+                  }">
+                    ${!mine ? `<p class="text-[10px] font-heading font-semibold text-sky-700 mb-0.5">${esc(m.senderName)}</p>` : ''}
+                    <p class="break-words whitespace-pre-wrap">${esc(m.text)}</p>
+                  </div>
+                  <span class="text-[10px] text-slate-400 mt-0.5 px-1">${formatTime(m.ts)}</span>
+                </div>`;
+            }).join('');
+        scrollEl.scrollTop = scrollEl.scrollHeight;
+      }
+    });
+  }
 
   function esc(str) {
     return String(str || '')
@@ -79,6 +139,7 @@
   function setDrawerMode(mode) {
     uiState.mode = mode; // 'public' | 'dm' | 'group'
     uiState.activeRoomId = null;
+    stopRoomSubscription();
 
     const isExtra = mode === 'dm' || mode === 'group';
     const msgList = document.getElementById('chatMessagesList');
@@ -140,7 +201,11 @@
         return;
       }
 
-      const msgs = Array.isArray(room.messages) ? room.messages : [];
+      const useRemote = Boolean(window.FirebaseService?.isFirestoreReady && window.FirebaseService.isFirestoreReady());
+      if (useRemote) startRoomSubscription(room);
+      const msgs = useRemote && uiState.remoteMessages.length > 0
+        ? uiState.remoteMessages
+        : (Array.isArray(room.messages) ? room.messages : []);
       const me = getCurrentSender();
 
       panel.innerHTML = `
@@ -276,10 +341,27 @@
       const code = String(document.getElementById('erJoinCodeInput')?.value || '').trim().toUpperCase();
       if (!code) return;
       const store = loadStore();
-      const hit = [...store.dmRooms, ...store.groupRooms].find((r) => String(r.inviteCode).toUpperCase() === code);
+      let hit = [...store.dmRooms, ...store.groupRooms].find((r) => String(r.inviteCode).toUpperCase() === code);
       if (!hit) {
-        if (typeof showToast === 'function') showToast(`ไม่พบห้องรหัส ${code} ในเครื่องนี้`, 'warn');
-        return;
+        if (window.FirebaseService?.isFirestoreReady && window.FirebaseService.isFirestoreReady()) {
+          const isDm = uiState.mode === 'dm';
+          hit = {
+            id: `${isDm ? 'dm' : 'grp'}_join_${code.replace(/[^A-Z0-9-]/g, '')}`,
+            name: `${isDm ? 'ห้องแชท' : 'กลุ่มติว'} (${code})`,
+            peer: isDm ? 'เพื่อน' : '',
+            subject: isDm ? '' : 'กลุ่มติวร่วมกัน',
+            inviteCode: code,
+            members: [getCurrentSender().name],
+            createdAt: Date.now(),
+            messages: [],
+          };
+          getActiveCollection(store).unshift(hit);
+          saveStore(store);
+          if (typeof showToast === 'function') showToast(`เชื่อมต่อห้อง ${code} แบบเรียลไทม์แล้ว`, 'success');
+        } else {
+          if (typeof showToast === 'function') showToast(`ไม่พบห้องรหัส ${code} ในเครื่องนี้`, 'warn');
+          return;
+        }
       }
       uiState.mode = hit.id.startsWith('dm_') ? 'dm' : 'group';
       uiState.activeRoomId = hit.id;
@@ -296,6 +378,7 @@
 
   function bindRoomConversationEvents(roomId) {
     document.getElementById('erBackBtn')?.addEventListener('click', () => {
+      stopRoomSubscription();
       uiState.activeRoomId = null;
       renderExtraPanel();
     });
@@ -307,6 +390,7 @@
     });
 
     document.querySelector('[data-er-delete-room]')?.addEventListener('click', () => {
+      stopRoomSubscription();
       const store = loadStore();
       const colKey = uiState.mode === 'dm' ? 'dmRooms' : 'groupRooms';
       store[colKey] = store[colKey].filter((r) => r.id !== roomId);
@@ -316,7 +400,7 @@
       if (typeof showToast === 'function') showToast('ลบห้องแชทแล้ว', 'info');
     });
 
-    document.getElementById('erSendMsgForm')?.addEventListener('submit', (e) => {
+    document.getElementById('erSendMsgForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const input = document.getElementById('erMsgInput');
       const text = String(input?.value || '').trim();
@@ -324,6 +408,17 @@
       const store = loadStore();
       const room = getActiveCollection(store).find((r) => r.id === roomId);
       if (!room) return;
+      if (input) input.value = '';
+
+      if (window.FirebaseService?.isUsingFirestore && window.FirebaseService.isUsingFirestore()) {
+        const res = await window.FirebaseService.sendChatMessage(getFsRoomId(room), text);
+        if (!res?.ok) {
+          if (typeof showToast === 'function') showToast(res?.error || 'ส่งข้อความไม่สำเร็จ กรุณาลองใหม่', 'warn');
+        }
+        document.getElementById('erMsgInput')?.focus();
+        return;
+      }
+
       const me = getCurrentSender();
       room.messages = Array.isArray(room.messages) ? room.messages : [];
       room.messages.push({
