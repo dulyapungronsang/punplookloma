@@ -24132,6 +24132,114 @@
     });
   }
 
+  // ==========================================================================
+  // Chapter-to-Book Recommender (แนะนำหนังสือที่ตรงกับแต่ละบทเรียนอัตโนมัติ)
+  // ==========================================================================
+  const CHAPTER_KEYWORDS = [
+    // Physics
+    [/บทนำ|การวัด|หน่วย|ปริมาณ/, ['measurement', 'physics', 'fundamentals', 'introduction', 'units']],
+    [/การเคลื่อนที่|แนวตรง|โปรเจกไทล์|วงกลม|วิถีโค้ง/, ['kinematics', 'motion', 'mechanics', 'projectile']],
+    [/แรง|กฎการเคลื่อนที่|นิวตัน|แรงโน้มถ่วง/, ['mechanics', 'newton', 'force', 'gravitation', 'classical']],
+    [/งาน|พลังงาน|โมเมนตัม|การชน/, ['energy', 'momentum', 'work', 'mechanics', 'conservation']],
+    [/สมดุลกล|โมเมนต์|คาน/, ['statics', 'equilibrium', 'mechanics', 'engineering']],
+    [/ฮาร์มอนิก|สั่น|คลื่น|เสียง/, ['wave', 'sound', 'vibration', 'oscillation', 'acoustics']],
+    [/แสง|ทัศนศาสตร์|เลนส์|กระจก/, ['optics', 'light', 'laser', 'photon']],
+    [/ไฟฟ้า|กระแส|วงจร|แม่เหล็ก|เหนี่ยวนำ/, ['electromagnetism', 'electric', 'magnetic', 'circuit', 'maxwell']],
+    [/ความร้อน|แก๊ส|อุณหพลศาสตร์|เทอร์โม/, ['thermodynamics', 'heat', 'thermal', 'kinetic', 'gas']],
+    [/ของแข็ง|ของไหล|ความดัน|พลศาสตร์/, ['fluid', 'hydrodynamics', 'solid', 'elasticity', 'continuum']],
+    [/อะตอม|นิวเคลียร์|ฟิสิกส์แผนใหม่|ควอนตัม|รังสี/, ['quantum', 'atomic', 'nuclear', 'modern', 'relativity']],
+    // Chemistry
+    [/อะตอม|ตารางธาตุ|ธาตุ/, ['atomic', 'periodic', 'inorganic', 'structure', 'general chemistry']],
+    [/พันธะเคมี|โมเลกุล/, ['bonding', 'molecular', 'chemical', 'inorganic', 'structure']],
+    [/โมล|ปริมาณสาร|สูตรเคมี/, ['stoichiometry', 'general chemistry', 'quantitative', 'analytical']],
+    [/แก๊ส|ของแข็ง|ของเหลว|สารละลาย/, ['solution', 'gas', 'phase', 'physical chemistry', 'thermodynamics']],
+    [/อัตราการเกิดปฏิกิริยา|จลนศาสตร์/, ['kinetics', 'reaction', 'physical chemistry', 'rate']],
+    [/สมดุลเคมี/, ['equilibrium', 'physical chemistry', 'thermodynamics']],
+    [/กรด|เบส/, ['acid', 'base', 'analytical', 'equilibrium', 'solution']],
+    [/ไฟฟ้าเคมี|รีดอกซ์/, ['electrochemistry', 'redox', 'battery', 'corrosion']],
+    [/อินทรีย์|สารประกอบคาร์บอน|ไฮโดรคาร์บอน|พอลิเมอร์/, ['organic', 'polymer', 'synthesis', 'carbon']],
+    [/ชีวโมเลกุล|โปรตีน|คาร์โบไฮเดรต|ลิพิด/, ['biochemistry', 'protein', 'molecular', 'biological']],
+    // Biology
+    [/กล้องจุลทรรศน์|เซลล์|เยื่อหุ้ม/, ['cell', 'cytology', 'microscopy', 'biology']],
+    [/เคมีที่เป็นพื้นฐาน|สารชีวโมเลกุล/, ['biochemistry', 'molecular', 'cell']],
+    [/พันธุศาสตร์|ดีเอ็นเอ|โครโมโซม|ยีน|สังเคราะห์โปรตีน/, ['genetics', 'heredity', 'molecular', 'dna', 'evolution']],
+    [/วิวัฒนาการ|อนุกรมวิธาน|ความหลากหลาย/, ['evolution', 'taxonomy', 'diversity', 'botany', 'zoology']],
+    [/พืช|สังเคราะห์ด้วยแสง|ดอก|เนื้อเยื่อพืช/, ['botany', 'plant', 'photosynthesis', 'flora']],
+    [/ย่อยอาหาร|หายใจ|หมุนเวียนเลือด|ขับถ่าย|ภูมิคุ้มกัน/, ['anatomy', 'physiology', 'human', 'blood', 'immune']],
+    [/ประสาท|อวัยวะรับความรู้สึก|ต่อมไร้ท่อ|ฮอร์โมน|การเคลื่อนที่ของสัตว์/, ['neuro', 'physiology', 'hormone', 'endocrine', 'anatomy']],
+    [/สืบพันธุ์|การเจริญเติบโต|เอ็มบริโอ/, ['reproduction', 'embryology', 'development', 'anatomy']],
+    [/นิเวศ|ประชากร|สิ่งแวดล้อม|ไบโอม/, ['ecology', 'environment', 'population', 'ecosystem']],
+    [/จุลินทรีย์|แบคทีเรีย|ไวรัส/, ['microbiology', 'bacteria', 'virus', 'immunology']],
+    // Math
+    [/เซต|ตรรกศาสตร์/, ['set theory', 'logic', 'discrete', 'foundations', 'proof']],
+    [/จำนวนจริง|ทฤษฎีจำนวน/, ['number theory', 'real', 'algebra', 'arithmetic']],
+    [/ความสัมพันธ์|ฟังก์ชัน|เอกซ์โพเนนเชียล|ลอการิทึม/, ['algebra', 'function', 'precalculus', 'calculus']],
+    [/เรขาคณิตวิเคราะห์|ภาคตัดกรวย/, ['analytic geometry', 'geometry', 'conic', 'coordinate']],
+    [/ตรีโกณมิติ/, ['trigonometry', 'geometry', 'triangle']],
+    [/เมทริกซ์|เวกเตอร์/, ['matrix', 'matrices', 'linear algebra', 'vector']],
+    [/จำนวนเชิงซ้อน/, ['complex', 'analysis', 'algebra']],
+    [/ลำดับ|อนุกรม/, ['series', 'sequence', 'calculus', 'analysis']],
+    [/แคลคูลัส|ลิมิต|อนุพันธ์|อินทิเกรต/, ['calculus', 'differential', 'integral', 'analysis']],
+    [/ความน่าจะเป็น|การนับ|คอมบินา/, ['probability', 'combinatorics', 'discrete', 'statistics']],
+    [/สถิติ|ข้อมูล/, ['statistics', 'probability', 'data', 'regression']],
+  ];
+
+  function recommendForChapter(subjectLabel, chapterTitle, maxItems = 3) {
+    const subjPool = OFFICIAL_FREE_BOOKS.filter((b) => b.subject === subjectLabel);
+    if (!subjPool.length) return [];
+
+    const chText = String(chapterTitle || '').toLowerCase();
+    const keywords = [];
+    for (const [re, kws] of CHAPTER_KEYWORDS) {
+      if (re.test(chText)) {
+        for (const k of kws) if (!keywords.includes(k)) keywords.push(k);
+      }
+    }
+
+    if (!keywords.length) {
+      return subjPool.slice(0, maxItems);
+    }
+
+    const scored = subjPool.map((b) => {
+      const hay = (b.title + ' ' + b.desc).toLowerCase();
+      let score = 0;
+      for (const kw of keywords) {
+        if (b.title.toLowerCase().includes(kw)) score += 3;
+        else if (hay.includes(kw)) score += 1;
+      }
+      return { b, score };
+    });
+
+    scored.sort((x, y) => y.score - x.score);
+    const hits = scored.filter((s) => s.score > 0).slice(0, maxItems).map((s) => s.b);
+    return hits.length ? hits : subjPool.slice(0, maxItems);
+  }
+
+  function renderChapterStrip(subjectLabel, chapterTitle) {
+    const picks = recommendForChapter(subjectLabel, chapterTitle, 3);
+    if (!picks.length) return '';
+    return `
+      <div class="px-4 sm:px-5 py-3 border-t border-slate-100 bg-surface/60 flex flex-wrap items-center gap-2">
+        <span class="font-heading text-[11px] font-semibold text-[#681F7A] shrink-0">📚 หนังสือแนะนำสำหรับบทนี้:</span>
+        <div class="flex flex-wrap gap-1.5 min-w-0">
+          ${picks.map((b) => `
+            <a href="${esc(b.url)}" target="_blank" rel="noopener" data-bh-open="${esc(b.id)}"
+              title="${esc(b.title)} — ${esc(b.publisher)}"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#681F7A] hover:text-[#681F7A] text-[11px] text-slate-700 font-medium transition max-w-[260px] truncate">
+              <span aria-hidden="true">📖</span>
+              <span class="truncate">${esc(b.title)}</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  window.BooksRecommender = {
+    recommendForChapter,
+    renderChapterStrip,
+  };
+
   window.OFFICIAL_FREE_BOOKS = OFFICIAL_FREE_BOOKS;
   window.openBooksHubModal = openBooksHubModal;
   window.closeBooksHubModal = closeBooksHubModal;

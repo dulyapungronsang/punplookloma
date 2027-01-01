@@ -1246,7 +1246,7 @@ function renderPhysics20View() {
               ${renderList(exams, 'exam')}
             </div>` : ''}
         </div>
-      </article>
+              \n      </article>
     `);
   }
 
@@ -1454,7 +1454,7 @@ function renderBiology25View() {
               ${renderList(exams, 'exam')}
             </div>` : ''}
         </div>
-      </article>
+              \n      </article>
     `);
   }
 
@@ -1605,7 +1605,7 @@ function renderChemistry14View() {
               ${renderList(exams, 'exam')}
             </div>` : ''}
         </div>
-      </article>
+              \n      </article>
     `);
   }
 
@@ -1756,7 +1756,7 @@ function renderMath15View() {
               ${renderList(exams, 'exam')}
             </div>` : ''}
         </div>
-      </article>
+              \n      </article>
     `);
   }
 
