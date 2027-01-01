@@ -123,7 +123,7 @@
       .streak-pill.is-goal-met { background: #facc15; color: #0f172a; }
     }
   </style>
-  <link rel="stylesheet" href="./css/styles.css?v=20261230c" />
+  <link rel="stylesheet" href="./css/styles.css?v=20270101m" />
   <script>
     (function () {
       try {
@@ -190,6 +190,14 @@
             class="hidden items-center gap-1.5 min-h-[36px] px-2.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-heading text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
             <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
             <span id="navPomodoroTime" class="tabular-nums">25:00</span>
+          </button>
+
+          <!-- ปุ่มค้นหาครอบคลุมทั้งระบบ (Ctrl+K) -->
+          <button type="button" id="navUniversalSearchBtn" aria-label="ค้นหาทั้งเว็บ (Ctrl+K)" title="ค้นหาทั้งเว็บ (Ctrl+K)"
+            class="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 rounded-lg text-slate-600 bg-slate-100/80 hover:bg-slate-200/80 border border-slate-200/90 font-heading text-[12px] whitespace-nowrap shrink-0 transition cursor-pointer">
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden lg:inline">ค้นหา</span>
+            <kbd class="hidden xl:inline text-[10px] px-1 py-0.5 rounded bg-white border border-slate-200 text-slate-400">Ctrl+K</kbd>
           </button>
 
           <!-- ปุ่มเปิดโหมดจับเวลาสอบ & แบ่งเวลาแนะนำ -->
@@ -2172,6 +2180,31 @@
     </div>
   </div>
 
+  <!-- MODAL: ระบบค้นหาครอบคลุมทั้งระบบ (Global Spotlight — Ctrl+K) -->
+  <div id="universalSearchModal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-sm flex items-start justify-center pt-[8vh] p-3 sm:p-5" role="dialog" aria-modal="true" aria-label="ค้นหาครอบคลุมทั้งระบบ">
+    <div class="bg-white w-full max-w-2xl max-h-[80vh] rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center gap-2.5 bg-white">
+        <span class="text-lg shrink-0" aria-hidden="true">🔍</span>
+        <input type="search" id="usSearchInput" autocomplete="off" placeholder="ค้นหาได้ทั้งเว็บ: ชื่อข้อสอบ บทเรียน วิชา คลิป Live หรือกลุ่มติว..."
+          class="flex-1 bg-transparent text-sm sm:text-base text-ink focus:outline-none placeholder:text-slate-400" />
+        <button type="button" id="closeUniversalSearchBtn" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-heading text-slate-600 cursor-pointer shrink-0">ESC</button>
+      </div>
+      <div class="px-4 py-2 border-b border-slate-100 bg-[#F8FAFC] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-us-filter="all" class="js-us-filter pill is-active !min-h-[30px] !px-2.5 !text-[11px]">ทั้งหมด</button>
+        <button type="button" data-us-filter="content" class="js-us-filter pill !min-h-[30px] !px-2.5 !text-[11px]">เนื้อหา (510)</button>
+        <button type="button" data-us-filter="archive" class="js-us-filter pill !min-h-[30px] !px-2.5 !text-[11px]">คลัง PDF &amp; TCAS</button>
+        <button type="button" data-us-filter="mock" class="js-us-filter pill !min-h-[30px] !px-2.5 !text-[11px]">ข้อสอบจำลอง</button>
+        <button type="button" data-us-filter="media" class="js-us-filter pill !min-h-[30px] !px-2.5 !text-[11px]">คลิป &amp; Live</button>
+        <button type="button" data-us-filter="chat" class="js-us-filter pill !min-h-[30px] !px-2.5 !text-[11px]">แชท</button>
+      </div>
+      <div id="usResultsList" class="flex-1 overflow-y-auto p-2.5 space-y-1"></div>
+      <div class="px-4 py-2 border-t border-slate-100 bg-[#F8FAFC] flex items-center justify-between text-[11px] text-slate-500">
+        <span id="usResultCount">พร้อมค้นหาทั้งระบบ</span>
+        <span>กด Ctrl+K เพื่อเปิดค้นหาได้ทุกหน้า</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts (ลำดับสำคัญ: ข้อมูล → utils → service → ฟีเจอร์ → app) -->
   <script src="./js/examData.js?v=20261230c"></script>
   <script src="./js/booksData.js?v=20261230c"></script>
@@ -2197,6 +2230,7 @@
   <script src="./js/chat.js?v=20270101f"></script>
   <script src="./js/chatRooms.js?v=20270101k"></script>
   <script src="./js/mediaHub.js?v=20270101l"></script>
+  <script src="./js/universalSearch.js?v=20270101m"></script>
   <script src="./js/itemTags.js?v=20270101i"></script>
   <script src="./js/examStatsAndTimer.js?v=20270101i"></script>
   <script src="./js/realArchive.js?v=20270101i"></script>

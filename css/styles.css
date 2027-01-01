@@ -594,3 +594,82 @@ html[data-theme="dark"] #examSetupModal .js-setup-sol-mode.bg-white {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
+
+/* ============================================================================
+ * Eye-Comfort & Calm UI Polish (ลดความล้าสายตา อ่านนาน ๆ ไม่มึนหัว)
+ * ============================================================================ */
+body {
+  letter-spacing: 0.005em;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.exam-item {
+  padding: 1.15rem 1.25rem;
+  gap: 0.9rem;
+  border-radius: 0.9rem;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.exam-item:hover {
+  transform: translateY(-1px);
+}
+
+.exam-item h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.48;
+}
+
+/* Keep chapter rows calm and breathable */
+#contentHubPanel article.card li {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+#contentHubPanel article.card li p.text-sm {
+  line-height: 1.5;
+}
+
+/* Softer badge weight so dense tag rows stay easy to scan */
+[data-stat-views],
+[data-stat-done] {
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+/* Smooth subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
+
+/* Gentle modal entrance */
+#universalSearchModal:not(.hidden) > div,
+#timedExamModal:not(.hidden) > div,
+#mediaHubModal:not(.hidden) > div {
+  animation: pplCalmFadeIn 160ms ease-out;
+}
+
+@keyframes pplCalmFadeIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Dark-mode safe subtle tweaks for new modals */
+html[data-theme="dark"] #universalSearchModal .hover\:bg-\[\#F3ECFA\]\/50:hover {
+  background-color: rgba(139, 92, 246, 0.16) !important;
+}
+
