@@ -106,279 +106,79 @@ const ENGLISH_10_CHAPTERS = [
     "grade": "ม.4",
     "book": "Grammar & TGAT1 / A-Level",
     "title": "บทที่ 1 12 Tenses & Time Markers",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_01.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 1 12 Tenses & Time Markers (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_01_Tenses_และตัวบอกเวลา/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_01.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 6,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_01.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 1 12 Tenses & Time Markers (2 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_01_Tenses_และตัวบอกเวลา/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_01.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 2,
     "grade": "ม.4",
     "book": "Grammar & Error ID",
     "title": "บทที่ 2 Subject–Verb Agreement & Quantifiers",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_02.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 2 Subject–Verb Agreement & Quantifiers (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_02_Subject_Verb_Agreement/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_02.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 6,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_02.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 2 Subject–Verb Agreement & Quantifiers (2 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_02_Subject_Verb_Agreement/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_02.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 3,
     "grade": "ม.4",
     "book": "Grammar & Cloze Test",
     "title": "บทที่ 3 Active & Passive Voice",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_03.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 3 Active & Passive Voice (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_03_Active_และ_Passive_Voice/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_03.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 5,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_03.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 3 Active & Passive Voice (2 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_03_Active_และ_Passive_Voice/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_03.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 4,
     "grade": "ม.5",
     "book": "Grammar & A-Level",
     "title": "บทที่ 4 If-Clauses (Conditionals) & Wish",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_04.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 4 If-Clauses (Conditionals) & Wish (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_04_If_Clauses_และ_Wish/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_04.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 6,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_04.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 4 If-Clauses (Conditionals) & Wish (2 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_04_If_Clauses_และ_Wish/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_04.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 5,
     "grade": "ม.5",
     "book": "Grammar & Error ID",
     "title": "บทที่ 5 Gerund, Infinitive & Participles",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_05.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 5 Gerund, Infinitive & Participles (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_05_Gerund_Infinitive_Participles/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_05.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 5,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_05.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 5 Gerund, Infinitive & Participles (2 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_05_Gerund_Infinitive_Participles/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_05.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 6,
     "grade": "ม.5",
     "book": "Grammar & Reading",
     "title": "บทที่ 6 Relative Clauses & Connectors",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_06.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 6 Relative Clauses & Connectors (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_06_Relative_Clauses_และ_Connectors/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_06.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 5,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_06.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 6 Relative Clauses & Connectors (2 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_06_Relative_Clauses_และ_Connectors/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_06.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 7,
     "grade": "ม.6",
     "book": "A-Level & TGAT1",
     "title": "บทที่ 7 Error Identification (เทคนิคจับผิดไวยากรณ์)",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_07.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 7 Error Identification (เทคนิคจับผิดไวยากรณ์) (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_07_Error_Identification/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_07.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 5,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_07.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 7 Error Identification (เทคนิคจับผิดไวยากรณ์) (1 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_07_Error_Identification/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_07.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 8,
     "grade": "ม.6",
     "book": "TGAT1 & A-Level",
     "title": "บทที่ 8 Vocabulary, Collocations & Phrasal Verbs",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_08.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 8 Vocabulary, Collocations & Phrasal Verbs (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_08_Vocabulary_และ_Phrasal_Verbs/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_08.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 5,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_08.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 8 Vocabulary, Collocations & Phrasal Verbs (1 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_08_Vocabulary_และ_Phrasal_Verbs/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_08.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 8,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 9,
     "grade": "ม.6",
     "book": "TGAT1 (Speaking)",
     "title": "บทที่ 9 Conversation & Speaking Expressions (TGAT1)",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_09.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 9 Conversation & Speaking Expressions (TGAT1) (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_09_Conversation_และ_Speaking/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_09.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 5,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_09.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 9 Conversation & Speaking Expressions (TGAT1) (1 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_09_Conversation_และ_Speaking/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_09.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   },
   {
     "ch": 10,
     "grade": "ม.6",
     "book": "TGAT1 & A-Level (Reading)",
     "title": "บทที่ 10 Reading Comprehension & Cloze Test",
-    "summaries": [
-      {
-        "fileName": "สรุปเนื้อหาเข้มข้น_บทที่_10.html",
-        "title": "⭐ สรุปไวยากรณ์และเทคนิคเข้มข้น บทที่ 10 Reading Comprehension & Cloze Test (พิมพ์เป็น PDF ได้)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_10_Reading_Comprehension_และ_Cloze/01_สรุปเนื้อหา/สรุปเนื้อหาเข้มข้น_บทที่_10.html",
-        "onlineUrl": "",
-        "source": "สรุปเข้ม TGAT1 / A-Level",
-        "sizeKB": 5,
-        "isHtml": true
-      }
-    ],
-    "exams": [
-      {
-        "fileName": "ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_10.html",
-        "title": "📝 ข้อสอบท้ายบทเรียน บทที่ 10 Reading Comprehension & Cloze Test (1 ข้อ • ตรวจทันทีพร้อมเฉลย)",
-        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/บทที่_10_Reading_Comprehension_และ_Cloze/02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_10.html",
-        "onlineUrl": "",
-        "source": "ข้อสอบท้ายบทเรียน Interactive",
-        "sizeKB": 9,
-        "isHtml": true
-      }
-    ]
+    "summaries": [],
+    "exams": []
   }
 ];

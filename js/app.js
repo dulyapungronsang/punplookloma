@@ -1317,8 +1317,6 @@ function renderRememberedAccountCard() {
   const provLabel =
     profile.providerId === 'google.com'
       ? 'Google / Gmail'
-      : profile.providerId === 'github.com'
-      ? 'GitHub'
       : profile.providerId === 'anonymous'
       ? 'โหมดทดลองด่วน'
       : 'อีเมล';
@@ -2192,19 +2190,14 @@ function initEvents() {
   const handleOAuthLogin = async (provider) => {
     const remember = document.getElementById('authRememberMe')?.checked !== false;
     const gBtn = document.getElementById('googleLoginBtn');
-    const ghBtn = document.getElementById('githubLoginBtn');
     if (gBtn) gBtn.disabled = true;
-    if (ghBtn) ghBtn.disabled = true;
-    const res = provider === 'github'
-      ? await PunPlookFirebase.loginWithGithub(remember)
-      : await PunPlookFirebase.loginWithGoogle(remember);
+    const res = await PunPlookFirebase.loginWithGoogle(remember);
     if (gBtn) gBtn.disabled = false;
-    if (ghBtn) ghBtn.disabled = false;
     if (!res.ok) {
       showAuthError(res.error);
     } else {
       closeAuthModal();
-      const label = provider === 'github' ? 'GitHub' : 'Google';
+      const label = 'Google';
       showToast(
         res.isDemo ? `เข้าสู่ระบบด้วย ${label} สำเร็จ (โหมดทดลอง)` : `เข้าสู่ระบบด้วย ${label} สำเร็จ`,
         'success'
@@ -2213,7 +2206,6 @@ function initEvents() {
   };
 
   document.getElementById('googleLoginBtn')?.addEventListener('click', () => handleOAuthLogin('google'));
-  document.getElementById('githubLoginBtn')?.addEventListener('click', () => handleOAuthLogin('github'));
 
   document.getElementById('guestQuickLoginBtn')?.addEventListener('click', async () => {
     const btn = document.getElementById('guestQuickLoginBtn');

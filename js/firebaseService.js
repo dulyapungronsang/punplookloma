@@ -3,7 +3,7 @@
  *
  * วิธีตั้งค่าใช้งานจริงกับ Firebase Console (https://console.firebase.google.com/):
  * 1. สร้างโปรเจกต์ใหม่ -> เพิ่ม Web App (</>) -> คัดลอกค่า firebaseConfig มาวางแทนที่ด้านล่าง
- * 2. ไปที่เมนู Authentication > Sign-in method -> เปิดใช้งาน "Google", "GitHub" และ "Email/Password"
+ * 2. ไปที่เมนู Authentication > Sign-in method -> เปิดใช้งาน "Google" และ "Email/Password"
  *    - สำหรับ GitHub: สร้าง OAuth App ที่ https://github.com/settings/developers แล้วนำ Authorization callback URL
  *      จาก Firebase (https://YOUR_PROJECT_ID.firebaseapp.com/__/auth/handler) ไปใส่ จากนั้นนำ Client ID / Client Secret กลับมาใส่ใน Firebase
  * 3. ไปที่ Authentication > Settings > Authorized domains -> เพิ่มโดเมนจริงของคุณ เช่น dulyapungronsang.github.io
@@ -182,7 +182,7 @@ function translateFirebaseError(err) {
   }
   if (code.includes('email-already-in-use')) return 'อีเมลนี้ถูกใช้งานแล้ว กรุณาเข้าสู่ระบบแทนการสมัครใหม่';
   if (code.includes('account-exists-with-different-credential')) {
-    return 'อีเมลนี้เคยลงทะเบียนไว้ด้วยวิธีอื่นแล้ว (เช่น Google หรือ GitHub) กรุณาเข้าสู่ระบบด้วยวิธีเดิม';
+    return 'อีเมลนี้เคยลงทะเบียนไว้ด้วยวิธีอื่นแล้ว (เช่น Google) กรุณาเข้าสู่ระบบด้วยวิธีเดิม';
   }
   if (code.includes('operation-not-allowed')) {
     return 'ยังไม่ได้เปิดใช้งานผู้ให้บริการล็อกอินนี้ใน Firebase Console (Authentication > Sign-in method)';
@@ -421,7 +421,6 @@ const PunPlookFirebase = (() => {
     if (!profile) return { ok: false, error: 'ไม่พบข้อมูลบัญชีที่จดจำไว้ใน Cookie' };
     if (IS_FIREBASE_CONFIGURED && auth && sdk) {
       if (profile.providerId === 'google.com') return loginWithGoogle(true);
-      if (profile.providerId === 'github.com') return loginWithGithub(true);
       return { ok: false, reason: 'require_password', email: profile.email || '' };
     }
     persistDemoSession(profile, true);
@@ -557,37 +556,6 @@ const PunPlookFirebase = (() => {
     persistDemoSession(demoUser, rememberMe);
     notifyListeners(demoUser);
     return { ok: true, provider: 'google.com', isDemo: true };
-  }
-
-  async function loginWithGithub(rememberMe = true) {
-    if (IS_FIREBASE_CONFIGURED && auth && sdk) {
-      try {
-        await applyFirebasePersistence(rememberMe);
-        const provider = new sdk.GithubAuthProvider();
-        provider.addScope('read:user');
-        provider.addScope('user:email');
-        await sdk.signInWithPopup(auth, provider);
-        return { ok: true, provider: 'github.com' };
-      } catch (err) {
-        return { ok: false, error: translateFirebaseError(err) };
-      }
-    }
-
-    // โหมดทดลอง GitHub Login
-    ensureDemoHistorySeeded();
-    const accounts = readDemo(DEMO_ACCOUNTS_STORAGE_KEY, {});
-    const existing = accounts['github-student@punplookloma.dev'];
-    const demoUser = {
-      uid: 'demo_student_github',
-      displayName: existing?.displayName || 'นักเรียนตัวอย่าง (GitHub)',
-      email: 'github-student@punplookloma.dev',
-      photoURL: '',
-      providerId: 'github.com',
-      isDemo: true,
-    };
-    persistDemoSession(demoUser, rememberMe);
-    notifyListeners(demoUser);
-    return { ok: true, provider: 'github.com', isDemo: true };
   }
 
   async function loginAsGuest() {
@@ -1481,7 +1449,6 @@ const PunPlookFirebase = (() => {
     init,
     onAuthChange,
     loginWithGoogle,
-    loginWithGithub,
     loginAsGuest,
     loginWithEmail,
     registerWithEmail,
