@@ -40,14 +40,26 @@
  * เพื่อให้สามารถทดสอบระบบล็อกอิน บันทึกคะแนน แก้ไขชื่อโปรไฟล์ และดูกราฟสถิติได้ทันที
  */
 
-const firebaseConfig = {
-  apiKey: 'YOUR_FIREBASE_API_KEY',               // <-- วาง apiKey จาก Firebase Console ที่นี่
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com', // <-- วาง authDomain ที่นี่
-  projectId: 'YOUR_PROJECT_ID',                  // <-- วาง projectId ที่นี่
-  storageBucket: 'YOUR_PROJECT_ID.appspot.com',  // <-- วาง storageBucket ที่นี่
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID', // <-- วาง messagingSenderId ที่นี่
-  appId: 'YOUR_APP_ID',                          // <-- วาง appId ที่นี่
-};
+const firebaseConfig = (() => {
+  const base = {
+    apiKey: 'YOUR_FIREBASE_API_KEY',               // <-- วาง apiKey จาก Firebase Console ที่นี่
+    authDomain: 'YOUR_PROJECT_ID.firebaseapp.com', // <-- วาง authDomain ที่นี่
+    projectId: 'YOUR_PROJECT_ID',                  // <-- วาง projectId ที่นี่
+    storageBucket: 'YOUR_PROJECT_ID.appspot.com',  // <-- วาง storageBucket ที่นี่
+    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID', // <-- วาง messagingSenderId ที่นี่
+    appId: 'YOUR_APP_ID',                          // <-- วาง appId ที่นี่
+  };
+  try {
+    const raw = localStorage.getItem('punplook_firebase_config_v1');
+    if (raw) {
+      const ov = JSON.parse(raw);
+      if (ov && typeof ov === 'object' && ov.apiKey && ov.projectId) {
+        return { ...base, ...ov };
+      }
+    }
+  } catch { /* ignore */ }
+  return base;
+})();
 
 // ตรวจสอบว่าได้ใส่ค่า Firebase Key จริงแล้วหรือยัง
 const IS_FIREBASE_CONFIGURED =

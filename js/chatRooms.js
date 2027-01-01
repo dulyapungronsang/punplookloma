@@ -8,6 +8,7 @@
 
 (function () {
   const STORAGE_KEY = 'punplook_chat_rooms_v1';
+  const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('punplook_chat_rooms_v1') : null;
 
   const uiState = {
     mode: 'public', // 'public' | 'dm' | 'group'
@@ -38,6 +39,7 @@
   function saveStore(store) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      bc?.postMessage({ type: 'sync', ts: Date.now() });
     } catch {
       // ignore quota errors
     }
@@ -349,6 +351,13 @@
       btn.addEventListener('click', () => {
         setDrawerMode('public');
       });
+    });
+
+    // Live cross-tab sync
+    bc?.addEventListener('message', () => {
+      if (uiState.mode === 'dm' || uiState.mode === 'group') {
+        renderExtraPanel();
+      }
     });
   }
 

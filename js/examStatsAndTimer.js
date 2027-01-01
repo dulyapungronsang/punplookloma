@@ -10,6 +10,7 @@
 
 (function () {
   const STATS_STORAGE_KEY = 'punplook_exam_stats_v1';
+  const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('punplook_stats_v1') : null;
 
   let statsCache = null;
 
@@ -25,13 +26,19 @@
     return statsCache;
   }
 
-  function saveExamStats() {
+  function saveExamStats(changedId) {
     try {
       localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(loadExamStats()));
+      if (changedId) bc?.postMessage({ type: 'stat', examId: changedId });
     } catch {
       // ignore storage quota errors
     }
   }
+
+  bc?.addEventListener('message', (e) => {
+    statsCache = null;
+    if (e?.data?.examId) updateDomStatBadges(e.data.examId);
+  });
 
   function ensureEntry(examId) {
     const store = loadExamStats();
@@ -102,7 +109,7 @@
     if (!entry) return null;
     entry.views = (Number(entry.views) || 0) + 1;
     entry.lastViewedAt = Date.now();
-    saveExamStats();
+    saveExamStats(examId);
     updateDomStatBadges(examId);
     document.dispatchEvent(new CustomEvent('punplook:examstatschange', { detail: { examId, type: 'view', stats: { ...entry } } }));
     return getExamStats(examId);
@@ -116,7 +123,7 @@
       entry.totalTimeSpentSec = (Number(entry.totalTimeSpentSec) || 0) + Math.round(Number(opts.timeSpentSec));
     }
     entry.lastCompletedAt = Date.now();
-    saveExamStats();
+    saveExamStats(examId);
     updateDomStatBadges(examId);
     document.dispatchEvent(new CustomEvent('punplook:examstatschange', { detail: { examId, type: 'complete', stats: { ...entry } } }));
     return getExamStats(examId);

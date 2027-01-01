@@ -1,20 +1,25 @@
 /* ============================================================================
- * mediaHub.js
- * ระบบคลิปสั้นสอน (Shorts/Reels) และระบบ Live สดสอน (Camera/Screen/Link)
- * - Version 1.0: เริ่มต้นสะอาด 100% ข้อมูลจริงจากผู้ใช้งาน
- * - บันทึกจริงใน localStorage (`punplook_media_hub_v1`) พร้อมเตรียมเชื่อมต่อ Firestore/WebRTC ใน V1
- * - แสดง Tag มาตรฐาน 3 อย่าง (ความยาก • วิชา • ระดับชั้น) ผ่าน ItemTags
+ * mediaHub.js (Version 1.1 — Real Multi-User Live + Video Upload + Live Sync)
+ * ระบบคลิปสั้นสอน (Shorts/Reels) และระบบ Live สดสอน
+ * - Live สดสอนข้ามเครื่องจริงผ่าน Jitsi Meet (`meet.jit.si`) ไม่ต้องตั้งเซิร์ฟเวอร์เอง
+ *   รองรับกล้อง, ไมค์, แชร์หน้าจอ, หลายคนเข้าเรียนพร้อมกันได้ทันที!
+ * - คลิปสั้นสอน: รองรับทั้งวางลิงก์ (YouTube / Shorts / Vimeo / .mp4)
+ *   และอัปโหลดไฟล์วิดีโอจริงจากเครื่อง (เก็บใน IndexedDB ไม่ติดลิมิต localStorage)
+ * - ซิงก์ข้ามแท็บแบบเรียลไทม์ผ่าน BroadcastChannel
  * ============================================================================ */
 
 (function () {
   const STORAGE_KEY = 'punplook_media_hub_v1';
+  const IDB_NAME = 'punplook_video_clips_db';
+  const IDB_STORE = 'videos';
+  const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('punplook_media_v1') : null;
 
   const mediaState = {
     tab: 'clips', // 'clips' | 'live'
     subjectFilter: 'all',
     activeClipId: null,
     activeLiveId: null,
-    activeStream: null,
+    activeBlobUrl: null,
   };
 
   function esc(str) {
@@ -32,66 +37,94 @@
       if (parsed && Array.isArray(parsed.clips) && Array.isArray(parsed.lives)) {
         return parsed;
       }
-    } catch {
-      // ignore
-    }
+    } catch { /* ignore */ }
     return { clips: [], lives: [] };
   }
 
   function saveStore(store) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    } catch {
-      // ignore
+      bc?.postMessage({ type: 'sync', ts: Date.now() });
+    } catch { /* ignore */ }
+  }
+
+  // IndexedDB helpers for real uploaded video files
+  function openVideoDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveVideoBlob(id, file) {
+    const db = await openVideoDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(file, id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function loadVideoBlob(id) {
+    const db = await openVideoDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(id);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function deleteVideoBlob(id) {
+    try {
+      const db = await openVideoDb();
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete(id);
+    } catch { /* ignore */ }
+  }
+
+  function revokeActiveBlob() {
+    if (mediaState.activeBlobUrl) {
+      try { URL.revokeObjectURL(mediaState.activeBlobUrl); } catch { /* ignore */ }
+      mediaState.activeBlobUrl = null;
     }
   }
 
   function getCurrentUserLabel() {
     const u = typeof state !== 'undefined' && state.currentUser ? state.currentUser : null;
     if (u) return u.displayName || u.name || (u.email ? u.email.split('@')[0] : 'ผู้สอน');
-    return 'ผู้สอน (เครื่องนี้)';
+    return 'ผู้สอน';
   }
 
   function parseVideoEmbed(rawUrl) {
     const url = String(rawUrl || '').trim();
     if (!url) return null;
-    // YouTube / Shorts / Live
     const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
     if (ytMatch) {
-      return {
-        kind: 'iframe',
-        embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`,
-        externalUrl: url,
-      };
+      return { kind: 'iframe', embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`, externalUrl: url };
     }
-    // Vimeo
     const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
     if (vimeoMatch) {
-      return {
-        kind: 'iframe',
-        embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
-        externalUrl: url,
-      };
+      return { kind: 'iframe', embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`, externalUrl: url };
     }
-    // Direct video file
     if (/\.(mp4|webm|ogg)(\?|#|$)/i.test(url)) {
       return { kind: 'video', embedUrl: url, externalUrl: url };
     }
-    // External room link (Google Meet / Zoom / Jitsi / etc.)
     return { kind: 'link', embedUrl: '', externalUrl: url };
   }
 
-  function stopLocalStream() {
-    if (mediaState.activeStream) {
-      try {
-        mediaState.activeStream.getTracks().forEach((t) => t.stop());
-      } catch {
-        // ignore
-      }
-      mediaState.activeStream = null;
-    }
-    const vid = document.getElementById('mhLocalLiveVideo');
-    if (vid) vid.srcObject = null;
+  function makeJitsiRoomUrl(roomCode) {
+    const clean = String(roomCode || '').replace(/[^a-zA-Z0-9_-]/g, '');
+    return `https://meet.jit.si/PunPlookLoma_${clean}`;
   }
 
   function openMediaHubModal(tab = 'clips') {
@@ -100,13 +133,14 @@
     mediaState.tab = tab === 'live' ? 'live' : 'clips';
     mediaState.activeClipId = null;
     mediaState.activeLiveId = null;
+    revokeActiveBlob();
     modal.classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
     renderMediaHub();
   }
 
   function closeMediaHubModal() {
-    stopLocalStream();
+    revokeActiveBlob();
     const modal = document.getElementById('mediaHubModal');
     if (!modal) return;
     modal.classList.add('hidden');
@@ -119,7 +153,6 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
-
     const body = document.getElementById('mediaHubBody');
     if (!body) return;
     if (mediaState.tab === 'live') renderLiveTab(body);
@@ -127,13 +160,12 @@
   }
 
   // --------------------------------------------------------------------------
-  // TAB 1: SHORT TEACHING CLIPS (Shorts / Reels)
+  // TAB 1: SHORT TEACHING CLIPS (URL + Real File Upload via IndexedDB)
   // --------------------------------------------------------------------------
-  function renderClipsTab(container) {
-    stopLocalStream();
+  async function renderClipsTab(container) {
+    revokeActiveBlob();
     const store = loadStore();
 
-    // Active clip viewer
     if (mediaState.activeClipId) {
       const clip = store.clips.find((c) => c.id === mediaState.activeClipId);
       if (!clip) {
@@ -141,14 +173,29 @@
         renderClipsTab(container);
         return;
       }
-      const parsed = parseVideoEmbed(clip.url);
+
       let playerHtml = '';
-      if (parsed?.kind === 'iframe') {
-        playerHtml = `<iframe src="${esc(parsed.embedUrl)}" class="w-full h-[60vh] rounded-xl bg-black border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      } else if (parsed?.kind === 'video') {
-        playerHtml = `<video src="${esc(parsed.embedUrl)}" controls autoplay class="w-full max-h-[60vh] rounded-xl bg-black"></video>`;
+      if (clip.isLocalFile) {
+        try {
+          const blob = await loadVideoBlob(clip.id);
+          if (blob) {
+            mediaState.activeBlobUrl = URL.createObjectURL(blob);
+            playerHtml = `<video src="${mediaState.activeBlobUrl}" controls autoplay playsinline class="w-full max-h-[60vh] rounded-xl bg-black"></video>`;
+          } else {
+            playerHtml = `<div class="rounded-xl bg-slate-900 text-white p-8 text-center text-sm">ไม่พบไฟล์วิดีโอนี้ในเบราว์เซอร์เครื่องนี้</div>`;
+          }
+        } catch {
+          playerHtml = `<div class="rounded-xl bg-slate-900 text-white p-8 text-center text-sm">ไม่สามารถเปิดไฟล์วิดีโอได้</div>`;
+        }
       } else {
-        playerHtml = `<div class="rounded-xl bg-slate-900 text-white p-8 text-center space-y-3"><p class="text-sm">เปิดดูคลิปจากลิงก์ต้นฉบับด้านล่าง</p><a href="${esc(clip.url)}" target="_blank" rel="noopener" class="btn btn-primary">เปิดคลิปในแท็บใหม่ ↗</a></div>`;
+        const parsed = parseVideoEmbed(clip.url);
+        if (parsed?.kind === 'iframe') {
+          playerHtml = `<iframe src="${esc(parsed.embedUrl)}" class="w-full h-[60vh] rounded-xl bg-black border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else if (parsed?.kind === 'video') {
+          playerHtml = `<video src="${esc(parsed.embedUrl)}" controls autoplay class="w-full max-h-[60vh] rounded-xl bg-black"></video>`;
+        } else {
+          playerHtml = `<div class="rounded-xl bg-slate-900 text-white p-8 text-center space-y-3"><p class="text-sm">เปิดดูคลิปจากลิงก์ต้นฉบับด้านล่าง</p><a href="${esc(clip.url)}" target="_blank" rel="noopener" class="btn btn-primary">เปิดคลิปในแท็บใหม่ ↗</a></div>`;
+        }
       }
 
       container.innerHTML = `
@@ -165,7 +212,7 @@
             <h4 class="font-heading text-base font-semibold text-ink">${esc(clip.title)}</h4>
             <div class="flex flex-wrap items-center gap-1.5">
               ${window.ItemTags ? window.ItemTags.renderHtml({ title: clip.title, subject: clip.subject, difficulty: clip.difficulty, grade: clip.grade }, false) : ''}
-              <span class="text-xs text-slate-500">👁 ดู ${clip.views || 0} ครั้ง • โดย ${esc(clip.author)}</span>
+              <span class="text-xs text-slate-500">👁 ดู ${clip.views || 0} ครั้ง • โดย ${esc(clip.author)}${clip.isLocalFile ? ' • ไฟล์อัปโหลด' : ''}</span>
             </div>
           </div>
         </div>
@@ -188,6 +235,7 @@
         const s = loadStore();
         s.clips = s.clips.filter((c) => c.id !== clip.id);
         saveStore(s);
+        if (clip.isLocalFile) deleteVideoBlob(clip.id);
         mediaState.activeClipId = null;
         renderClipsTab(container);
         if (typeof showToast === 'function') showToast('ลบคลิปแล้ว', 'info');
@@ -200,13 +248,20 @@
     container.innerHTML = `
       <div class="space-y-5">
         <form id="mhAddClipForm" class="card p-4 bg-surface space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="font-heading text-sm font-semibold text-ink">+ เพิ่มคลิปสั้นสอน (YouTube / Shorts / MP4)</h4>
-            <span class="text-[11px] text-slate-500">Version 1.0</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-heading text-sm font-semibold text-ink">+ เพิ่มคลิปสั้นสอน (ลิงก์ YouTube / Shorts หรืออัปโหลดไฟล์วิดีโอ)</h4>
+            <span class="text-[11px] text-emerald-700 font-medium">รองรับไฟล์ .mp4 / .webm</span>
           </div>
           <div class="grid sm:grid-cols-2 gap-2.5">
             <input type="text" id="mhClipTitle" required maxlength="100" placeholder="หัวข้อคลิป เช่น เทคนิคแก้อสมการใน 60 วิ" class="input !min-h-[38px] text-xs" />
-            <input type="url" id="mhClipUrl" required placeholder="วางลิงก์ YouTube / Shorts / Vimeo / .mp4" class="input !min-h-[38px] text-xs" />
+            <input type="url" id="mhClipUrl" placeholder="วางลิงก์ YouTube / Shorts / Vimeo / .mp4" class="input !min-h-[38px] text-xs" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-dashed border-[#681F7A]/40 bg-[#F3ECFA]/50 text-[#681F7A] cursor-pointer hover:bg-[#F3ECFA] transition">
+              <span>📁 หรือเลือกไฟล์วิดีโอจากเครื่อง</span>
+              <input type="file" id="mhClipFileInput" accept="video/mp4,video/webm,video/ogg,video/*" class="hidden" />
+            </label>
+            <span id="mhClipFileName" class="text-[11px] text-slate-500"></span>
           </div>
           <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
             <select id="mhClipSubject" class="input !min-h-[36px] text-xs">
@@ -249,7 +304,7 @@
           ? `<div class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-2">
                <p class="text-3xl">🎬</p>
                <p class="font-heading text-sm font-semibold text-ink">ยังไม่มีคลิปสั้นสอน</p>
-               <p class="text-xs text-slate-500">วางลิงก์ YouTube Shorts หรือไฟล์ .mp4 ด้านบนเพื่อสร้างคลิปแรก (ข้อมูลจริงจากผู้ใช้งาน)</p>
+               <p class="text-xs text-slate-500">วางลิงก์ YouTube Shorts หรือเลือกไฟล์วิดีโอจากเครื่องด้านบนเพื่อสร้างคลิปแรก</p>
              </div>`
           : `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                ${filtered.map((c) => `
@@ -274,32 +329,55 @@
       </div>
     `;
 
+    const fileInput = document.getElementById('mhClipFileInput');
+    const fileLabel = document.getElementById('mhClipFileName');
+    fileInput?.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      if (fileLabel) fileLabel.textContent = f ? `เลือกแล้ว: ${f.name} (${(f.size / 1048576).toFixed(1)} MB)` : '';
+    });
+
     document.getElementById('mhClipFilterSubj')?.addEventListener('change', (e) => {
       mediaState.subjectFilter = e.target.value;
       renderClipsTab(container);
     });
 
-    document.getElementById('mhAddClipForm')?.addEventListener('submit', (e) => {
+    document.getElementById('mhAddClipForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const title = String(document.getElementById('mhClipTitle')?.value || '').trim();
       const url = String(document.getElementById('mhClipUrl')?.value || '').trim();
-      if (!title || !url) return;
+      const file = fileInput?.files?.[0] || null;
+      if (!title || (!url && !file)) {
+        if (typeof showToast === 'function') showToast('กรุณากรอกหัวข้อและวางลิงก์หรือเลือกไฟล์วิดีโอ', 'warn');
+        return;
+      }
+
+      const id = `clip_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+      if (file) {
+        try {
+          await saveVideoBlob(id, file);
+        } catch {
+          if (typeof showToast === 'function') showToast('บันทึกไฟล์วิดีโอไม่สำเร็จ (พื้นที่เบราว์เซอร์ไม่พอ)', 'warn');
+          return;
+        }
+      }
+
       const s = loadStore();
       s.clips.unshift({
-        id: `clip_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        id,
         title,
-        url,
+        url: file ? '' : url,
+        isLocalFile: Boolean(file),
+        author: getCurrentUserLabel(),
         subject: document.getElementById('mhClipSubject')?.value || 'ฟิสิกส์',
         difficulty: document.getElementById('mhClipDifficulty')?.value || 'ปานกลาง',
         grade: document.getElementById('mhClipGrade')?.value || 'ม.4–ม.6',
-        author: getCurrentUserLabel(),
         views: 0,
         likes: 0,
         createdAt: Date.now(),
       });
       saveStore(s);
       renderClipsTab(container);
-      if (typeof showToast === 'function') showToast('เพิ่มคลิปสั้นสอนแล้ว!', 'success');
+      if (typeof showToast === 'function') showToast('โพสต์คลิปสั้นสอนเรียบร้อยแล้ว!', 'success');
     });
 
     document.querySelectorAll('[data-mh-open-clip]').forEach((btn) => {
@@ -318,7 +396,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // TAB 2: LIVE TEACHING STREAMS
+  // TAB 2: LIVE TEACHING STREAMS (Real Multi-User via Jitsi Meet + Links)
   // --------------------------------------------------------------------------
   function renderLiveTab(container) {
     const store = loadStore();
@@ -330,21 +408,26 @@
         renderLiveTab(container);
         return;
       }
-      const parsed = live.mode === 'link' ? parseVideoEmbed(live.url) : null;
       const comments = Array.isArray(live.comments) ? live.comments : [];
+      const parsed = live.mode === 'link' ? parseVideoEmbed(live.url) : null;
+      const roomUrl = live.mode === 'jitsi' ? makeJitsiRoomUrl(live.roomCode || live.id) : live.url;
 
       let stageHtml = '';
-      if (live.mode === 'camera') {
+      if (live.mode === 'jitsi') {
         stageHtml = `
           <div class="space-y-2">
-            <div class="relative rounded-xl overflow-hidden bg-slate-900 aspect-video flex items-center justify-center">
-              <video id="mhLocalLiveVideo" autoplay muted playsinline class="w-full h-full object-cover"></video>
-              <span class="absolute top-3 left-3 badge ${live.isLive ? 'bg-rose-600 text-white' : 'bg-slate-700 text-white'}">${live.isLive ? '🔴 LIVE' : 'สิ้นสุดแล้ว'}</span>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="mhStartCamBtn" class="btn btn-primary !min-h-[36px] text-xs">📷 เปิดกล้องสด</button>
-              <button type="button" id="mhStartScreenBtn" class="btn btn-ghost !min-h-[36px] text-xs">🖥 แชร์หน้าจอ</button>
-              <button type="button" id="mhStopStreamBtn" class="btn btn-ghost !min-h-[36px] text-xs text-rose-600">⏹ หยุดส่งภาพ</button>
+            <iframe
+              src="${esc(roomUrl)}#config.prejoinPageEnabled=false&userInfo.displayName=${encodeURIComponent(getCurrentUserLabel())}"
+              class="w-full h-[55vh] min-h-[380px] rounded-xl bg-slate-900 border border-slate-200"
+              allow="camera; microphone; fullscreen; display-capture; autoplay"
+              allowfullscreen>
+            </iframe>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-emerald-700 font-medium">🟢 ถ่ายทอดสดข้ามเครื่องจริง (กล้อง • ไมค์ • แชร์จอ • ส่งลิงก์ให้เพื่อนเข้าได้ทันที)</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="mhCopyLiveLinkBtn" class="btn btn-ghost !min-h-[32px] !px-2.5 text-[11px]">📋 คัดลอกลิงก์ห้อง</button>
+                <a href="${esc(roomUrl)}" target="_blank" rel="noopener" class="btn btn-primary !min-h-[32px] !px-2.5 text-[11px]">เปิดเต็มจอ ↗</a>
+              </div>
             </div>
           </div>`;
       } else if (parsed?.kind === 'iframe') {
@@ -354,7 +437,7 @@
           <div class="rounded-xl bg-slate-900 text-white aspect-video p-6 flex flex-col items-center justify-center text-center gap-3">
             <span class="badge bg-rose-600 text-white">🔴 ห้อง Live สด</span>
             <p class="font-heading text-base font-semibold">${esc(live.title)}</p>
-            <a href="${esc(live.url)}" target="_blank" rel="noopener" class="btn btn-primary">เข้าร่วมห้อง Live ↗</a>
+            <a href="${esc(roomUrl)}" target="_blank" rel="noopener" class="btn btn-primary">เข้าร่วมห้อง Live ↗</a>
           </div>`;
       }
 
@@ -394,9 +477,12 @@
       `;
 
       document.getElementById('mhLiveBackBtn')?.addEventListener('click', () => {
-        stopLocalStream();
         mediaState.activeLiveId = null;
         renderLiveTab(container);
+      });
+      document.getElementById('mhCopyLiveLinkBtn')?.addEventListener('click', () => {
+        navigator.clipboard?.writeText(roomUrl).catch(() => {});
+        if (typeof showToast === 'function') showToast('คัดลอกลิงก์ห้อง Live แล้ว! ส่งให้เพื่อนเข้าเรียนได้เลย', 'success');
       });
       document.getElementById('mhToggleLiveStatusBtn')?.addEventListener('click', () => {
         const s = loadStore();
@@ -404,38 +490,11 @@
         if (hit) { hit.isLive = !hit.isLive; saveStore(s); renderLiveTab(container); }
       });
       document.getElementById('mhDeleteLiveBtn')?.addEventListener('click', () => {
-        stopLocalStream();
         const s = loadStore();
         s.lives = s.lives.filter((l) => l.id !== live.id);
         saveStore(s);
         mediaState.activeLiveId = null;
         renderLiveTab(container);
-      });
-      document.getElementById('mhStartCamBtn')?.addEventListener('click', async () => {
-        try {
-          stopLocalStream();
-          const st = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-          mediaState.activeStream = st;
-          const v = document.getElementById('mhLocalLiveVideo');
-          if (v) v.srcObject = st;
-        } catch {
-          if (typeof showToast === 'function') showToast('ไม่สามารถเข้าถึงกล้อง/ไมค์ได้ กรุณาอนุญาตสิทธิ์ในเบราว์เซอร์', 'warn');
-        }
-      });
-      document.getElementById('mhStartScreenBtn')?.addEventListener('click', async () => {
-        try {
-          stopLocalStream();
-          const st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
-          mediaState.activeStream = st;
-          const v = document.getElementById('mhLocalLiveVideo');
-          if (v) v.srcObject = st;
-        } catch {
-          if (typeof showToast === 'function') showToast('ยกเลิกหรือเบราว์เซอร์ไม่รองรับการแชร์หน้าจอ', 'warn');
-        }
-      });
-      document.getElementById('mhStopStreamBtn')?.addEventListener('click', () => {
-        stopLocalStream();
-        if (typeof showToast === 'function') showToast('หยุดส่งภาพแล้ว', 'info');
       });
       document.getElementById('mhLiveChatForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -452,18 +511,17 @@
       return;
     }
 
-    // List + Create Live form
     container.innerHTML = `
       <div class="space-y-5">
         <form id="mhAddLiveForm" class="card p-4 bg-surface space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="font-heading text-sm font-semibold text-ink">🔴 สร้างห้อง Live สดสอน</h4>
-            <span class="text-[11px] text-slate-500">เลือกเปิดกล้อง/แชร์จอ หรือวางลิงก์ YouTube Live / Meet / Zoom</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-heading text-sm font-semibold text-ink">🔴 สร้างห้อง Live สดสอน (ถ่ายทอดสดได้จริงทันที)</h4>
+            <span class="text-[11px] text-emerald-700 font-medium">รองรับ Jitsi Meet ฟรี ไม่ต้องตั้งเซิร์ฟเวอร์</span>
           </div>
           <div class="grid sm:grid-cols-2 gap-2.5">
             <input type="text" id="mhLiveTitle" required maxlength="100" placeholder="ชื่อไลฟ์ เช่น ติวโค้งสุดท้ายฟิสิกส์ A-Level" class="input !min-h-[38px] text-xs" />
             <select id="mhLiveMode" class="input !min-h-[38px] text-xs">
-              <option value="camera">เปิดกล้อง / แชร์หน้าจอสดจากเบราว์เซอร์</option>
+              <option value="jitsi">ห้อง Live สดข้ามเครื่อง (Jitsi — กล้อง/ไมค์/แชร์จอ/ส่งลิงก์ได้จริง)</option>
               <option value="link">วางลิงก์ YouTube Live / Google Meet / Zoom</option>
             </select>
           </div>
@@ -493,7 +551,7 @@
               <option value="ม.4–ม.6" selected>ม.4–ม.6</option>
               <option value="ม.1–ม.3">ม.1–ม.3</option>
             </select>
-            <button type="submit" class="btn !min-h-[36px] bg-rose-600 hover:bg-rose-700 text-white text-xs col-span-3 sm:col-span-1">เริ่ม Live</button>
+            <button type="submit" class="btn !min-h-[36px] bg-rose-600 hover:bg-rose-700 text-white text-xs col-span-3 sm:col-span-1">เปิด Live</button>
           </div>
         </form>
 
@@ -501,7 +559,7 @@
           ? `<div class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-2">
                <p class="text-3xl">📡</p>
                <p class="font-heading text-sm font-semibold text-ink">ยังไม่มีห้อง Live สดในขณะนี้</p>
-               <p class="text-xs text-slate-500">กด "เริ่ม Live" ด้านบนเพื่อเปิดห้องสอนสดของคุณได้ทันที (ข้อมูลจริงจากผู้ใช้งาน)</p>
+               <p class="text-xs text-slate-500">กด "เปิด Live" ด้านบนเพื่อสร้างห้องสอนสดข้ามเครื่องผ่าน Jitsi Meet หรือวางลิงก์ Meet/Zoom/YouTube Live</p>
              </div>`
           : `<div class="grid sm:grid-cols-2 gap-3.5">
                ${store.lives.map((l) => `
@@ -509,7 +567,7 @@
                    <div class="space-y-1.5">
                      <div class="flex items-center justify-between gap-2">
                        <span class="badge ${l.isLive ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700'}">${l.isLive ? '🔴 LIVE' : 'จบการสอนแล้ว'}</span>
-                       <span class="text-[11px] text-slate-500">💬 ${(l.comments || []).length}</span>
+                       <span class="text-[11px] text-slate-500">${l.mode === 'jitsi' ? 'Jitsi Live จริง' : 'ลิงก์ภายนอก'} • 💬 ${(l.comments || []).length}</span>
                      </div>
                      <h5 class="font-heading text-sm font-semibold text-ink">${esc(l.title)}</h5>
                      <div class="flex flex-wrap gap-1">
@@ -536,12 +594,14 @@
     document.getElementById('mhAddLiveForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const title = String(document.getElementById('mhLiveTitle')?.value || '').trim();
-      const mode = modeSel?.value || 'camera';
+      const mode = modeSel?.value || 'jitsi';
       const url = String(urlInp?.value || '').trim();
       if (!title || (mode === 'link' && !url)) return;
+      const roomCode = Math.random().toString(36).slice(2, 8).toUpperCase();
       const s = loadStore();
       const item = {
         id: `live_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        roomCode,
         title,
         mode,
         url,
@@ -557,7 +617,7 @@
       saveStore(s);
       mediaState.activeLiveId = item.id;
       renderLiveTab(container);
-      if (typeof showToast === 'function') showToast('สร้างห้อง Live สดเรียบร้อยแล้ว!', 'success');
+      if (typeof showToast === 'function') showToast('เปิดห้อง Live สดเรียบร้อยแล้ว! ส่งลิงก์ให้เพื่อนเข้าเรียนได้เลย', 'success');
     });
 
     document.querySelectorAll('[data-mh-open-live]').forEach((btn) => {
@@ -585,6 +645,12 @@
         mediaState.activeLiveId = null;
         renderMediaHub();
       });
+    });
+
+    // Live cross-tab sync
+    bc?.addEventListener('message', () => {
+      const modal = document.getElementById('mediaHubModal');
+      if (modal && !modal.classList.contains('hidden')) renderMediaHub();
     });
   }
 
