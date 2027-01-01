@@ -1942,9 +1942,11 @@
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
-      <div class="seg w-full" role="tablist" aria-label="เลือกห้องแชท">
-        <button type="button" role="tab" aria-selected="true" data-chat-tab="national" class="js-chat-room-tab seg-btn is-active flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate">แชทรวมทั้งประเทศ</button>
-        <button type="button" role="tab" aria-selected="false" data-chat-tab="province" class="js-chat-room-tab seg-btn flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate"><span id="chatProvinceTabLabel">แชทจังหวัดกรุงเทพมหานคร</span></button>
+      <div class="seg w-full grid grid-cols-4 gap-0.5" role="tablist" aria-label="เลือกห้องแชท">
+        <button type="button" role="tab" aria-selected="true" data-chat-tab="national" class="js-chat-room-tab seg-btn is-active text-[11px] !min-h-[36px] !px-1.5 truncate">ทั้งประเทศ</button>
+        <button type="button" role="tab" aria-selected="false" data-chat-tab="province" class="js-chat-room-tab seg-btn text-[11px] !min-h-[36px] !px-1.5 truncate"><span id="chatProvinceTabLabel">จังหวัด</span></button>
+        <button type="button" role="tab" aria-selected="false" data-extra-chat-tab="dm" class="js-extra-chat-tab seg-btn text-[11px] !min-h-[36px] !px-1.5 truncate">🔒 ส่วนตัว</button>
+        <button type="button" role="tab" aria-selected="false" data-extra-chat-tab="group" class="js-extra-chat-tab seg-btn text-[11px] !min-h-[36px] !px-1.5 truncate">👥 กลุ่ม</button>
       </div>
       <div class="flex items-center justify-between gap-2 pt-0.5">
         <div class="flex items-center gap-1.5 min-w-0 text-[11px] text-slate-500">
@@ -1957,6 +1959,7 @@
       </div>
     </div>
     <div id="chatMessagesList" class="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[#F8FAFC]" aria-live="polite"></div>
+    <div id="chatExtraRoomsPanel" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden"></div>
     <div class="p-3 border-t border-slate-200/80 bg-white">
       <div id="chatGuestPrompt" class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg bg-[#E0F2FE]/70 border border-[#0284C7]/25">
         <span class="text-xs text-ink">อ่านข้อความได้อิสระ ล็อกอินเพื่อร่วมคุย</span>
@@ -2163,6 +2166,7 @@
   <script src="./js/mistakeBank.js?v=20261230c"></script>
   <script src="./js/leaderboard.js?v=20270101f"></script>
   <script src="./js/chat.js?v=20270101f"></script>
+  <script src="./js/chatRooms.js?v=20270101k"></script>
   <script src="./js/itemTags.js?v=20270101i"></script>
   <script src="./js/examStatsAndTimer.js?v=20270101i"></script>
   <script src="./js/realArchive.js?v=20270101i"></script>
