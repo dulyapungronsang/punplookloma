@@ -1,7 +1,7 @@
 /* ============================================================================
  * examStatsAndTimer.js
  * 1) ระบบนับสถิติจริง: ยอดคนกดดูข้อสอบ (Views) & ยอดทำข้อสอบเสร็จ (Completions)
- *    - โหมด Beta: เริ่มต้นที่ 0 จริงทั้งหมด ไม่มีตัวเลขปลอม (เก็บใน localStorage)
+ *    - Version 1.0: นับยอดจริงเริ่มต้นที่ 0 (เก็บใน localStorage)
  *    - อัปเดต badge บนหน้าเว็บแบบเรียลไทม์ทุกจุดที่มี data-stat-views / data-stat-done
  * 2) โหมดจับเวลาพร้อมเลือกข้อสอบ + คำนวณแบ่งเวลาแนะนำ (ข้อกา / ข้อเขียน)
  *    - ตัวอย่าง: 60 นาที 60 ข้อ -> แนะนำทำข้อกาเสร็จใน 40 นาที และข้อเขียน 20 นาที
@@ -750,7 +750,7 @@
     // Open buttons
     document.getElementById('navTimedExamBtn')?.addEventListener('click', () => openTimedExamModal());
     document.getElementById('mobileTimedExamBtn')?.addEventListener('click', () => {
-      document.getElementById('mobileDrawer')?.classList.add('hidden');
+      document.getElementById('mobileMenu')?.classList.add('hidden');
       openTimedExamModal();
     });
     document.getElementById('heroTimedExamBtn')?.addEventListener('click', () => openTimedExamModal());

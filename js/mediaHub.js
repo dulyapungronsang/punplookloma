@@ -1,7 +1,7 @@
 /* ============================================================================
  * mediaHub.js
  * ระบบคลิปสั้นสอน (Shorts/Reels) และระบบ Live สดสอน (Camera/Screen/Link)
- * - โหมด Beta: เริ่มต้นสะอาด 100% ไม่มีคลิป/ห้อง Live/ยอดวิว/แชทปลอม
+ * - Version 1.0: เริ่มต้นสะอาด 100% ข้อมูลจริงจากผู้ใช้งาน
  * - บันทึกจริงใน localStorage (`punplook_media_hub_v1`) พร้อมเตรียมเชื่อมต่อ Firestore/WebRTC ใน V1
  * - แสดง Tag มาตรฐาน 3 อย่าง (ความยาก • วิชา • ระดับชั้น) ผ่าน ItemTags
  * ============================================================================ */
@@ -202,7 +202,7 @@
         <form id="mhAddClipForm" class="card p-4 bg-surface space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h4 class="font-heading text-sm font-semibold text-ink">+ เพิ่มคลิปสั้นสอน (YouTube / Shorts / MP4)</h4>
-            <span class="text-[11px] text-slate-500">โหมด Beta: บันทึกจริงในเครื่อง</span>
+            <span class="text-[11px] text-slate-500">Version 1.0</span>
           </div>
           <div class="grid sm:grid-cols-2 gap-2.5">
             <input type="text" id="mhClipTitle" required maxlength="100" placeholder="หัวข้อคลิป เช่น เทคนิคแก้อสมการใน 60 วิ" class="input !min-h-[38px] text-xs" />
@@ -249,7 +249,7 @@
           ? `<div class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-2">
                <p class="text-3xl">🎬</p>
                <p class="font-heading text-sm font-semibold text-ink">ยังไม่มีคลิปสั้นสอน</p>
-               <p class="text-xs text-slate-500">วางลิงก์ YouTube Shorts หรือไฟล์ .mp4 ด้านบนเพื่อสร้างคลิปแรก (Beta ไม่มีคลิปตัวอย่างปลอม)</p>
+               <p class="text-xs text-slate-500">วางลิงก์ YouTube Shorts หรือไฟล์ .mp4 ด้านบนเพื่อสร้างคลิปแรก (ข้อมูลจริงจากผู้ใช้งาน)</p>
              </div>`
           : `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                ${filtered.map((c) => `
@@ -501,7 +501,7 @@
           ? `<div class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-2">
                <p class="text-3xl">📡</p>
                <p class="font-heading text-sm font-semibold text-ink">ยังไม่มีห้อง Live สดในขณะนี้</p>
-               <p class="text-xs text-slate-500">กด "เริ่ม Live" ด้านบนเพื่อเปิดห้องสอนสดของคุณได้ทันที (Beta ไม่มีไลฟ์/คนดูปลอม)</p>
+               <p class="text-xs text-slate-500">กด "เริ่ม Live" ด้านบนเพื่อเปิดห้องสอนสดของคุณได้ทันที (ข้อมูลจริงจากผู้ใช้งาน)</p>
              </div>`
           : `<div class="grid sm:grid-cols-2 gap-3.5">
                ${store.lives.map((l) => `
@@ -570,6 +570,10 @@
 
   function initMediaHub() {
     document.getElementById('navMediaHubBtn')?.addEventListener('click', () => openMediaHubModal('clips'));
+    document.getElementById('mobileMediaHubBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.add('hidden');
+      openMediaHubModal('clips');
+    });
     document.getElementById('closeMediaHubBtn')?.addEventListener('click', closeMediaHubModal);
     document.getElementById('mediaHubModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'mediaHubModal') closeMediaHubModal();

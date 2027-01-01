@@ -175,6 +175,6 @@ function containsProfanity(text) {
 // Seed Messages สำหรับโหมดทดลอง (Mock Preview Mode)
 // ---------------------------------------------------------------------------
 function buildSeedChatMessages() {
-  // Beta: ล้างข้อความจำลองออกทั้งหมดแล้ว รอเปิดใช้จริง Version 1
+  // Version 1.0: เปิดใช้งานจริงแบบสะอาด ไม่มีข้อความจำลอง
   return [];
 }

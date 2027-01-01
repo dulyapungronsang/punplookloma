@@ -1202,6 +1202,9 @@ function renderPhysics20View() {
       if (!arr.length) return '<p class="text-xs text-slate-500 italic py-2">ไม่มีไฟล์ในหมวดนี้</p>';
       return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
         const urls = getPhysicsPdfUrls(f);
+        const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        const dlUrl = f.isHtml && f.relPath ? encodeURI(`./content/${f.relPath}`) : urls.downloadUrl;
+        const statId = `p20_${ch.ch}_${kind}_${f.fileName}`;
         return `
           <li class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -1209,11 +1212,13 @@ function renderPhysics20View() {
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
               <div class="flex flex-wrap items-center gap-1 mt-1">
                 ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+                ${window.ExamStats ? window.ExamStats.renderBadgesHtml(statId, true) : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-p20-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">เปิดอ่าน</button>
-              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์ PDF">⬇</a>
+              <button type="button" data-p20-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
+              ${kind === 'exam' ? `<button type="button" data-open-timer="${escapeHtml(statId)}" data-timer-title="${escapeHtml(f.title)}" data-timer-cat="${escapeHtml(ch.book)}" class="btn btn-ghost !min-h-[34px] !px-2 text-xs" title="จับเวลาข้อสอบนี้">⏱</button>` : ''}
+              <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
             </div>
           </li>`;
       }).join('')}</ul>`;
@@ -1253,8 +1258,9 @@ function renderPhysics20View() {
   emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
 }
 
-async function openPhysics20PdfDirect(ch, kind, f) {
+async function openPhysics20PdfDirect(ch, kind, f, statPrefix = 'p20') {
   if (f.isHtml && f.relPath) {
+    if (window.ExamStats) window.ExamStats.recordView(`${statPrefix}_${ch.ch}_${kind}_${f.fileName}`);
     window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
     return;
   }
@@ -1270,7 +1276,7 @@ async function openPhysics20PdfDirect(ch, kind, f) {
 
   hidePdfFallbackView();
   archiveState.activePdfItem = {
-    id: `p20_${ch.ch}_${kind}_${f.fileName}`,
+    id: `${statPrefix}_${ch.ch}_${kind}_${f.fileName}`,
     relPath: f.relPath || '',
     onlineUrl: f.onlineUrl || '',
     title: f.title,
@@ -1405,6 +1411,8 @@ function renderBiology25View() {
       return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
         const urls = getPhysicsPdfUrls(f);
         const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        const dlUrl = f.isHtml && f.relPath ? encodeURI(`./content/${f.relPath}`) : urls.downloadUrl;
+        const statId = `b25_${ch.ch}_${kind}_${f.fileName}`;
         return `
           <li class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -1412,11 +1420,13 @@ function renderBiology25View() {
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
               <div class="flex flex-wrap items-center gap-1 mt-1">
                 ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+                ${window.ExamStats ? window.ExamStats.renderBadgesHtml(statId, true) : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-b25-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
-              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+              ${kind === 'exam' ? `<button type="button" data-open-timer="${escapeHtml(statId)}" data-timer-title="${escapeHtml(f.title)}" data-timer-cat="${escapeHtml(ch.book)}" class="btn btn-ghost !min-h-[34px] !px-2 text-xs" title="จับเวลาข้อสอบนี้">⏱</button>` : ''}
+              <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
             </div>
           </li>`;
       }).join('')}</ul>`;
@@ -1467,10 +1477,11 @@ function openBiology25File(chNum, kind, idx) {
   const f = filteredArr[Number(idx)];
   if (!f) return;
   if (f.isHtml && f.relPath) {
+    if (window.ExamStats) window.ExamStats.recordView(`b25_${ch.ch}_${kind}_${f.fileName}`);
     window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
     return;
   }
-  openPhysics20PdfDirect(ch, kind, f);
+  openPhysics20PdfDirect(ch, kind, f, 'b25');
 }
 
 function initBiology25Events() {
@@ -1551,6 +1562,8 @@ function renderChemistry14View() {
       return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
         const urls = getPhysicsPdfUrls(f);
         const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        const dlUrl = f.isHtml && f.relPath ? encodeURI(`./content/${f.relPath}`) : urls.downloadUrl;
+        const statId = `c14_${ch.ch}_${kind}_${f.fileName}`;
         return `
           <li class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -1558,11 +1571,13 @@ function renderChemistry14View() {
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
               <div class="flex flex-wrap items-center gap-1 mt-1">
                 ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+                ${window.ExamStats ? window.ExamStats.renderBadgesHtml(statId, true) : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-c14-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
-              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+              ${kind === 'exam' ? `<button type="button" data-open-timer="${escapeHtml(statId)}" data-timer-title="${escapeHtml(f.title)}" data-timer-cat="${escapeHtml(ch.book)}" class="btn btn-ghost !min-h-[34px] !px-2 text-xs" title="จับเวลาข้อสอบนี้">⏱</button>` : ''}
+              <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
             </div>
           </li>`;
       }).join('')}</ul>`;
@@ -1613,10 +1628,11 @@ function openChemistry14File(chNum, kind, idx) {
   const f = filteredArr[Number(idx)];
   if (!f) return;
   if (f.isHtml && f.relPath) {
+    if (window.ExamStats) window.ExamStats.recordView(`c14_${ch.ch}_${kind}_${f.fileName}`);
     window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
     return;
   }
-  openPhysics20PdfDirect(ch, kind, f);
+  openPhysics20PdfDirect(ch, kind, f, 'c14');
 }
 
 function initChemistry14Events() {
@@ -1697,6 +1713,8 @@ function renderMath15View() {
       return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
         const urls = getPhysicsPdfUrls(f);
         const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        const dlUrl = f.isHtml && f.relPath ? encodeURI(`./content/${f.relPath}`) : urls.downloadUrl;
+        const statId = `m15_${ch.ch}_${kind}_${f.fileName}`;
         return `
           <li class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -1704,11 +1722,13 @@ function renderMath15View() {
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
               <div class="flex flex-wrap items-center gap-1 mt-1">
                 ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+                ${window.ExamStats ? window.ExamStats.renderBadgesHtml(statId, true) : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-m15-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
-              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+              ${kind === 'exam' ? `<button type="button" data-open-timer="${escapeHtml(statId)}" data-timer-title="${escapeHtml(f.title)}" data-timer-cat="${escapeHtml(ch.book)}" class="btn btn-ghost !min-h-[34px] !px-2 text-xs" title="จับเวลาข้อสอบนี้">⏱</button>` : ''}
+              <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
             </div>
           </li>`;
       }).join('')}</ul>`;
@@ -1759,10 +1779,11 @@ function openMath15File(chNum, kind, idx) {
   const f = filteredArr[Number(idx)];
   if (!f) return;
   if (f.isHtml && f.relPath) {
+    if (window.ExamStats) window.ExamStats.recordView(`m15_${ch.ch}_${kind}_${f.fileName}`);
     window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
     return;
   }
-  openPhysics20PdfDirect(ch, kind, f);
+  openPhysics20PdfDirect(ch, kind, f, 'm15');
 }
 
 function initMath15Events() {
@@ -1843,6 +1864,8 @@ function renderEnglish10View() {
       return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
         const urls = getPhysicsPdfUrls(f);
         const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        const dlUrl = f.isHtml && f.relPath ? encodeURI(`./content/${f.relPath}`) : urls.downloadUrl;
+        const statId = `e10_${ch.ch}_${kind}_${f.fileName}`;
         return `
           <li class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -1850,11 +1873,13 @@ function renderEnglish10View() {
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
               <div class="flex flex-wrap items-center gap-1 mt-1">
                 ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+                ${window.ExamStats ? window.ExamStats.renderBadgesHtml(statId, true) : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-e10-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
-              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+              ${kind === 'exam' ? `<button type="button" data-open-timer="${escapeHtml(statId)}" data-timer-title="${escapeHtml(f.title)}" data-timer-cat="${escapeHtml(ch.book)}" class="btn btn-ghost !min-h-[34px] !px-2 text-xs" title="จับเวลาข้อสอบนี้">⏱</button>` : ''}
+              <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
             </div>
           </li>`;
       }).join('')}</ul>`;
@@ -1905,10 +1930,11 @@ function openEnglish10File(chNum, kind, idx) {
   const f = filteredArr[Number(idx)];
   if (!f) return;
   if (f.isHtml && f.relPath) {
+    if (window.ExamStats) window.ExamStats.recordView(`e10_${ch.ch}_${kind}_${f.fileName}`);
     window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
     return;
   }
-  openPhysics20PdfDirect(ch, kind, f);
+  openPhysics20PdfDirect(ch, kind, f, 'e10');
 }
 
 function initEnglish10Events() {
@@ -1957,6 +1983,7 @@ const OMR_CHOICES = ['ก', 'ข', 'ค', 'ง', 'จ'];
 // ============================================================================
 // EXTRA CORE SUBJECTS: ภาษาไทย 6 บท • สังคมศึกษา 5 บท • TGAT/TPAT3/คอมฯ/ดาราศาสตร์ 6 หมวด
 // ============================================================================
+const EXTRA_STAT_PREFIX = { thai6: 'th6', social5: 'so5', otherCore6: 'oc6' };
 const extraSubjectsState = {
   thai6: { type: 'all' },
   social5: { type: 'all' },
@@ -2005,7 +2032,7 @@ function renderExtraSubjectView(subjKey) {
       return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
         const urls = getPhysicsPdfUrls(f);
         const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
-        const statId = `${subjKey}_${ch.ch}_${kind}_${f.fileName}`;
+        const statId = `${EXTRA_STAT_PREFIX[subjKey] || subjKey}_${ch.ch}_${kind}_${f.fileName}`;
         return `
           <li class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -2057,13 +2084,13 @@ function openExtraSubjectFile(subjKey, chNum, kind, idx) {
   const filteredArr = srcArr.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
   const f = filteredArr[Number(idx)];
   if (!f) return;
-  const statId = `${subjKey}_${ch.ch}_${kind}_${f.fileName}`;
-  if (window.ExamStats) window.ExamStats.recordView(statId);
+  const pfx = EXTRA_STAT_PREFIX[subjKey] || subjKey;
   if (f.isHtml && f.relPath) {
+    if (window.ExamStats) window.ExamStats.recordView(`${pfx}_${ch.ch}_${kind}_${f.fileName}`);
     window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
     return;
   }
-  openPhysics20PdfDirect(ch, kind, f);
+  openPhysics20PdfDirect(ch, kind, f, pfx);
 }
 
 function initExtraSubjectEvents() {

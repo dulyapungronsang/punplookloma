@@ -15,7 +15,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ใบงานและแบบฝึกหัดชีววิทยา_เทอม1_Sipsang.pdf",
         "title": "รวมใบงานและแบบฝึกหัด ชีววิทยา เทอม 1 (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/00_หนังสือเรียน_สสวท_และแนวข้อสอบรวมทุกบท/02_ข้อสอบและเฉลย/ใบงานและแบบฝึกหัดชีววิทยา_เทอม1_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/04/biology-1-worksheet.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_01_1_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 12996
       },
@@ -23,7 +23,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ใบงานและแบบฝึกหัดชีววิทยา_เทอม2_Sipsang.pdf",
         "title": "รวมใบงานและแบบฝึกหัด ชีววิทยา เทอม 2 (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/00_หนังสือเรียน_สสวท_และแนวข้อสอบรวมทุกบท/02_ข้อสอบและเฉลย/ใบงานและแบบฝึกหัดชีววิทยา_เทอม2_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/04/biology-2-worksheet.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_02_2_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 12612
       },
@@ -31,7 +31,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "คลังข้อสอบท้ายบทเรียนชีววิทยา_เทอม1_Sipsang.pdf",
         "title": "คลังข้อสอบท้ายบทเรียน ชีววิทยา เทอม 1 (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/00_หนังสือเรียน_สสวท_และแนวข้อสอบรวมทุกบท/02_ข้อสอบและเฉลย/คลังข้อสอบท้ายบทเรียนชีววิทยา_เทอม1_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/bioquiz1.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_03_1_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 14544
       },
@@ -39,7 +39,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "คลังข้อสอบท้ายบทเรียนชีววิทยา_เทอม2_Sipsang.pdf",
         "title": "คลังข้อสอบท้ายบทเรียน ชีววิทยา เทอม 2 (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/00_หนังสือเรียน_สสวท_และแนวข้อสอบรวมทุกบท/02_ข้อสอบและเฉลย/คลังข้อสอบท้ายบทเรียนชีววิทยา_เทอม2_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/bioquiz2.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_04_2_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 16298
       }
@@ -64,7 +64,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_บทที่1_ธรรมชาติของสิ่งมีชีวิต_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 1 ธรรมชาติของสิ่งมีชีวิต (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_01_การศึกษาชีววิทยา/01_สรุปเนื้อหา/ชีววิทยา_บทที่1_ธรรมชาติของสิ่งมีชีวิต_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter1.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_05_1_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 6671
       }
@@ -83,7 +83,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "คู่มือปฏิบัติการชีววิทยา_เทอม2_Sipsang.pdf",
         "title": "คู่มือบันทึกผลปฏิบัติการชีววิทยา เทอม 2 (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_01_การศึกษาชีววิทยา/02_ข้อสอบและเฉลย/คู่มือปฏิบัติการชีววิทยา_เทอม2_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/11/e0b980e0b897e0b8ade0b8a1-2-e0b88ae0b8b5e0b8a7e0b89ae0b8b1e0b899e0b897e0b8b6e0b881e0b89ce0b8a5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_06_2_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 818
       },
@@ -91,7 +91,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "คู่มือปฏิบัติการชีววิทยา_เทอม1_Sipsang.pdf",
         "title": "คู่มือปฏิบัติการชีววิทยา เทอม 1 (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_01_การศึกษาชีววิทยา/02_ข้อสอบและเฉลย/คู่มือปฏิบัติการชีววิทยา_เทอม1_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/11/e0b8a5e0b988e0b8b2e0b8aae0b8b8e0b8941853_01042556.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_07_1_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 3062
       }
@@ -116,7 +116,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_บทที่2_เคมีพื้นฐานของสิ่งมีชีวิต_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 2 เคมีพื้นฐานของสิ่งมีชีวิต (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_02_เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต/01_สรุปเนื้อหา/ชีววิทยา_บทที่2_เคมีพื้นฐานของสิ่งมีชีวิต_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter2.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_08_2_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 5636
       }
@@ -135,7 +135,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "เฉลยกิจกรรม_2.1-2.3_เคมีพื้นฐานของสิ่งมีชีวิต_KruWan.pdf",
         "title": "เฉลยกิจกรรม 2.1–2.3 เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_02_เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต/02_ข้อสอบและเฉลย/เฉลยกิจกรรม_2.1-2.3_เคมีพื้นฐานของสิ่งมีชีวิต_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2016/09/e0b980e0b889e0b8a5e0b8a2e0b881e0b8b4e0b888e0b881e0b8a3e0b8a3e0b8a12-1-2-3.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_09_2.1-2.3_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 322
       },
@@ -143,7 +143,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "โจทย์กิจกรรม_2.1-2.3_เคมีพื้นฐานของสิ่งมีชีวิต_KruWan.pdf",
         "title": "โจทย์กิจกรรม 2.1–2.3 เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_02_เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต/02_ข้อสอบและเฉลย/โจทย์กิจกรรม_2.1-2.3_เคมีพื้นฐานของสิ่งมีชีวิต_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2016/09/e0b881e0b8b4e0b888e0b881e0b8a3e0b8a3e0b8a1e0b897e0b8b5e0b988-2.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_10_2.1-2.3_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 558
       }
@@ -168,7 +168,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_บทที่3_เซลล์ของสิ่งมีชีวิต_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 3 เซลล์ของสิ่งมีชีวิต (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_03_เซลล์และการทำงานของเซลล์/01_สรุปเนื้อหา/ชีววิทยา_บทที่3_เซลล์ของสิ่งมีชีวิต_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter3.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_11_3_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 4577
       },
@@ -176,7 +176,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "สรุปชีววิทยา_ม4_การหายใจระดับเซลล์และเซลล์_MinSirima.pdf",
         "title": "สรุปชีววิทยา ม.4 เซลล์และการหายใจระดับเซลล์ (MinSirima)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_03_เซลล์และการทำงานของเซลล์/01_สรุปเนื้อหา/สรุปชีววิทยา_ม4_การหายใจระดับเซลล์และเซลล์_MinSirima.pdf",
-        "onlineUrl": "https://minsirima.wordpress.com/wp-content/uploads/2014/06/e0b8aae0b8a3e0b8b8e0b89be0b88ae0b8b5e0b8a7e0b8a7e0b8b4e0b897e0b8a2e0b8b2.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_12_4_MinSirima.pdf",
         "source": "MinSirima",
         "sizeKB": 856
       }
@@ -212,7 +212,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "สรุปโครโมโซมและสารพันธุกรรม_KruWan.pdf",
         "title": "เอกสารประกอบการเรียน โครโมโซมและสารพันธุกรรม (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_04_โครโมโซมและสารพันธุกรรม/01_สรุปเนื้อหา/สรุปโครโมโซมและสารพันธุกรรม_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2019/12/1chrmosome.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_13_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 16151
       },
@@ -220,7 +220,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "สรุปมิวเทชัน_Mutation_KruWan.pdf",
         "title": "เอกสารประกอบการเรียน มิวเทชัน Mutation (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_04_โครโมโซมและสารพันธุกรรม/01_สรุปเนื้อหา/สรุปมิวเทชัน_Mutation_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2019/01/4มิวเทชัน-mutation.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_14_Mutation_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 12246
       }
@@ -239,7 +239,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "เฉลยแบบฝึกหัดท้ายบทที่4_โครโมโซมและสารพันธุกรรม_KruWan.pdf",
         "title": "เฉลยแบบฝึกหัดท้ายบทที่ 4 โครโมโซมและสารพันธุกรรม (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_04_โครโมโซมและสารพันธุกรรม/02_ข้อสอบและเฉลย/เฉลยแบบฝึกหัดท้ายบทที่4_โครโมโซมและสารพันธุกรรม_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2019/01/เฉลยแบบฝึกหัดท้ายบทท.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_15_4_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 1243
       }
@@ -264,7 +264,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "สรุปกฎของเมนเดล_ความน่าจะเป็น_และไคสแควร์_KruNichatcha.pdf",
         "title": "สรุปกฎของเมนเดล ความน่าจะเป็น และไคสแควร์ (ครูณิชัชฌา)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_05_การถ่ายทอดลักษณะทางพันธุกรรม/01_สรุปเนื้อหา/สรุปกฎของเมนเดล_ความน่าจะเป็น_และไคสแควร์_KruNichatcha.pdf",
-        "onlineUrl": "https://krunichatcha.wordpress.com/wp-content/uploads/2014/06/law-of-mendel-probability-and-chi-square-statistics.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_16_KruNichatcha.pdf",
         "source": "ครูณิชัชฌา",
         "sizeKB": 209
       }
@@ -283,7 +283,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "แบบฝึกหัดโจทย์พันธุศาสตร์_KruChay.pdf",
         "title": "แบบฝึกหัดโจทย์พันธุศาสตร์ (KruChay)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_05_การถ่ายทอดลักษณะทางพันธุกรรม/02_ข้อสอบและเฉลย/แบบฝึกหัดโจทย์พันธุศาสตร์_KruChay.pdf",
-        "onlineUrl": "https://kruchay.wordpress.com/wp-content/uploads/2010/07/genetics.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_17_KruChay.pdf",
         "source": "KruChay",
         "sizeKB": 128
       },
@@ -291,7 +291,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "แบบทดสอบรายบุคคล_พันธุศาสตร์_KruNichatcha.pdf",
         "title": "แบบทดสอบรายบุคคล ชีววิทยา เทอม 1 (ครูณิชัชฌา)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_05_การถ่ายทอดลักษณะทางพันธุกรรม/02_ข้อสอบและเฉลย/แบบทดสอบรายบุคคล_พันธุศาสตร์_KruNichatcha.pdf",
-        "onlineUrl": "https://krunichatcha.wordpress.com/wp-content/uploads/2014/04/e0b884e0b8a5e0b8b4e0b881-download-e0b981e0b89ae0b89ae0b897e0b894e0b8aae0b8ade0b89ae0b8a3e0b8b2e0b8a2e0b89ae0b8b8e0b884e0b884e0b8a5-e0b89e.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_18_KruNichatcha.pdf",
         "source": "ครูณิชัชฌา",
         "sizeKB": 225
       }
@@ -512,7 +512,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_ระบบย่อยอาหารและการสลายสารอาหาร_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 4 ระบบย่อยอาหารและการสลายสารอาหาร (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_13_ระบบย่อยอาหาร/01_สรุปเนื้อหา/ชีววิทยา_ระบบย่อยอาหารและการสลายสารอาหาร_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter-4.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_19_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 6044
       }
@@ -548,7 +548,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_การรักษาดุลยภาพ_ระบบหายใจ_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 5 การรักษาดุลยภาพและระบบหายใจ (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_14_ระบบหายใจ/01_สรุปเนื้อหา/ชีววิทยา_การรักษาดุลยภาพ_ระบบหายใจ_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter51.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_20_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 11559
       }
@@ -567,7 +567,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "เฉลยแบบทดสอบท้ายบท_ระบบหายใจ_KruWan.pdf",
         "title": "เฉลยแบบทดสอบท้ายบท การหายใจ (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_14_ระบบหายใจ/02_ข้อสอบและเฉลย/เฉลยแบบทดสอบท้ายบท_ระบบหายใจ_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2016/01/e0b8aae0b8ade0b89ae0b881e0b8b2e0b8a3e0b8abe0b8b2e0b8a2e0b983e0b888e0b8abe0b989e0b8ade0b88742.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_21_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 144
       }
@@ -620,7 +620,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "สรุปความผิดปกติเกี่ยวกับภูมิคุ้มกัน_KruWan.pdf",
         "title": "ใบความรู้ ความผิดปกติเกี่ยวกับระบบภูมิคุ้มกัน (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_16_ระบบภูมิคุ้มกัน/01_สรุปเนื้อหา/สรุปความผิดปกติเกี่ยวกับภูมิคุ้มกัน_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2012/02/e0b980e0b8a3e0b8b7e0b988e0b8ade0b887-e0b884e0b8a7e0b8b2e0b8a1e0b89ce0b8b4e0b894e0b89be0b881e0b895e0b8b4e0b980e0b881e0b8b5e0b988e0b8a2.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_22_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 144
       }
@@ -656,7 +656,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_การรักษาดุลยภาพ_ระบบขับถ่าย_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 6 การรักษาดุลยภาพและระบบขับถ่าย (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_17_ระบบขับถ่าย/01_สรุปเนื้อหา/ชีววิทยา_การรักษาดุลยภาพ_ระบบขับถ่าย_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter6.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_23_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 3892
       }
@@ -692,7 +692,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_ระบบประสาทและการตอบสนอง_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 7 การรับรู้และตอบสนอง/ระบบประสาท (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_18_ระบบประสาทและอวัยวะรับความรู้สึก/01_สรุปเนื้อหา/ชีววิทยา_ระบบประสาทและการตอบสนอง_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter7.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_24_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 18740
       }
@@ -756,7 +756,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_การเคลื่อนที่และระบบต่อมไร้ท่อ_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 8 การเคลื่อนที่และต่อมไร้ท่อ (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_20_ระบบต่อมไร้ท่อ/01_สรุปเนื้อหา/ชีววิทยา_การเคลื่อนที่และระบบต่อมไร้ท่อ_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter8.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_25_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 19241
       }
@@ -792,7 +792,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_การสืบพันธุ์และการเจริญเติบโต_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 9 การสืบพันธุ์และการเจริญเติบโต (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_21_ระบบสืบพันธุ์และการเจริญเติบโต/01_สรุปเนื้อหา/ชีววิทยา_การสืบพันธุ์และการเจริญเติบโต_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter9.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_26_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 4724
       }
@@ -828,7 +828,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_พฤติกรรมของสัตว์_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 10 พฤติกรรมของสัตว์ (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_22_พฤติกรรมของสัตว์/01_สรุปเนื้อหา/ชีววิทยา_พฤติกรรมของสัตว์_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter10.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_27_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 2629
       }
@@ -864,7 +864,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ชีววิทยา_โครงสร้างและความหลากหลายของสิ่งมีชีวิต_Sipsang.pdf",
         "title": "เอกสารประกอบการเรียน บทที่ 11 ความหลากหลายของสิ่งมีชีวิต (Sipsang)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_23_ความหลากหลายทางชีวภาพ/01_สรุปเนื้อหา/ชีววิทยา_โครงสร้างและความหลากหลายของสิ่งมีชีวิต_Sipsang.pdf",
-        "onlineUrl": "https://sipsang.wordpress.com/wp-content/uploads/2012/05/chapter11.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_28_Sipsang.pdf",
         "source": "Sipsang",
         "sizeKB": 2945
       }
@@ -900,7 +900,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ระบบนิเวศ_หน่วยที่1_สิ่งแวดล้อมชายหาด_KruWan.pdf",
         "title": "สรุปนิเวศวิทยา หน่วยที่ 1 ระบบนิเวศชายหาด (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_24_ระบบนิเวศและประชากร/01_สรุปเนื้อหา/ระบบนิเวศ_หน่วยที่1_สิ่งแวดล้อมชายหาด_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2016/09/e0b8abe0b899e0b988e0b8a7e0b8a2e0b897e0b8b5e0b9881.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_29_1_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 4940
       },
@@ -908,7 +908,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "ระบบนิเวศ_หน่วยที่2_สิ่งมีชีวิตบริเวณชายหาด_KruWan.pdf",
         "title": "สรุปนิเวศวิทยา หน่วยที่ 2 สิ่งมีชีวิตและการดำรงชีวิต (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_24_ระบบนิเวศและประชากร/01_สรุปเนื้อหา/ระบบนิเวศ_หน่วยที่2_สิ่งมีชีวิตบริเวณชายหาด_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2016/09/e0b8abe0b899e0b988e0b8a7e0b8a2e0b897e0b8b5e0b9882e0b8a5e0b887e0b980e0b8a7e0b987e0b89a.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_30_2_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 13319
       }
@@ -944,7 +944,7 @@ const BIOLOGY_25_CHAPTERS = [
         "fileName": "สิ่งแวดล้อม_หน่วยที่3_ปัญหาและแนวทางแก้ไข_KruWan.pdf",
         "title": "สรุปหน่วยที่ 3 ปัญหาระบบนิเวศและแนวทางแก้ไข (ครูวรรณ)",
         "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/บทที่_25_มนุษย์กับความยั่งยืนของทรัพยากรธรรมชาติและสิ่งแวดล้อม/01_สรุปเนื้อหา/สิ่งแวดล้อม_หน่วยที่3_ปัญหาและแนวทางแก้ไข_KruWan.pdf",
-        "onlineUrl": "https://wan1966.wordpress.com/wp-content/uploads/2018/02/e0b8abe0b899e0b988e0b8a7e0b8a2e0b897e0b8b5e0b9883e0b8a5e0b887e0b980e0b8a7e0b987e0b89a.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-19-biology25/bio_31_3_KruWan.pdf",
         "source": "ครูวรรณ",
         "sizeKB": 9084
       }

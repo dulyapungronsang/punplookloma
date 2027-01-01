@@ -15,7 +15,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "ตัวอย่างคำนวณแนวข้อสอบปลายภาค_KruWee.pdf",
         "title": "ตัวอย่างคำนวณแนวข้อสอบปลายภาค (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/00_หนังสือเรียน_สสวท_และแนวข้อสอบรวมทุกบท/02_ข้อสอบและเฉลย/ตัวอย่างคำนวณแนวข้อสอบปลายภาค_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2012/05/e0b895e0b8b1e0b8a7e0b8ade0b8a2e0b988e0b8b2e0b887e0b884e0b8b3e0b899e0b8a7e0b899e0b983e0b89ae0b884e0b8a7e0b8b2e0b8a1e0b8a3e0b8b9e0b9891.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_01_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 111
       },
@@ -23,7 +23,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "ตัวอย่างคำนวณแนวข้อสอบปลายภาค_KruWee_2.pdf",
         "title": "ตัวอย่างคำนวณแนวข้อสอบปลายภาค (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/00_หนังสือเรียน_สสวท_และแนวข้อสอบรวมทุกบท/02_ข้อสอบและเฉลย/ตัวอย่างคำนวณแนวข้อสอบปลายภาค_KruWee_2.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/12/e0b983e0b89ae0b887e0b8b2e0b899e0b897e0b8b5e0b988-3-e0b881e0b8b2e0b8a3e0b884e0b8b3e0b899e0b8a7e0b893e0b884e0b988e0b8b2e0b884e0b8871.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_02_KruWee_2.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 459
       }
@@ -76,7 +76,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_อะตอมและตารางธาตุ_KruTon.pdf",
         "title": "เอกสารสรุป อะตอมและตารางธาตุ (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_02_อะตอมและสมบัติของธาตุ/01_สรุปเนื้อหา/สรุปเคมี_อะตอมและตารางธาตุ_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/1-e0b8ade0b8b0e0b895e0b8ade0b8a1e0b981e0b8a5e0b8b0e0b895e0b8b2e0b8a3e0b8b2e0b887e0b898e0b898e0b8b2e0b895e0b8b8.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_03_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 3914
       },
@@ -84,7 +84,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "อะตอมและตารางธาตุ_สรุป_atom-and-per_KruBoy.pdf",
         "title": "เอกสารสรุป อะตอมและตารางธาตุ (ครูบอย)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_02_อะตอมและสมบัติของธาตุ/01_สรุปเนื้อหา/อะตอมและตารางธาตุ_สรุป_atom-and-per_KruBoy.pdf",
-        "onlineUrl": "https://chemistrykruboy.wordpress.com/wp-content/uploads/2014/07/atom-and-periodic-table-e0b899e0b8b1e0b881e0b980e0b8a3e0b8b5e0b8a2e0b899-e0b982e0b8abe0b8a1e0b894e0b884e0b8a7e0b8b2e0b8a1e0b980e0b882e0b9891.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_04_atom-and-per_KruBoy.pdf",
         "source": "ครูบอย",
         "sizeKB": 1834
       }
@@ -120,7 +120,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_พันธะเคมี_KruTon.pdf",
         "title": "เอกสารสรุป พันธะเคมี (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_03_พันธะเคมี/01_สรุปเนื้อหา/สรุปเคมี_พันธะเคมี_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/2-e0b89ee0b8b1e0b899e0b898e0b8b0e0b980e0b884e0b8a1e0b8b5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_05_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 3841
       }
@@ -139,7 +139,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "พันธะเคมี_ใบงาน_a1e0b8b5_KruBoy.pdf",
         "title": "ใบงานและแบบฝึกหัด พันธะเคมี (ครูบอย)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_03_พันธะเคมี/02_ข้อสอบและเฉลย/พันธะเคมี_ใบงาน_a1e0b8b5_KruBoy.pdf",
-        "onlineUrl": "https://chemistrykruboy.wordpress.com/wp-content/uploads/2014/07/wse0b89ee0b8b1e0b899e0b898e0b8b0e0b980e0b884e0b8a1e0b8b5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_06_a1e0b8b5_KruBoy.pdf",
         "source": "ครูบอย",
         "sizeKB": 309
       }
@@ -175,7 +175,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "แบบฝึกหัด_โมลและปริมาณสัมพันธ์_ชุด1-11_KruBoy.pdf",
         "title": "แบบฝึกหัดโมลและปริมาณสัมพันธ์ ชุด 1–11 (ครูบอย)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_04_โมลและสูตรเคมี/02_ข้อสอบและเฉลย/แบบฝึกหัด_โมลและปริมาณสัมพันธ์_ชุด1-11_KruBoy.pdf",
-        "onlineUrl": "https://chemistrykruboy.wordpress.com/wp-content/uploads/2014/10/worksheet-1-11e0b89be0b8a3e0b8b4e0b8a1e0b8b2e0b893e0b8aae0b8b1e0b8a1e0b89ee0b8b1e0b899e0b898e0b98ceis1.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_07_1-11_KruBoy.pdf",
         "source": "ครูบอย",
         "sizeKB": 808
       }
@@ -228,7 +228,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_ปริมาณสารสัมพันธ์_KruTon.pdf",
         "title": "เอกสารสรุป ปริมาณสารสัมพันธ์ (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_06_ปริมาณสัมพันธ์/01_สรุปเนื้อหา/สรุปเคมี_ปริมาณสารสัมพันธ์_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/4-e0b89be0b8a3e0b8b4e0b8a1e0b8b2e0b893e0b8aae0b8b2e0b8a3e0b8aae0b8b1e0b8a1e0b89ee0b8b1e0b899e0b898e0b98c.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_08_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 2164
       }
@@ -247,7 +247,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "แบบฝึกหัด_ปริมาณสัมพันธ์_ชุด1-17_KruBoy.pdf",
         "title": "แบบฝึกหัดปริมาณสัมพันธ์ ชุด 1–17 (ครูบอย)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_06_ปริมาณสัมพันธ์/02_ข้อสอบและเฉลย/แบบฝึกหัด_ปริมาณสัมพันธ์_ชุด1-17_KruBoy.pdf",
-        "onlineUrl": "https://chemistrykruboy.wordpress.com/wp-content/uploads/2014/10/worksheet-1-17e0b89be0b8a3e0b8b4e0b8a1e0b8b2e0b893e0b8aae0b8b1e0b8a1e0b89ee0b8b1e0b899e0b898e0b98c.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_09_1-17_KruBoy.pdf",
         "source": "ครูบอย",
         "sizeKB": 538
       }
@@ -272,7 +272,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_ของแข็งของเหลวแก๊ส_KruTon.pdf",
         "title": "เอกสารสรุป ของแข็ง ของเหลว แก๊ส (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_07_แก๊สและสมบัติของแก๊ส/01_สรุปเนื้อหา/สรุปเคมี_ของแข็งของเหลวแก๊ส_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/5-e0b882e0b8ade0b887e0b981e0b882e0b987e0b887e0b882e0b8ade0b887e0b980e0b8abe0b8a5e0b8a7e0b881e0b98ae0b8b2e0b88b.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_10_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 2691
       },
@@ -280,7 +280,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "ใบความรู้_ของแข็งของเหลวแก๊ส_main_KruWee.pdf",
         "title": "ใบความรู้ ของแข็ง ของเหลว แก๊ส (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_07_แก๊สและสมบัติของแก๊ส/01_สรุปเนื้อหา/ใบความรู้_ของแข็งของเหลวแก๊ส_main_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2014/08/e0b882e0b8ade0b887e0b981e0b882e0b987e0b887-e0b882e0b8ade0b887e0b980e0b8abe0b8a5e0b8a7-e0b981e0b881e0b98ae0b8aa.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_11_main_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 182
       },
@@ -288,7 +288,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "ใบความรู้_ของแข็งของเหลวแก๊ส_055_KruWee.pdf",
         "title": "ใบความรู้ ของแข็ง ของเหลว แก๊ส (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_07_แก๊สและสมบัติของแก๊ส/01_สรุปเนื้อหา/ใบความรู้_ของแข็งของเหลวแก๊ส_055_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2012/05/e0b983e0b89ae0b884e0b8a7e0b8b2e0b8a1e0b8a3e0b8b9e0b989e0b980e0b8a3e0b8b7e0b988e0b8ade0b887e0b981e0b881e0b98ae0b8aae0b980e0b89ee0b8b4.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_12_055_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 369
       },
@@ -296,7 +296,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "ใบความรู้_ของแข็งของเหลวแก๊ส_055_KruWee_2.pdf",
         "title": "ใบความรู้ ของแข็ง ของเหลว แก๊ส (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_07_แก๊สและสมบัติของแก๊ส/01_สรุปเนื้อหา/ใบความรู้_ของแข็งของเหลวแก๊ส_055_KruWee_2.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2013/05/e0b983e0b89ae0b884e0b8a7e0b8b2e0b8a1e0b8a3e0b8b9e0b989e0b980e0b8a3e0b8b7e0b988e0b8ade0b887e0b981e0b881e0b98ae0b8aa.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_13_055_KruWee_2.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 629
       },
@@ -304,7 +304,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "ใบความรู้_ของแข็งของเหลวแก๊ส_055_KruWee_3.pdf",
         "title": "ใบความรู้ ของแข็ง ของเหลว แก๊ส (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_07_แก๊สและสมบัติของแก๊ส/01_สรุปเนื้อหา/ใบความรู้_ของแข็งของเหลวแก๊ส_055_KruWee_3.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/01/e0b983e0b89ae0b884e0b8a7e0b8b2e0b8a1e0b8a3e0b8b9e0b989e0b980e0b8a3e0b8b7e0b988e0b8ade0b887-e0b882e0b8ade0b887e0b981e0b882e0b987e0b8871.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_14_055_KruWee_3.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 626
       },
@@ -312,7 +312,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุป_ของแข็งของเหลวแก๊ส_KruBoy.pdf",
         "title": "เอกสารประกอบการเรียน ของแข็ง ของเหลว แก๊ส (ครูบอย)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_07_แก๊สและสมบัติของแก๊ส/01_สรุปเนื้อหา/สรุป_ของแข็งของเหลวแก๊ส_KruBoy.pdf",
-        "onlineUrl": "https://chemistrykruboy.wordpress.com/wp-content/uploads/2014/10/solid-liquid-gas.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_15_KruBoy.pdf",
         "source": "ครูบอย",
         "sizeKB": 566
       }
@@ -331,7 +331,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "เฉลยใบความรู้และโจทย์แก๊ส_ชุด1_KruWee.pdf",
         "title": "เฉลยใบความรู้และโจทย์เรื่องแก๊ส ชุดที่ 1 (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_07_แก๊สและสมบัติของแก๊ส/02_ข้อสอบและเฉลย/เฉลยใบความรู้และโจทย์แก๊ส_ชุด1_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/06/e0b980e0b889e0b8a5e0b8a2e0b983e0b89ae0b884e0b8a7e0b8b2e0b8a1e0b8a3e0b8b9e0b989e0b980e0b8a3e0b8b7e0b988e0b8ade0b887e0b981e0b881e0b98a.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_16_1_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 1656
       },
@@ -339,7 +339,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "เฉลยใบความรู้และโจทย์แก๊ส_ชุด2_KruWee.pdf",
         "title": "เฉลยใบความรู้และโจทย์เรื่องแก๊ส ชุดที่ 2 (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_07_แก๊สและสมบัติของแก๊ส/02_ข้อสอบและเฉลย/เฉลยใบความรู้และโจทย์แก๊ส_ชุด2_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/06/e0b980e0b889e0b8a5e0b8a2e0b983e0b89ae0b884e0b8a7e0b8b2e0b8a1e0b8a3e0b8b9e0b989e0b980e0b8a3e0b8b7e0b988e0b8ade0b887e0b981e0b881e0b98a2.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_17_2_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 3743
       }
@@ -364,7 +364,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_อัตราการเกิดปฏิกิริยาเคมี_KruTon.pdf",
         "title": "เอกสารสรุป อัตราการเกิดปฏิกิริยาเคมี (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_08_อัตราการเกิดปฏิกิริยาเคมี/01_สรุปเนื้อหา/สรุปเคมี_อัตราการเกิดปฏิกิริยาเคมี_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/6-e0b8ade0b8b1e0b895e0b8a3e0b8b2e0b881e0b8b2e0b8a3e0b980e0b881e0b8b4e0b894e0b89be0b88fe0b8b4e0b881e0b8b4e0b8a3e0b8b4e0b8a2e0b8b2e0b980.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_18_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 1336
       },
@@ -372,7 +372,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "อัตราการเกิดปฏิกิริยา_ใบความรู้_b8b2e0b8a3_KruWee.pdf",
         "title": "ใบความรู้ อัตราการเกิดปฏิกิริยาเคมี (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_08_อัตราการเกิดปฏิกิริยาเคมี/01_สรุปเนื้อหา/อัตราการเกิดปฏิกิริยา_ใบความรู้_b8b2e0b8a3_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2013/07/e0b980e0b8ade0b881e0b8aae0b8b2e0b8a3e0b89be0b8a3e0b8b0e0b881e0b8ade0b89ae0b881e0b8b2e0b8a3e0b980e0b8a3e0b8b5e0b8a2e0b899e0b8a3e0b8b9.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_19_b8b2e0b8a3_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 887
       },
@@ -380,7 +380,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "อัตราการเกิดปฏิกิริยา_ใบความรู้_b8ade0b887_KruWee.pdf",
         "title": "ใบความรู้ อัตราการเกิดปฏิกิริยาเคมี (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_08_อัตราการเกิดปฏิกิริยาเคมี/01_สรุปเนื้อหา/อัตราการเกิดปฏิกิริยา_ใบความรู้_b8ade0b887_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/01/e0b983e0b89ae0b884e0b8a7e0b8b2e0b8a1e0b8a3e0b8b9e0b989e0b980e0b8a3e0b8b7e0b988e0b8ade0b887e0b8ade0b8b1e0b895e0b8a3e0b8b2e0b881e0b8b24.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_20_b8ade0b887_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 568
       },
@@ -388,7 +388,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "อัตราการเกิดปฏิกิริยา_ใบความรู้_0b988-6-11_KruWee.pdf",
         "title": "ใบความรู้ อัตราการเกิดปฏิกิริยาเคมี (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_08_อัตราการเกิดปฏิกิริยาเคมี/01_สรุปเนื้อหา/อัตราการเกิดปฏิกิริยา_ใบความรู้_0b988-6-11_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/07/e0b881e0b8b2e0b8a3e0b897e0b894e0b8a5e0b8ade0b887e0b897e0b8b5e0b988-6-11.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_21_0b988-6-11_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 118
       },
@@ -396,7 +396,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "อัตราการเกิดปฏิกิริยา_ใบความรู้_de0b887e0b_KruWee.pdf",
         "title": "ใบความรู้ อัตราการเกิดปฏิกิริยาเคมี (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_08_อัตราการเกิดปฏิกิริยาเคมี/01_สรุปเนื้อหา/อัตราการเกิดปฏิกิริยา_ใบความรู้_de0b887e0b_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/01/e0b983e0b89ae0b887e0b8b2e0b899e0b897e0b8b5e0b988-5-e0b980e0b8a3e0b8b7e0b988e0b8ade0b887e0b8ade0b8b1e0b895e0b8a3e0b8b2e0b881e0b8b21.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_22_de0b887e0b_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 225
       },
@@ -404,7 +404,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "อัตราการเกิดปฏิกิริยา_ใบความรู้_e0b894-6-1_KruWee.pdf",
         "title": "ใบความรู้ อัตราการเกิดปฏิกิริยาเคมี (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_08_อัตราการเกิดปฏิกิริยาเคมี/01_สรุปเนื้อหา/อัตราการเกิดปฏิกิริยา_ใบความรู้_e0b894-6-1_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/01/e0b981e0b89ae0b89ae0b89de0b8b6e0b881e0b8abe0b8b1e0b894-6-1.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_23_e0b894-6-1_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 198
       },
@@ -412,7 +412,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "อัตราการเกิดปฏิกิริยา_ใบความรู้_b8ade0b887_KruWee_2.pdf",
         "title": "ใบความรู้ อัตราการเกิดปฏิกิริยาเคมี (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_08_อัตราการเกิดปฏิกิริยาเคมี/01_สรุปเนื้อหา/อัตราการเกิดปฏิกิริยา_ใบความรู้_b8ade0b887_KruWee_2.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2011/01/e0b983e0b89ae0b884e0b8a7e0b8b2e0b8a1e0b8a3e0b8b9e0b989e0b980e0b8a3e0b8b7e0b988e0b8ade0b887e0b8ade0b8b1e0b895e0b8a3e0b8b2e0b881e0b8b23.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_24_b8ade0b887_KruWee_2.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 585
       }
@@ -448,7 +448,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_สมดุลเคมี_KruTon.pdf",
         "title": "เอกสารสรุป สมดุลเคมี (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_09_สมดุลเคมี/01_สรุปเนื้อหา/สรุปเคมี_สมดุลเคมี_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/7-e0b8aae0b8a1e0b894e0b8b8e0b8a5e0b980e0b884e0b8a1e0b8b5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_25_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 1717
       }
@@ -467,7 +467,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "แบบฝึกหัดเพิ่มเติม_สมดุลเคมี_KruWee.pdf",
         "title": "แบบฝึกหัดเพิ่มเติม สมดุลเคมี (ครูวี)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_09_สมดุลเคมี/02_ข้อสอบและเฉลย/แบบฝึกหัดเพิ่มเติม_สมดุลเคมี_KruWee.pdf",
-        "onlineUrl": "https://kruwee.wordpress.com/wp-content/uploads/2015/09/c07.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_26_KruWee.pdf",
         "source": "ครูวี (kruwee)",
         "sizeKB": 331
       }
@@ -492,7 +492,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_กรด-เบส_KruTon.pdf",
         "title": "เอกสารสรุป กรด-เบส (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_10_กรด-เบส/01_สรุปเนื้อหา/สรุปเคมี_กรด-เบส_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/8-e0b881e0b8a3e0b894-e0b980e0b89ae0b8aa.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_27_-_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 1591
       }
@@ -528,7 +528,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_ไฟฟ้าเคมี_KruTon.pdf",
         "title": "เอกสารสรุป ไฟฟ้าเคมี (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_11_เคมีไฟฟ้า/01_สรุปเนื้อหา/สรุปเคมี_ไฟฟ้าเคมี_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/9-e0b984e0b89fe0b89fe0b989e0b8b2e0b980e0b884e0b8a1e0b8b5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_28_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 4228
       }
@@ -564,7 +564,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_เคมีอินทรีย์_KruTon.pdf",
         "title": "เอกสารสรุป เคมีอินทรีย์ (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_12_เคมีอินทรีย์/01_สรุปเนื้อหา/สรุปเคมี_เคมีอินทรีย์_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/11-e0b980e0b884e0b8a1e0b8b5e0b8ade0b8b4e0b899e0b897e0b8a3e0b8b5e0b8a2e0b98c.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_29_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 5119
       },
@@ -572,7 +572,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_สารชีวโมเลกุล_KruTon.pdf",
         "title": "เอกสารสรุป สารชีวโมเลกุล (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_12_เคมีอินทรีย์/01_สรุปเนื้อหา/สรุปเคมี_สารชีวโมเลกุล_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/13-e0b8aae0b8b2e0b8a3e0b88ae0b8b5e0b8a7e0b982e0b8a1e0b980e0b8a5e0b881e0b8b8e0b8a5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_30_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 3024
       }
@@ -608,7 +608,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_เชื้อเพลิงและพอลิเมอร์_KruTon.pdf",
         "title": "เอกสารสรุป เชื้อเพลิงซากดึกดำบรรพ์และพอลิเมอร์ (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_13_พอลิเมอร์/01_สรุปเนื้อหา/สรุปเคมี_เชื้อเพลิงและพอลิเมอร์_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/12-e0b980e0b88ae0b8b7e0b989e0b8ade0b980e0b89ee0b8a5e0b8b4e0b887e0b981e0b8a5e0b8b0e0b88be0b8b2e0b881e0b894e0b8b6e0b881e0b894e0b8b3.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_31_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 2562
       }
@@ -644,7 +644,7 @@ const CHEMISTRY_14_CHAPTERS = [
         "fileName": "สรุปเคมี_ธาตุและสารประกอบอุตสาหกรรม_KruTon.pdf",
         "title": "เอกสารสรุป ธาตุและสารประกอบในอุตสาหกรรม (ครูต้น)",
         "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/บทที่_14_เคมีกับการแก้ปัญหา/01_สรุปเนื้อหา/สรุปเคมี_ธาตุและสารประกอบอุตสาหกรรม_KruTon.pdf",
-        "onlineUrl": "https://chemekruton.wordpress.com/wp-content/uploads/2013/10/10-e0b898e0b8b2e0b895e0b8b8e0b981e0b8a5e0b8b0e0b8aae0b8b2e0b8a3e0b89be0b8a3e0b8b0e0b881e0b8ade0b89a.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-20-chemistry14/chem_32_KruTon.pdf",
         "source": "ครูต้น (chemekruton)",
         "sizeKB": 6567
       }

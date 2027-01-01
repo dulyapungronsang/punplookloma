@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
+  <meta name="app-version" content="1.0.0" />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="apple-touch-icon" href="./assets/logo.png" />
   <title>PunPlookLoma ปันปลูกโลมา — คลังข้อสอบและสนามซ้อมทำโจทย์</title>
@@ -123,7 +124,7 @@
       .streak-pill.is-goal-met { background: #facc15; color: #0f172a; }
     }
   </style>
-  <link rel="stylesheet" href="./css/styles.css?v=20270101m" />
+  <link rel="stylesheet" href="./css/styles.css?v=1.0.0" />
   <script>
     (function () {
       try {
@@ -297,6 +298,9 @@
         <a href="#" data-nav="content" class="js-nav-link mobile-nav-link">เนื้อหา</a>
         <a href="#" data-nav="leaderboard" class="js-nav-link mobile-nav-link">อันดับคนขยัน</a>
         <a href="#" data-nav="about" class="js-nav-link mobile-nav-link">เกี่ยวกับเรา</a>
+        <button type="button" id="mobileUniversalSearchBtn" class="mobile-nav-link w-full text-left cursor-pointer">🔍 ค้นหาทั้งระบบ</button>
+        <button type="button" id="mobileTimedExamBtn" class="mobile-nav-link w-full text-left cursor-pointer">⏱ โหมดจับเวลาแบ่งช่วง</button>
+        <button type="button" id="mobileMediaHubBtn" class="mobile-nav-link w-full text-left cursor-pointer">🎬 คลิปสั้นสอน &amp; Live สด</button>
         <button type="button" id="mobileToolkitBtn" class="mobile-nav-link w-full text-left cursor-pointer">วางแผนสอบ &amp; คำนวณคะแนน กสพท</button>
         <button type="button" id="mobileChatBtn" class="mobile-nav-link w-full text-left gap-2 cursor-pointer">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -1159,7 +1163,7 @@
       <div class="bg-white border-b border-slate-200/80">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-6 sm:pt-12 sm:pb-8">
           <h1 class="font-heading text-2xl sm:text-[32px] font-semibold text-ink leading-tight">กระดานจัดอันดับ PunPlookLoma</h1>
-          <p class="text-[15px] text-slate-600 mt-2 leading-relaxed">ร่วมเก็บแต้มความขยัน ฝึกทำโจทย์ต่อเนื่อง และอัปเลเวลไปด้วยกัน (เวอร์ชัน Beta)</p>
+          <p class="text-[15px] text-slate-600 mt-2 leading-relaxed">ร่วมเก็บแต้มความขยัน ฝึกทำโจทย์ต่อเนื่อง และอัปเลเวลไปด้วยกัน (Version 1.0)</p>
 
           <div class="seg mt-6 w-full sm:w-auto" role="tablist" aria-label="เลือกประเภทอันดับ">
             <button type="button" role="tab" data-lb-tab="solved" class="js-lb-tab seg-btn is-active flex-1 sm:flex-initial">
@@ -1176,7 +1180,7 @@
         <div id="lbLoading" class="py-16 text-center text-sm text-slate-500">กำลังโหลดอันดับ…</div>
 
         <div id="lbContent" class="hidden space-y-6">
-          <div id="lbEmpty" class="hidden card px-6 py-12 text-center text-sm text-slate-500">ยังไม่มีใครขึ้นกระดานเลย (เวอร์ชัน Beta) — รอเปิดใช้งานจริง Version 1</div>
+          <div id="lbEmpty" class="hidden card px-6 py-12 text-center text-sm text-slate-500">ยังไม่มีใครขึ้นกระดานเลย (Version 1.0) — รอเปิดใช้งานจริง Version 1</div>
           <div id="lbPodium" class="grid grid-cols-3 gap-2.5 sm:gap-4 items-end pt-6"></div>
           <div id="lbListWrap" class="card overflow-hidden">
             <ol id="lbList" class="divide-y divide-slate-100"></ol>
@@ -1950,7 +1954,7 @@
             <h3 class="font-heading text-base font-semibold text-ink truncate">แชทพูดคุย &amp; ถาม-ตอบโจทย์</h3>
           </div>
           <p id="chatRoomDescription" class="text-xs text-slate-500 mt-0.5 leading-snug">
-            พูดคุย แลกเปลี่ยนแนวข้อสอบ และหาเพื่อนอ่านหนังสือจากทั่วประเทศ (เวอร์ชัน Beta)
+            พูดคุย แลกเปลี่ยนแนวข้อสอบ และหาเพื่อนอ่านหนังสือจากทั่วประเทศ (Version 1.0)
           </p>
         </div>
         <button type="button" id="closeChatDrawerBtn" aria-label="ปิดห้องแชท" class="w-10 h-10 -mr-2 -mt-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 transition-all duration-150 shrink-0 cursor-pointer">
@@ -2009,7 +2013,7 @@
   <!-- FOOTER -->
   <footer id="siteFooter" class="border-t border-slate-200/80 bg-white pb-20 sm:pb-0">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-sm text-slate-500 text-center sm:text-left">
-      PunPlookLoma ปันปลูกโลมา • พัฒนาโดย: ดุลยปัญญ์ กรณฑ์แสง |
+      PunPlookLoma ปันปลูกโลมา <span class="inline-flex items-center px-2 py-0.5 mx-1 rounded-full bg-[#F3ECFA] text-[#681F7A] text-[11px] font-heading font-semibold">v1.0</span> • พัฒนาโดย: ดุลยปัญญ์ กรณฑ์แสง |
       <a href="tel:0961491425" class="text-slate-600 hover:text-dolphin transition-colors duration-150">ติดต่อ: 096-149-1425</a>
     </div>
   </footer>
@@ -2206,36 +2210,36 @@
   </div>
 
   <!-- Scripts (ลำดับสำคัญ: ข้อมูล → utils → service → ฟีเจอร์ → app) -->
-  <script src="./js/examData.js?v=20261230c"></script>
-  <script src="./js/booksData.js?v=20261230c"></script>
-  <script src="./js/physics20Data.js?v=20270101c"></script>
-  <script src="./js/biology25Data.js?v=20270101c"></script>
-  <script src="./js/chemistry14Data.js?v=20270101d"></script>
-  <script src="./js/math15Data.js?v=20270101e"></script>
-  <script src="./js/english10Data.js?v=20270101j"></script>
-  <script src="./js/thai6Data.js?v=20270101j"></script>
-  <script src="./js/social5Data.js?v=20270101j"></script>
-  <script src="./js/otherCore6Data.js?v=20270101j"></script>
-  <script src="./js/tcasVaultData.js?v=20260101a"></script>
-  <script src="./js/realArchiveData.js?v=20261230c"></script>
-  <script src="./js/realArchiveUrls.js?v=20270101b"></script>
-  <script src="./js/leaderboardData.js?v=20270101f"></script>
-  <script src="./js/chatData.js?v=20270101f"></script>
-  <script src="./js/utils.js?v=20261230c"></script>
-  <script src="./js/firebaseService.js?v=20261230d"></script>
-  <script src="./js/notifications.js?v=20270101f"></script>
-  <script src="./js/streak.js?v=20261230c"></script>
-  <script src="./js/mistakeBank.js?v=20261230c"></script>
-  <script src="./js/leaderboard.js?v=20270101f"></script>
-  <script src="./js/chat.js?v=20270101f"></script>
-  <script src="./js/chatRooms.js?v=20270101k"></script>
-  <script src="./js/mediaHub.js?v=20270101l"></script>
-  <script src="./js/universalSearch.js?v=20270101m"></script>
-  <script src="./js/itemTags.js?v=20270101i"></script>
-  <script src="./js/examStatsAndTimer.js?v=20270101i"></script>
-  <script src="./js/realArchive.js?v=20270101i"></script>
-  <script src="./js/flashcards.js?v=20261230c"></script>
-  <script src="./js/studyToolkit.js?v=20261230c"></script>
-  <script src="./js/app.js?v=20270101i"></script>
+  <script src="./js/examData.js?v=1.0.0"></script>
+  <script src="./js/booksData.js?v=1.0.0"></script>
+  <script src="./js/physics20Data.js?v=1.0.0"></script>
+  <script src="./js/biology25Data.js?v=1.0.0"></script>
+  <script src="./js/chemistry14Data.js?v=1.0.0"></script>
+  <script src="./js/math15Data.js?v=1.0.0"></script>
+  <script src="./js/english10Data.js?v=1.0.0"></script>
+  <script src="./js/thai6Data.js?v=1.0.0"></script>
+  <script src="./js/social5Data.js?v=1.0.0"></script>
+  <script src="./js/otherCore6Data.js?v=1.0.0"></script>
+  <script src="./js/tcasVaultData.js?v=1.0.0"></script>
+  <script src="./js/realArchiveData.js?v=1.0.0"></script>
+  <script src="./js/realArchiveUrls.js?v=1.0.0"></script>
+  <script src="./js/leaderboardData.js?v=1.0.0"></script>
+  <script src="./js/chatData.js?v=1.0.0"></script>
+  <script src="./js/utils.js?v=1.0.0"></script>
+  <script src="./js/firebaseService.js?v=1.0.0"></script>
+  <script src="./js/notifications.js?v=1.0.0"></script>
+  <script src="./js/streak.js?v=1.0.0"></script>
+  <script src="./js/mistakeBank.js?v=1.0.0"></script>
+  <script src="./js/leaderboard.js?v=1.0.0"></script>
+  <script src="./js/chat.js?v=1.0.0"></script>
+  <script src="./js/chatRooms.js?v=1.0.0"></script>
+  <script src="./js/mediaHub.js?v=1.0.0"></script>
+  <script src="./js/universalSearch.js?v=1.0.0"></script>
+  <script src="./js/itemTags.js?v=1.0.0"></script>
+  <script src="./js/examStatsAndTimer.js?v=1.0.0"></script>
+  <script src="./js/realArchive.js?v=1.0.0"></script>
+  <script src="./js/flashcards.js?v=1.0.0"></script>
+  <script src="./js/studyToolkit.js?v=1.0.0"></script>
+  <script src="./js/app.js?v=1.0.0"></script>
 </body>
 </html>

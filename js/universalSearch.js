@@ -49,33 +49,36 @@
 
     // 2. Content Hub (8 modules = 510 files)
     const chapterSources = [
-      { key: 'physics20', label: 'ฟิสิกส์ 20 บท', arr: typeof PHYSICS_20_CHAPTERS !== 'undefined' ? PHYSICS_20_CHAPTERS : [] },
-      { key: 'biology25', label: 'ชีววิทยา 25 บท', arr: typeof BIOLOGY_25_CHAPTERS !== 'undefined' ? BIOLOGY_25_CHAPTERS : [] },
-      { key: 'chemistry14', label: 'เคมี 14 บท', arr: typeof CHEMISTRY_14_CHAPTERS !== 'undefined' ? CHEMISTRY_14_CHAPTERS : [] },
-      { key: 'math15', label: 'คณิตศาสตร์ 15 บท', arr: typeof MATH_15_CHAPTERS !== 'undefined' ? MATH_15_CHAPTERS : [] },
-      { key: 'english10', label: 'ภาษาอังกฤษ 10 บท', arr: typeof ENGLISH_10_CHAPTERS !== 'undefined' ? ENGLISH_10_CHAPTERS : [] },
-      { key: 'thai6', label: 'ภาษาไทย 6 บท', arr: typeof THAI_6_CHAPTERS !== 'undefined' ? THAI_6_CHAPTERS : [] },
-      { key: 'social5', label: 'สังคมศึกษา 5 บท', arr: typeof SOCIAL_5_CHAPTERS !== 'undefined' ? SOCIAL_5_CHAPTERS : [] },
-      { key: 'otherCore6', label: 'TGAT/TPAT3/คอมฯ/ดารา', arr: typeof OTHER_CORE_6_CHAPTERS !== 'undefined' ? OTHER_CORE_6_CHAPTERS : [] },
+      { key: 'physics20', pfx: 'p20', label: 'ฟิสิกส์ 20 บท', arr: typeof PHYSICS_20_CHAPTERS !== 'undefined' ? PHYSICS_20_CHAPTERS : [] },
+      { key: 'biology25', pfx: 'b25', label: 'ชีววิทยา 25 บท', arr: typeof BIOLOGY_25_CHAPTERS !== 'undefined' ? BIOLOGY_25_CHAPTERS : [] },
+      { key: 'chemistry14', pfx: 'c14', label: 'เคมี 14 บท', arr: typeof CHEMISTRY_14_CHAPTERS !== 'undefined' ? CHEMISTRY_14_CHAPTERS : [] },
+      { key: 'math15', pfx: 'm15', label: 'คณิตศาสตร์ 15 บท', arr: typeof MATH_15_CHAPTERS !== 'undefined' ? MATH_15_CHAPTERS : [] },
+      { key: 'english10', pfx: 'e10', label: 'ภาษาอังกฤษ 10 บท', arr: typeof ENGLISH_10_CHAPTERS !== 'undefined' ? ENGLISH_10_CHAPTERS : [] },
+      { key: 'thai6', pfx: 'th6', label: 'ภาษาไทย 6 บท', arr: typeof THAI_6_CHAPTERS !== 'undefined' ? THAI_6_CHAPTERS : [] },
+      { key: 'social5', pfx: 'so5', label: 'สังคมศึกษา 5 บท', arr: typeof SOCIAL_5_CHAPTERS !== 'undefined' ? SOCIAL_5_CHAPTERS : [] },
+      { key: 'otherCore6', pfx: 'oc6', label: 'TGAT/TPAT3/คอมฯ/ดารา', arr: typeof OTHER_CORE_6_CHAPTERS !== 'undefined' ? OTHER_CORE_6_CHAPTERS : [] },
     ];
     for (const src of chapterSources) {
       for (const ch of src.arr) {
         for (const kind of ['summaries', 'exams']) {
           const isExam = kind === 'exams';
+          const shortKind = isExam ? 'exam' : 'summary';
           for (const f of (ch[kind] || [])) {
+            const statId = `${src.pfx}_${ch.ch}_${shortKind}_${f.fileName}`;
             items.push({
               type: 'content',
               typeLabel: isExam ? 'ข้อสอบรายบท' : 'สรุปเนื้อหา',
-              id: `${src.key}_${ch.ch}_${isExam ? 'exam' : 'summary'}_${f.fileName}`,
+              id: statId,
               title: f.title,
               sub: `${src.label} • ${ch.title}`,
-              tagInfo: { title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind: isExam ? 'exam' : 'summary', fileName: f.fileName },
+              tagInfo: { title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind: shortKind, fileName: f.fileName },
               open: () => {
                 closeUniversalSearch();
                 if (f.isHtml && f.relPath) {
+                  if (window.ExamStats) window.ExamStats.recordView(statId);
                   window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
                 } else if (typeof openPhysics20PdfDirect === 'function') {
-                  openPhysics20PdfDirect(ch, isExam ? 'exam' : 'summary', f);
+                  openPhysics20PdfDirect(ch, shortKind, f, src.pfx);
                 } else if (typeof switchView === 'function' && typeof setCatalogMode === 'function') {
                   switchView('landing');
                   setCatalogMode(src.key);
@@ -250,7 +253,7 @@
             <p class="font-heading text-sm font-medium text-ink truncate">${esc(item.title)}</p>
           </div>
           ${item.sub ? `<p class="text-xs text-slate-500 truncate">${esc(item.sub)}</p>` : ''}
-          ${item.tagInfo && window.ItemTags ? `<div class="flex flex-wrap gap-1 pt-0.5">${window.ItemTags.renderHtml(item.tagInfo, true)}</div>` : ''}
+          ${item.tagInfo && window.ItemTags ? `<div class="flex flex-wrap gap-1 pt-0.5">${window.ItemTags.renderHtml(item.tagInfo, true)}${window.ExamStats && item.id && item.type !== 'chat' ? window.ExamStats.renderBadgesHtml(item.id, true) : ''}</div>` : ''}
         </div>
         <span class="text-xs text-slate-400 shrink-0 pt-1">เปิด ↵</span>
       </button>
@@ -280,6 +283,10 @@
 
   function initUniversalSearch() {
     document.getElementById('navUniversalSearchBtn')?.addEventListener('click', () => openUniversalSearch());
+    document.getElementById('mobileUniversalSearchBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu')?.classList.add('hidden');
+      openUniversalSearch();
+    });
     document.getElementById('closeUniversalSearchBtn')?.addEventListener('click', closeUniversalSearch);
     document.getElementById('universalSearchModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'universalSearchModal') closeUniversalSearch();
