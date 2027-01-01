@@ -305,6 +305,7 @@ function renderRealArchive() {
             </h3>
             ${item.subFolder ? `<p class="text-xs text-slate-500 truncate" title="${escapeHtml(item.subFolder)}">${escapeHtml(item.subFolder)}</p>` : ''}
             <div class="flex flex-wrap items-center gap-1 pt-0.5">
+              ${window.ItemTags ? window.ItemTags.renderHtml({ title: item.title, catShort: item.catShort, topCat: item.topCat, subFolder: item.subFolder, fileName: item.fileName }, true) : ''}
               ${window.ExamStats ? window.ExamStats.renderBadgesHtml(item.id, true) : ''}
             </div>
           </div>
@@ -926,6 +927,7 @@ function renderTcasVaultView() {
           <h3 class="font-heading text-[15px] font-semibold text-ink leading-snug break-words">${escapeHtml(f.title)}</h3>
           <p class="text-xs text-slate-500 truncate">${escapeHtml(f.catLabel)}</p>
           <div class="flex flex-wrap items-center gap-1 pt-0.5">
+            ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, catLabel: f.catLabel, kind: f.kind, fileName: f.assetName }, true) : ''}
             ${window.ExamStats ? window.ExamStats.renderBadgesHtml(f.id, true) : ''}
           </div>
         </div>
@@ -1207,6 +1209,9 @@ function renderPhysics20View() {
             <div class="min-w-0 flex-1">
               <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-p20-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">เปิดอ่าน</button>
@@ -1407,6 +1412,9 @@ function renderBiology25View() {
             <div class="min-w-0 flex-1">
               <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-b25-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
@@ -1550,6 +1558,9 @@ function renderChemistry14View() {
             <div class="min-w-0 flex-1">
               <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-c14-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
@@ -1693,6 +1704,9 @@ function renderMath15View() {
             <div class="min-w-0 flex-1">
               <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-m15-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
@@ -1836,6 +1850,9 @@ function renderEnglish10View() {
             <div class="min-w-0 flex-1">
               <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
               <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-e10-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>

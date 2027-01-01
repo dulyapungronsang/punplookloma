@@ -629,6 +629,7 @@
           <p class="font-heading text-xs font-semibold text-ink leading-snug line-clamp-2">${escapeAttr(item.title)}</p>
           <p class="text-[11px] text-slate-500 mt-0.5 truncate">${escapeAttr(item.catLabel)}</p>
           <div class="flex flex-wrap items-center gap-1 mt-1.5">
+            ${window.ItemTags ? window.ItemTags.renderHtml({ title: item.title, catLabel: item.catLabel, grade: item.chRef?.grade || '' }, true) : ''}
             ${renderExamStatsBadgesHtml(item.id, true)}
           </div>
         </button>

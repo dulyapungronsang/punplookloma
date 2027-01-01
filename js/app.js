@@ -393,6 +393,7 @@ function renderExamList() {
           ${exam.questionIds.length} ข้อ • เวลา ${exam.timeLimitMinutes} นาที • ระดับ <span class="${difficultyTone(exam.difficultyKey)} font-medium">${escapeHtml(exam.difficulty)}</span>
         </p>
         <div class="flex flex-wrap items-center gap-1 pt-0.5">
+          ${window.ItemTags ? window.ItemTags.renderHtml({ title: exam.title, subject: exam.subject, difficulty: exam.difficulty, grade: EXAM_LEVEL_LABELS[exam.levelKey] || '' }, true) : ''}
           ${window.ExamStats ? window.ExamStats.renderBadgesHtml(exam.id, true) : ''}
         </div>
       </div>
