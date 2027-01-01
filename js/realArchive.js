@@ -1103,6 +1103,86 @@ function initTcasVaultEvents() {
 // ============================================================================
 // PHYSICS 20 CHAPTERS VAULT (สรุปเนื้อหา + ข้อสอบแยกครบ 20 บท ม.4–ม.6)
 // ============================================================================
+const expandedChaptersSet = new Set();
+
+function isChapterExpanded(key, hasSearchQuery) {
+  if (hasSearchQuery) return true;
+  return expandedChaptersSet.has(key);
+}
+
+function renderChapterToggleBtn(key, expanded) {
+  return `<button type="button" data-ch-toggle="${escapeHtml(key)}" aria-expanded="${expanded ? 'true' : 'false'}" class="js-ch-toggle btn btn-ghost !min-h-[30px] !px-2.5 text-xs font-medium shrink-0 inline-flex items-center gap-1" title="${expanded ? 'ย่อรายละเอียดบทนี้' : 'ขยายดูเนื้อหาและข้อสอบในบทนี้'}">
+    <span class="js-ch-toggle-label">${expanded ? 'ย่อ' : 'ขยาย'}</span>
+    <span class="js-ch-toggle-icon inline-block transition-transform duration-150 ${expanded ? 'rotate-180' : ''}" aria-hidden="true">▾</span>
+  </button>`;
+}
+
+function renderChapterBatchBar(prefix, count) {
+  if (!count) return '';
+  return `<div class="flex flex-wrap items-center justify-between gap-2 pb-1 text-xs text-slate-500">
+    <span>กดปุ่ม <strong class="text-ink">ขยาย</strong> หรือคลิกที่ชื่อบทเพื่อดูรายการสรุปเนื้อหาและข้อสอบ</span>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" data-ch-batch="expand" data-ch-prefix="${escapeHtml(prefix)}" class="btn btn-ghost !min-h-[28px] !px-2.5 text-[11px]">ขยายทั้งหมด</button>
+      <button type="button" data-ch-batch="collapse" data-ch-prefix="${escapeHtml(prefix)}" class="btn btn-ghost !min-h-[28px] !px-2.5 text-[11px]">ย่อทั้งหมด</button>
+    </div>
+  </div>`;
+}
+
+function setChapterCardExpanded(article, key, expand) {
+  if (!article) return;
+  const header = article.querySelector('[data-ch-header]');
+  const body = article.querySelector('[data-ch-body]');
+  const btn = article.querySelector('[data-ch-toggle]');
+  const label = btn?.querySelector('.js-ch-toggle-label');
+  const icon = btn?.querySelector('.js-ch-toggle-icon');
+
+  if (expand) expandedChaptersSet.add(key);
+  else expandedChaptersSet.delete(key);
+
+  if (body) body.classList.toggle('hidden', !expand);
+  if (header) {
+    header.classList.toggle('border-b', expand);
+    header.classList.toggle('border-slate-200', expand);
+  }
+  if (btn) {
+    btn.setAttribute('aria-expanded', expand ? 'true' : 'false');
+    btn.setAttribute('title', expand ? 'ย่อรายละเอียดบทนี้' : 'ขยายดูเนื้อหาและข้อสอบในบทนี้');
+  }
+  if (label) label.textContent = expand ? 'ย่อ' : 'ขยาย';
+  if (icon) icon.classList.toggle('rotate-180', expand);
+}
+
+if (!window.__punplookChapterCollapseBound) {
+  window.__punplookChapterCollapseBound = true;
+  document.addEventListener('click', (e) => {
+    const batchBtn = e.target.closest('[data-ch-batch]');
+    if (batchBtn) {
+      const expand = batchBtn.dataset.chBatch === 'expand';
+      const container = batchBtn.closest('[id$="ChaptersList"]');
+      if (container) {
+        container.querySelectorAll('[data-ch-card]').forEach((card) => {
+          const k = card.dataset.chCard;
+          if (k) setChapterCardExpanded(card, k, expand);
+        });
+      }
+      return;
+    }
+
+    const header = e.target.closest('[data-ch-header]');
+    if (header) {
+      // Allow interactive links/buttons inside header unless it's the toggle button itself
+      const hitBtn = e.target.closest('button, a');
+      if (hitBtn && !hitBtn.classList.contains('js-ch-toggle')) return;
+      const key = header.dataset.chHeader;
+      const card = header.closest('[data-ch-card]');
+      if (!key || !card) return;
+      const body = card.querySelector('[data-ch-body]');
+      const isCurrentlyExpanded = body ? !body.classList.contains('hidden') : false;
+      setChapterCardExpanded(card, key, !isCurrentlyExpanded);
+    }
+  });
+}
+
 const physics20State = {
   grade: 'all', // 'all' | 'ม.4' | 'ม.5' | 'ม.6' | 'รวม ม.4–ม.6'
   type: 'all',  // 'all' | 'summary' | 'exam'
@@ -1224,17 +1304,20 @@ function renderPhysics20View() {
       }).join('')}</ul>`;
     };
 
+    const chKey = `p20:${ch.ch}`;
+    const isOpen = isChapterExpanded(chKey, Boolean(q));
     htmlBlocks.push(`
-      <article class="card overflow-hidden">
-        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <article class="card overflow-hidden" data-ch-card="${escapeHtml(chKey)}">
+        <div data-ch-header="${escapeHtml(chKey)}" class="px-4 sm:px-5 py-3.5 bg-surface ${isOpen ? 'border-b border-slate-200' : ''} flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none hover:bg-slate-50 transition-colors">
           <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
             <span class="badge bg-emerald-50 text-emerald-700">สรุป ${ch.summaries.length}</span>
             <span class="badge bg-amber-50 text-amber-800">ข้อสอบ ${ch.exams.length}</span>
+            ${renderChapterToggleBtn(chKey, isOpen)}
           </div>
         </div>
-        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+        <div data-ch-body="${escapeHtml(chKey)}" class="${isOpen ? '' : 'hidden'} p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
           ${showSum ? `
             <div class="space-y-2">
               <p class="font-heading text-xs font-semibold text-dolphin uppercase tracking-wide">📄 01. สรุปเนื้อหาและเอกสารประกอบการเรียน (${sums.length} ไฟล์)</p>
@@ -1246,7 +1329,7 @@ function renderPhysics20View() {
               ${renderList(exams, 'exam')}
             </div>` : ''}
         </div>
-              \n      </article>
+      </article>
     `);
   }
 
@@ -1254,7 +1337,7 @@ function renderPhysics20View() {
     countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ PDF (เปิดอ่านพร้อมจับเวลาและกระดาษคำตอบได้ทุกไฟล์)`;
   }
 
-  listEl.innerHTML = htmlBlocks.join('');
+  listEl.innerHTML = renderChapterBatchBar('p20', htmlBlocks.length) + htmlBlocks.join('');
   emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
 }
 
@@ -1432,17 +1515,20 @@ function renderBiology25View() {
       }).join('')}</ul>`;
     };
 
+    const chKey = `b25:${ch.ch}`;
+    const isOpen = isChapterExpanded(chKey, Boolean(q));
     htmlBlocks.push(`
-      <article class="card overflow-hidden">
-        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <article class="card overflow-hidden" data-ch-card="${escapeHtml(chKey)}">
+        <div data-ch-header="${escapeHtml(chKey)}" class="px-4 sm:px-5 py-3.5 bg-surface ${isOpen ? 'border-b border-slate-200' : ''} flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none hover:bg-slate-50 transition-colors">
           <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
             <span class="badge bg-emerald-50 text-emerald-700">สรุป ${ch.summaries.length}</span>
             <span class="badge bg-amber-50 text-amber-800">ข้อสอบ ${ch.exams.length}</span>
+            ${renderChapterToggleBtn(chKey, isOpen)}
           </div>
         </div>
-        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+        <div data-ch-body="${escapeHtml(chKey)}" class="${isOpen ? '' : 'hidden'} p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
           ${showSum ? `
             <div class="space-y-2">
               <p class="font-heading text-xs font-semibold text-emerald-700 uppercase tracking-wide">📄 01. สรุปเนื้อหาและเอกสารประกอบการเรียน (${sums.length} ไฟล์)</p>
@@ -1454,7 +1540,7 @@ function renderBiology25View() {
               ${renderList(exams, 'exam')}
             </div>` : ''}
         </div>
-              \n      </article>
+      </article>
     `);
   }
 
@@ -1462,7 +1548,7 @@ function renderBiology25View() {
     countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ (PDF จริง + สรุปเข้มพิมพ์ได้ + ข้อสอบท้ายบทเรียน Interactive)`;
   }
 
-  listEl.innerHTML = htmlBlocks.join('');
+  listEl.innerHTML = renderChapterBatchBar('b25', htmlBlocks.length) + htmlBlocks.join('');
   emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
 }
 
@@ -1583,17 +1669,20 @@ function renderChemistry14View() {
       }).join('')}</ul>`;
     };
 
+    const chKey = `c14:${ch.ch}`;
+    const isOpen = isChapterExpanded(chKey, Boolean(q));
     htmlBlocks.push(`
-      <article class="card overflow-hidden">
-        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <article class="card overflow-hidden" data-ch-card="${escapeHtml(chKey)}">
+        <div data-ch-header="${escapeHtml(chKey)}" class="px-4 sm:px-5 py-3.5 bg-surface ${isOpen ? 'border-b border-slate-200' : ''} flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none hover:bg-slate-50 transition-colors">
           <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
             <span class="badge bg-sky-50 text-sky-700">สรุป ${ch.summaries.length}</span>
             <span class="badge bg-amber-50 text-amber-800">ข้อสอบ ${ch.exams.length}</span>
+            ${renderChapterToggleBtn(chKey, isOpen)}
           </div>
         </div>
-        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+        <div data-ch-body="${escapeHtml(chKey)}" class="${isOpen ? '' : 'hidden'} p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
           ${showSum ? `
             <div class="space-y-2">
               <p class="font-heading text-xs font-semibold text-sky-700 uppercase tracking-wide">📄 01. สรุปเนื้อหาและเอกสารประกอบการเรียน (${sums.length} ไฟล์)</p>
@@ -1605,7 +1694,7 @@ function renderChemistry14View() {
               ${renderList(exams, 'exam')}
             </div>` : ''}
         </div>
-              \n      </article>
+      </article>
     `);
   }
 
@@ -1613,7 +1702,7 @@ function renderChemistry14View() {
     countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ (PDF จริง + สรุปเข้มพิมพ์ได้ + ข้อสอบท้ายบทเรียน Interactive)`;
   }
 
-  listEl.innerHTML = htmlBlocks.join('');
+  listEl.innerHTML = renderChapterBatchBar('c14', htmlBlocks.length) + htmlBlocks.join('');
   emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
 }
 
@@ -1734,17 +1823,20 @@ function renderMath15View() {
       }).join('')}</ul>`;
     };
 
+    const chKey = `m15:${ch.ch}`;
+    const isOpen = isChapterExpanded(chKey, Boolean(q));
     htmlBlocks.push(`
-      <article class="card overflow-hidden">
-        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <article class="card overflow-hidden" data-ch-card="${escapeHtml(chKey)}">
+        <div data-ch-header="${escapeHtml(chKey)}" class="px-4 sm:px-5 py-3.5 bg-surface ${isOpen ? 'border-b border-slate-200' : ''} flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none hover:bg-slate-50 transition-colors">
           <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
             <span class="badge bg-amber-50 text-amber-800">สรุป ${ch.summaries.length}</span>
             <span class="badge bg-emerald-50 text-emerald-700">ข้อสอบ ${ch.exams.length}</span>
+            ${renderChapterToggleBtn(chKey, isOpen)}
           </div>
         </div>
-        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+        <div data-ch-body="${escapeHtml(chKey)}" class="${isOpen ? '' : 'hidden'} p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
           ${showSum ? `
             <div class="space-y-2">
               <p class="font-heading text-xs font-semibold text-amber-700 uppercase tracking-wide">📄 01. สรุปสูตรและเอกสารประกอบการเรียน (${sums.length} ไฟล์)</p>
@@ -1756,7 +1848,7 @@ function renderMath15View() {
               ${renderList(exams, 'exam')}
             </div>` : ''}
         </div>
-              \n      </article>
+      </article>
     `);
   }
 
@@ -1764,7 +1856,7 @@ function renderMath15View() {
     countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ (PDF จริง + สรุปสูตรเข้มพิมพ์ได้ + ข้อสอบท้ายบทเรียน Interactive)`;
   }
 
-  listEl.innerHTML = htmlBlocks.join('');
+  listEl.innerHTML = renderChapterBatchBar('m15', htmlBlocks.length) + htmlBlocks.join('');
   emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
 }
 
@@ -1885,17 +1977,20 @@ function renderEnglish10View() {
       }).join('')}</ul>`;
     };
 
+    const chKey = `e10:${ch.ch}`;
+    const isOpen = isChapterExpanded(chKey, Boolean(q));
     htmlBlocks.push(`
-      <article class="card overflow-hidden">
-        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <article class="card overflow-hidden" data-ch-card="${escapeHtml(chKey)}">
+        <div data-ch-header="${escapeHtml(chKey)}" class="px-4 sm:px-5 py-3.5 bg-surface ${isOpen ? 'border-b border-slate-200' : ''} flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none hover:bg-slate-50 transition-colors">
           <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
             <span class="badge bg-rose-50 text-rose-700">สรุป ${ch.summaries.length}</span>
             <span class="badge bg-amber-50 text-amber-800">ข้อสอบ ${ch.exams.length}</span>
+            ${renderChapterToggleBtn(chKey, isOpen)}
           </div>
         </div>
-        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+        <div data-ch-body="${escapeHtml(chKey)}" class="${isOpen ? '' : 'hidden'} p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
           ${showSum ? `
             <div class="space-y-2">
               <p class="font-heading text-xs font-semibold text-rose-700 uppercase tracking-wide">📄 01. สรุปไวยากรณ์และเทคนิค (${sums.length} ไฟล์)</p>
@@ -1915,7 +2010,7 @@ function renderEnglish10View() {
     countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ (ข้อสอบจริง A-Level + สรุปเข้มพิมพ์ได้ + ข้อสอบท้ายบท Interactive)`;
   }
 
-  listEl.innerHTML = htmlBlocks.join('');
+  listEl.innerHTML = renderChapterBatchBar('e10', htmlBlocks.length) + htmlBlocks.join('');
   emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
 }
 
@@ -2052,17 +2147,20 @@ function renderExtraSubjectView(subjKey) {
       }).join('')}</ul>`;
     };
 
+    const chKey = `${subjKey}:${ch.ch}`;
+    const isOpen = isChapterExpanded(chKey, Boolean(q));
     blocks.push(`
-      <article class="card overflow-hidden">
-        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <article class="card overflow-hidden" data-ch-card="${escapeHtml(chKey)}">
+        <div data-ch-header="${escapeHtml(chKey)}" class="px-4 sm:px-5 py-3.5 bg-surface ${isOpen ? 'border-b border-slate-200' : ''} flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none hover:bg-slate-50 transition-colors">
           <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
             <span class="badge bg-indigo-50 text-indigo-700">สรุป ${ch.summaries.length}</span>
             <span class="badge bg-emerald-50 text-emerald-700">ข้อสอบ ${ch.exams.length}</span>
+            ${renderChapterToggleBtn(chKey, isOpen)}
           </div>
         </div>
-        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+        <div data-ch-body="${escapeHtml(chKey)}" class="${isOpen ? '' : 'hidden'} p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
           ${showSum ? `<div class="space-y-2"><p class="font-heading text-xs font-semibold text-indigo-700 uppercase tracking-wide">📄 01. สรุปเนื้อหาเข้มข้น (${sums.length} ไฟล์)</p>${renderList(sums, 'summary')}</div>` : ''}
           ${showExam ? `<div class="space-y-2"><p class="font-heading text-xs font-semibold text-emerald-700 uppercase tracking-wide">📝 02. ข้อสอบท้ายบทเรียน &amp; ข้อสอบจริง (${exams.length} ไฟล์)</p>${renderList(exams, 'exam')}</div>` : ''}
         </div>
@@ -2070,7 +2168,7 @@ function renderExtraSubjectView(subjKey) {
   }
 
   if (countEl) countEl.textContent = `แสดง ${matchedChapters} บท/หมวด • รวม ${matchedFiles} ไฟล์ (HTML สรุป+Interactive Quiz + PDF ข้อสอบจริงออนไลน์ CDN)`;
-  listEl.innerHTML = blocks.join('');
+  listEl.innerHTML = renderChapterBatchBar(subjKey, blocks.length) + blocks.join('');
   emptyEl?.classList.toggle('hidden', blocks.length > 0);
 }
 
