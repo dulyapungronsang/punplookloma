@@ -104,17 +104,48 @@ function buildArchiveBookmarkPayload(item) {
   };
 }
 
+const contentHubState = {
+  subject: 'physics20', // 'physics20' | 'biology25' | 'chemistry14' | 'math15' | 'english10'
+};
+
+function setContentSubject(subj) {
+  const validSubj =
+    subj === 'biology25' || subj === 'chemistry14' || subj === 'math15' || subj === 'english10'
+      ? subj
+      : 'physics20';
+  contentHubState.subject = validSubj;
+  document.querySelectorAll('.js-content-subj').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.contentSubj === validSubj);
+  });
+  document.getElementById('physics20Panel')?.classList.toggle('hidden', validSubj !== 'physics20');
+  document.getElementById('biology25Panel')?.classList.toggle('hidden', validSubj !== 'biology25');
+  document.getElementById('chemistry14Panel')?.classList.toggle('hidden', validSubj !== 'chemistry14');
+  document.getElementById('math15Panel')?.classList.toggle('hidden', validSubj !== 'math15');
+  document.getElementById('english10Panel')?.classList.toggle('hidden', validSubj !== 'english10');
+  if (validSubj === 'physics20') renderPhysics20View();
+  else if (validSubj === 'biology25') renderBiology25View();
+  else if (validSubj === 'chemistry14') renderChemistry14View();
+  else if (validSubj === 'math15') renderMath15View();
+  else renderEnglish10View();
+}
+
 function setCatalogMode(mode) {
-  const valid = mode === 'archive' || mode === 'physics20' || mode === 'tcas' ? mode : 'interactive';
+  let valid = mode;
+  if (mode === 'physics20' || mode === 'biology25' || mode === 'chemistry14' || mode === 'math15' || mode === 'english10') {
+    contentHubState.subject = mode;
+    valid = 'content';
+  } else if (mode !== 'archive' && mode !== 'tcas' && mode !== 'content') {
+    valid = 'interactive';
+  }
   archiveState.catalogMode = valid;
   const isInteractive = valid === 'interactive';
   const isTcas = valid === 'tcas';
-  const isPhysics20 = valid === 'physics20';
+  const isContent = valid === 'content';
   const isArchive = valid === 'archive';
 
   document.getElementById('interactiveExamsPanel')?.classList.toggle('hidden', !isInteractive);
   document.getElementById('tcasVaultPanel')?.classList.toggle('hidden', !isTcas);
-  document.getElementById('physics20Panel')?.classList.toggle('hidden', !isPhysics20);
+  document.getElementById('contentHubPanel')?.classList.toggle('hidden', !isContent);
   document.getElementById('realArchivePanel')?.classList.toggle('hidden', !isArchive);
   document.getElementById('subjectChips')?.classList.toggle('hidden', !isInteractive);
 
@@ -136,8 +167,8 @@ function setCatalogMode(mode) {
       searchInput.placeholder = 'ค้นหาในข้อสอบจริง 3,505 ไฟล์ เช่น สอวน ฟิสิกส์ 2566, TPAT1, A-Level, BMAT, SAT…';
     } else if (isTcas) {
       searchInput.placeholder = 'ค้นหา TGAT, TPAT3, PAT3, A-Level คณิต 1/2, 9 วิชาสามัญ, PAT1 หรือปี เช่น 2568, เฉลย…';
-    } else if (isPhysics20) {
-      searchInput.placeholder = 'ค้นหาบทฟิสิกส์ ม.ปลาย เช่น การเคลื่อนที่แนวตรง, ไฟฟ้าสถิต, คลื่น, อะตอม, โกเอก…';
+    } else if (isContent) {
+      searchInput.placeholder = 'ค้นหาบทเรียนฟิสิกส์ ชีววิทยา เคมี เช่น การเคลื่อนที่, เซลล์, พันธุศาสตร์, กรด-เบส, ไฟฟ้าเคมี…';
     } else {
       searchInput.placeholder = 'พิมพ์ชื่อวิชาหรือหัวข้อที่ต้องการค้นหา เช่น ฟิสิกส์, เคมี, ดาราศาสตร์, สอวน.';
     }
@@ -157,9 +188,9 @@ function setCatalogMode(mode) {
     archiveState.searchQuery = searchInput?.value || '';
     tcasVaultState.page = 1;
     renderTcasVaultView();
-  } else if (isPhysics20) {
+  } else if (isContent) {
     archiveState.searchQuery = searchInput?.value || '';
-    renderPhysics20View();
+    setContentSubject(contentHubState.subject);
   }
 }
 
@@ -273,12 +304,16 @@ function renderRealArchive() {
               ${escapeHtml(item.title)}
             </h3>
             ${item.subFolder ? `<p class="text-xs text-slate-500 truncate" title="${escapeHtml(item.subFolder)}">${escapeHtml(item.subFolder)}</p>` : ''}
+            <div class="flex flex-wrap items-center gap-1 pt-0.5">
+              ${window.ExamStats ? window.ExamStats.renderBadgesHtml(item.id, true) : ''}
+            </div>
           </div>
 
           <div class="flex items-center gap-2 pt-1">
-            <button type="button" data-open-pdf="${escapeHtml(item.id)}" class="posn-download-button">${
+            <button type="button" data-open-pdf="${escapeHtml(item.id)}" class="posn-download-button flex-1">${
               item.ext === 'pdf' ? 'ดาวน์โหลด / เปิดอ่าน' : 'ดาวน์โหลด ZIP'
             }</button>
+            ${item.ext === 'pdf' ? `<button type="button" data-open-timer="${escapeHtml(item.id)}" data-timer-title="${escapeHtml(item.title)}" data-timer-cat="${escapeHtml(item.catShort)}" class="btn btn-ghost !min-h-[38px] !px-2.5 text-xs shrink-0" title="เปิดโหมดจับเวลาแบ่งช่วงข้อสอบนี้">⏱</button>` : ''}
           </div>
         </article>
       `;
@@ -419,6 +454,15 @@ async function openRealPdfModal(itemOrId) {
   if (!item) {
     if (typeof showToast === 'function') showToast('ไม่พบไฟล์ PDF รายการนี้ในคลัง', 'warn');
     return;
+  }
+
+  if (window.ExamStats && item.id) {
+    window.ExamStats.recordView(item.id);
+    const ms = document.getElementById('pdfModalStatsBadge');
+    if (ms) {
+      ms.dataset.examId = item.id;
+      ms.innerHTML = window.ExamStats.renderBadgesHtml(item.id, true);
+    }
   }
 
   // หากไฟล์นี้ถูกอัปโหลดไว้ใน TGAT/TPAT3/Math GitHub Releases แล้ว ให้เปิดออนไลน์ได้ทันทีแม้กดจากแท็บคลัง 3,505 ไฟล์
@@ -605,9 +649,18 @@ function initRealArchiveEvents() {
       archiveState.searchQuery = q;
       tcasVaultState.page = 1;
       renderTcasVaultView();
+    } else if (archiveState.catalogMode === 'content') {
+      archiveState.searchQuery = q;
+      setContentSubject(contentHubState.subject);
     } else if (archiveState.catalogMode === 'physics20') {
       archiveState.searchQuery = q;
       renderPhysics20View();
+    } else if (archiveState.catalogMode === 'biology25') {
+      archiveState.searchQuery = q;
+      renderBiology25View();
+    } else if (archiveState.catalogMode === 'chemistry14') {
+      archiveState.searchQuery = q;
+      renderChemistry14View();
     } else if (typeof renderExamList === 'function') {
       state.searchQuery = q;
       renderExamList();
@@ -620,8 +673,19 @@ function initRealArchiveEvents() {
       document.getElementById('realArchiveResetBtn')?.click();
     } else if (archiveState.catalogMode === 'tcas') {
       document.getElementById('tcasVaultResetBtn')?.click();
+    } else if (archiveState.catalogMode === 'content') {
+      archiveState.searchQuery = '';
+      if (contentHubState.subject === 'physics20') document.getElementById('physics20ResetBtn')?.click();
+      else if (contentHubState.subject === 'biology25') document.getElementById('biology25ResetBtn')?.click();
+      else if (contentHubState.subject === 'chemistry14') document.getElementById('chemistry14ResetBtn')?.click();
+      else if (contentHubState.subject === 'math15') document.getElementById('math15ResetBtn')?.click();
+      else document.getElementById('english10ResetBtn')?.click();
     } else if (archiveState.catalogMode === 'physics20') {
       document.getElementById('physics20ResetBtn')?.click();
+    } else if (archiveState.catalogMode === 'biology25') {
+      document.getElementById('biology25ResetBtn')?.click();
+    } else if (archiveState.catalogMode === 'chemistry14') {
+      document.getElementById('chemistry14ResetBtn')?.click();
     } else {
       document.getElementById('examEmptyResetBtn')?.click();
     }
@@ -701,8 +765,27 @@ function initRealArchiveEvents() {
   // --- TGAT • TPAT3 • A-Level Math 1 & 2 Online Vault (296 PDFs) ---
   initTcasVaultEvents();
 
-  // --- Physics 20 Chapters (168 PDFs: 78 Summaries + 90 Exams) ---
+  // --- Physics 20 Chapters (208 files: PDFs + Summaries + End-of-Chapter Quizzes) ---
   initPhysics20Events();
+
+  // --- Biology 25 Chapters (81 files: PDFs + Summaries + End-of-Chapter Quizzes) ---
+  initBiology25Events();
+
+  // --- Chemistry 14 Chapters (60 files: PDFs + Summaries + End-of-Chapter Quizzes) ---
+  initChemistry14Events();
+
+  // --- Math 15 Chapters (62 files: PDFs + Summaries + End-of-Chapter Quizzes) ---
+  initMath15Events();
+
+  // --- English 10 Chapters (31 files: Real A-Level PDFs + Summaries + End-of-Chapter Quizzes) ---
+  initEnglish10Events();
+
+  // --- Unified Content Hub Subject Switcher ---
+  document.querySelectorAll('.js-content-subj').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setContentSubject(btn.dataset.contentSubj);
+    });
+  });
 }
 
 // ============================================================================
@@ -842,10 +925,14 @@ function renderTcasVaultView() {
           </div>
           <h3 class="font-heading text-[15px] font-semibold text-ink leading-snug break-words">${escapeHtml(f.title)}</h3>
           <p class="text-xs text-slate-500 truncate">${escapeHtml(f.catLabel)}</p>
+          <div class="flex flex-wrap items-center gap-1 pt-0.5">
+            ${window.ExamStats ? window.ExamStats.renderBadgesHtml(f.id, true) : ''}
+          </div>
         </div>
         <div class="flex items-center gap-2 pt-1">
           <button type="button" data-tcas-open="${escapeHtml(f.id)}" class="btn btn-primary flex-1 !min-h-[40px] text-sm">เปิดอ่าน</button>
-          <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="btn btn-ghost !min-h-[40px] !px-3 text-xs" title="ดาวน์โหลดตรงจาก GitHub Releases CDN">ดาวน์โหลด ⬇</a>
+          <button type="button" data-open-timer="${escapeHtml(f.id)}" data-timer-title="${escapeHtml(f.title)}" data-timer-cat="${escapeHtml(f.catLabel)}" class="btn btn-ghost !min-h-[40px] !px-2.5 text-xs shrink-0" title="จับเวลาแบ่งช่วงข้อสอบนี้">⏱</button>
+          <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="btn btn-ghost !min-h-[40px] !px-3 text-xs" title="ดาวน์โหลดตรงจาก GitHub Releases CDN">⬇</a>
         </div>
       </article>
     `;
@@ -915,6 +1002,15 @@ async function openTcasVaultPdf(fileId) {
   document.getElementById('pdfModalCatBadge').textContent = `${f.catLabel} • ${km.label}`;
   document.getElementById('pdfModalTitle').textContent = f.title;
   document.getElementById('pdfModalSize').textContent = `${f.year ? `ปี ${f.year} • ` : ''}${formatFileSizeKB(f.sizeKB)} (${modeLabel})`;
+
+  if (window.ExamStats && f.id) {
+    window.ExamStats.recordView(f.id);
+    const ms = document.getElementById('pdfModalStatsBadge');
+    if (ms) {
+      ms.dataset.examId = f.id;
+      ms.innerHTML = window.ExamStats.renderBadgesHtml(f.id, true);
+    }
+  }
 
   const frame = document.getElementById('pdfReaderFrame');
   if (frame) frame.src = viewUrl;
@@ -1155,6 +1251,10 @@ function renderPhysics20View() {
 }
 
 async function openPhysics20PdfDirect(ch, kind, f) {
+  if (f.isHtml && f.relPath) {
+    window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
+    return;
+  }
   let urls = getPhysicsPdfUrls(f, isHostedOnline());
   if (!isHostedOnline() && f.relPath && f.onlineUrl) {
     try {
@@ -1180,6 +1280,16 @@ async function openPhysics20PdfDirect(ch, kind, f) {
   document.getElementById('pdfModalCatBadge').textContent = `${ch.book} • ${kind === 'summary' ? 'สรุปเนื้อหา' : 'ข้อสอบและเฉลย'}`;
   document.getElementById('pdfModalTitle').textContent = f.title;
   document.getElementById('pdfModalSize').textContent = `${formatFileSizeKB(f.sizeKB)} • ${f.source}${urls.isOnline ? ' (ออนไลน์)' : ' (ออฟไลน์)'}`;
+
+  if (window.ExamStats && archiveState.activePdfItem?.id) {
+    const eid = archiveState.activePdfItem.id;
+    window.ExamStats.recordView(eid);
+    const ms = document.getElementById('pdfModalStatsBadge');
+    if (ms) {
+      ms.dataset.examId = eid;
+      ms.innerHTML = window.ExamStats.renderBadgesHtml(eid, true);
+    }
+  }
 
   const frame = document.getElementById('pdfReaderFrame');
   if (frame) frame.src = urls.viewUrl;
@@ -1242,6 +1352,578 @@ function initPhysics20Events() {
     if (!btn) return;
     const [chNum, kind, idx] = btn.dataset.p20Open.split(':');
     openPhysics20Pdf(chNum, kind, idx);
+  });
+}
+
+// ============================================================================
+// BIOLOGY 25 CHAPTERS (สรุปเนื้อหา + PDF จริง + ข้อสอบท้ายบทเรียน Interactive)
+// ============================================================================
+const biology25State = {
+  grade: 'all',
+  type: 'all', // 'all' | 'summary' | 'exam'
+};
+
+function renderBiology25View() {
+  const listEl = document.getElementById('biology25ChaptersList');
+  const emptyEl = document.getElementById('biology25Empty');
+  const countEl = document.getElementById('biology25CountText');
+  if (!listEl || typeof BIOLOGY_25_CHAPTERS === 'undefined') return;
+
+  document.querySelectorAll('.js-b25-grade').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.b25Grade === biology25State.grade);
+  });
+  document.querySelectorAll('.js-b25-type').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.b25Type === biology25State.type);
+  });
+
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const showSum = biology25State.type === 'all' || biology25State.type === 'summary';
+  const showExam = biology25State.type === 'all' || biology25State.type === 'exam';
+
+  let matchedFiles = 0;
+  let matchedChapters = 0;
+  const htmlBlocks = [];
+
+  for (const ch of BIOLOGY_25_CHAPTERS) {
+    if (biology25State.grade !== 'all' && ch.grade !== biology25State.grade) continue;
+
+    const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+    const sums = ch.summaries.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+    const exams = ch.exams.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+
+    const visibleCount = (showSum ? sums.length : 0) + (showExam ? exams.length : 0);
+    if (q && visibleCount === 0) continue;
+
+    matchedChapters += 1;
+    matchedFiles += visibleCount;
+
+    const renderList = (arr, kind) => {
+      if (!arr.length) return '<p class="text-xs text-slate-500 italic py-2">ไม่มีไฟล์ในหมวดนี้</p>';
+      return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
+        const urls = getPhysicsPdfUrls(f);
+        const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        return `
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-b25-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
+              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+            </div>
+          </li>`;
+      }).join('')}</ul>`;
+    };
+
+    htmlBlocks.push(`
+      <article class="card overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
+            <span class="badge bg-emerald-50 text-emerald-700">สรุป ${ch.summaries.length}</span>
+            <span class="badge bg-amber-50 text-amber-800">ข้อสอบ ${ch.exams.length}</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+          ${showSum ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-emerald-700 uppercase tracking-wide">📄 01. สรุปเนื้อหาและเอกสารประกอบการเรียน (${sums.length} ไฟล์)</p>
+              ${renderList(sums, 'summary')}
+            </div>` : ''}
+          ${showExam ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-amber-700 uppercase tracking-wide">📝 02. ข้อสอบท้ายบทเรียน แบบฝึกหัด และเฉลย (${exams.length} ไฟล์)</p>
+              ${renderList(exams, 'exam')}
+            </div>` : ''}
+        </div>
+      </article>
+    `);
+  }
+
+  if (countEl) {
+    countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ (PDF จริง + สรุปเข้มพิมพ์ได้ + ข้อสอบท้ายบทเรียน Interactive)`;
+  }
+
+  listEl.innerHTML = htmlBlocks.join('');
+  emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
+}
+
+function openBiology25File(chNum, kind, idx) {
+  if (typeof BIOLOGY_25_CHAPTERS === 'undefined') return;
+  const ch = BIOLOGY_25_CHAPTERS.find((c) => c.ch === Number(chNum));
+  if (!ch) return;
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+  const srcArr = kind === 'summary' ? ch.summaries : ch.exams;
+  const filteredArr = srcArr.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+  const f = filteredArr[Number(idx)];
+  if (!f) return;
+  if (f.isHtml && f.relPath) {
+    window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
+    return;
+  }
+  openPhysics20PdfDirect(ch, kind, f);
+}
+
+function initBiology25Events() {
+  document.getElementById('biology25GradeChips')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.js-b25-grade');
+    if (!btn) return;
+    biology25State.grade = btn.dataset.b25Grade;
+    renderBiology25View();
+  });
+
+  document.querySelectorAll('.js-b25-type').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      biology25State.type = btn.dataset.b25Type;
+      renderBiology25View();
+    });
+  });
+
+  document.getElementById('biology25ResetBtn')?.addEventListener('click', () => {
+    biology25State.grade = 'all';
+    biology25State.type = 'all';
+    archiveState.searchQuery = '';
+    document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
+    renderBiology25View();
+  });
+
+  document.getElementById('biology25ChaptersList')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-b25-open]');
+    if (!btn) return;
+    const [chNum, kind, idx] = btn.dataset.b25Open.split(':');
+    openBiology25File(chNum, kind, idx);
+  });
+}
+
+// ============================================================================
+// CHEMISTRY 14 CHAPTERS (สรุปเนื้อหา + PDF จริง + ข้อสอบท้ายบทเรียน Interactive)
+// ============================================================================
+const chemistry14State = {
+  grade: 'all',
+  type: 'all',
+};
+
+function renderChemistry14View() {
+  const listEl = document.getElementById('chemistry14ChaptersList');
+  const emptyEl = document.getElementById('chemistry14Empty');
+  const countEl = document.getElementById('chemistry14CountText');
+  if (!listEl || typeof CHEMISTRY_14_CHAPTERS === 'undefined') return;
+
+  document.querySelectorAll('.js-c14-grade').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.c14Grade === chemistry14State.grade);
+  });
+  document.querySelectorAll('.js-c14-type').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.c14Type === chemistry14State.type);
+  });
+
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const showSum = chemistry14State.type === 'all' || chemistry14State.type === 'summary';
+  const showExam = chemistry14State.type === 'all' || chemistry14State.type === 'exam';
+
+  let matchedFiles = 0;
+  let matchedChapters = 0;
+  const htmlBlocks = [];
+
+  for (const ch of CHEMISTRY_14_CHAPTERS) {
+    if (chemistry14State.grade !== 'all' && ch.grade !== chemistry14State.grade) continue;
+
+    const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+    const sums = ch.summaries.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+    const exams = ch.exams.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+
+    const visibleCount = (showSum ? sums.length : 0) + (showExam ? exams.length : 0);
+    if (q && visibleCount === 0) continue;
+
+    matchedChapters += 1;
+    matchedFiles += visibleCount;
+
+    const renderList = (arr, kind) => {
+      if (!arr.length) return '<p class="text-xs text-slate-500 italic py-2">ไม่มีไฟล์ในหมวดนี้</p>';
+      return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
+        const urls = getPhysicsPdfUrls(f);
+        const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        return `
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-c14-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
+              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+            </div>
+          </li>`;
+      }).join('')}</ul>`;
+    };
+
+    htmlBlocks.push(`
+      <article class="card overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
+            <span class="badge bg-sky-50 text-sky-700">สรุป ${ch.summaries.length}</span>
+            <span class="badge bg-amber-50 text-amber-800">ข้อสอบ ${ch.exams.length}</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+          ${showSum ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-sky-700 uppercase tracking-wide">📄 01. สรุปเนื้อหาและเอกสารประกอบการเรียน (${sums.length} ไฟล์)</p>
+              ${renderList(sums, 'summary')}
+            </div>` : ''}
+          ${showExam ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-amber-700 uppercase tracking-wide">📝 02. ข้อสอบท้ายบทเรียน แบบฝึกหัด และเฉลย (${exams.length} ไฟล์)</p>
+              ${renderList(exams, 'exam')}
+            </div>` : ''}
+        </div>
+      </article>
+    `);
+  }
+
+  if (countEl) {
+    countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ (PDF จริง + สรุปเข้มพิมพ์ได้ + ข้อสอบท้ายบทเรียน Interactive)`;
+  }
+
+  listEl.innerHTML = htmlBlocks.join('');
+  emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
+}
+
+function openChemistry14File(chNum, kind, idx) {
+  if (typeof CHEMISTRY_14_CHAPTERS === 'undefined') return;
+  const ch = CHEMISTRY_14_CHAPTERS.find((c) => c.ch === Number(chNum));
+  if (!ch) return;
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+  const srcArr = kind === 'summary' ? ch.summaries : ch.exams;
+  const filteredArr = srcArr.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+  const f = filteredArr[Number(idx)];
+  if (!f) return;
+  if (f.isHtml && f.relPath) {
+    window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
+    return;
+  }
+  openPhysics20PdfDirect(ch, kind, f);
+}
+
+function initChemistry14Events() {
+  document.getElementById('chemistry14GradeChips')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.js-c14-grade');
+    if (!btn) return;
+    chemistry14State.grade = btn.dataset.c14Grade;
+    renderChemistry14View();
+  });
+
+  document.querySelectorAll('.js-c14-type').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      chemistry14State.type = btn.dataset.c14Type;
+      renderChemistry14View();
+    });
+  });
+
+  document.getElementById('chemistry14ResetBtn')?.addEventListener('click', () => {
+    chemistry14State.grade = 'all';
+    chemistry14State.type = 'all';
+    archiveState.searchQuery = '';
+    document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
+    renderChemistry14View();
+  });
+
+  document.getElementById('chemistry14ChaptersList')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-c14-open]');
+    if (!btn) return;
+    const [chNum, kind, idx] = btn.dataset.c14Open.split(':');
+    openChemistry14File(chNum, kind, idx);
+  });
+}
+
+// ============================================================================
+// MATH 15 CHAPTERS (สรุปสูตร + PDF จริง + ข้อสอบท้ายบทเรียน Interactive)
+// ============================================================================
+const math15State = {
+  grade: 'all',
+  type: 'all',
+};
+
+function renderMath15View() {
+  const listEl = document.getElementById('math15ChaptersList');
+  const emptyEl = document.getElementById('math15Empty');
+  const countEl = document.getElementById('math15CountText');
+  if (!listEl || typeof MATH_15_CHAPTERS === 'undefined') return;
+
+  document.querySelectorAll('.js-m15-grade').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.m15Grade === math15State.grade);
+  });
+  document.querySelectorAll('.js-m15-type').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.m15Type === math15State.type);
+  });
+
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const showSum = math15State.type === 'all' || math15State.type === 'summary';
+  const showExam = math15State.type === 'all' || math15State.type === 'exam';
+
+  let matchedFiles = 0;
+  let matchedChapters = 0;
+  const htmlBlocks = [];
+
+  for (const ch of MATH_15_CHAPTERS) {
+    if (math15State.grade !== 'all' && ch.grade !== math15State.grade) continue;
+
+    const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+    const sums = ch.summaries.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+    const exams = ch.exams.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+
+    const visibleCount = (showSum ? sums.length : 0) + (showExam ? exams.length : 0);
+    if (q && visibleCount === 0) continue;
+
+    matchedChapters += 1;
+    matchedFiles += visibleCount;
+
+    const renderList = (arr, kind) => {
+      if (!arr.length) return '<p class="text-xs text-slate-500 italic py-2">ไม่มีไฟล์ในหมวดนี้</p>';
+      return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
+        const urls = getPhysicsPdfUrls(f);
+        const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        return `
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-m15-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
+              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+            </div>
+          </li>`;
+      }).join('')}</ul>`;
+    };
+
+    htmlBlocks.push(`
+      <article class="card overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
+            <span class="badge bg-amber-50 text-amber-800">สรุป ${ch.summaries.length}</span>
+            <span class="badge bg-emerald-50 text-emerald-700">ข้อสอบ ${ch.exams.length}</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+          ${showSum ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-amber-700 uppercase tracking-wide">📄 01. สรุปสูตรและเอกสารประกอบการเรียน (${sums.length} ไฟล์)</p>
+              ${renderList(sums, 'summary')}
+            </div>` : ''}
+          ${showExam ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-emerald-700 uppercase tracking-wide">📝 02. ข้อสอบท้ายบทเรียน แบบฝึกหัด และเฉลย (${exams.length} ไฟล์)</p>
+              ${renderList(exams, 'exam')}
+            </div>` : ''}
+        </div>
+      </article>
+    `);
+  }
+
+  if (countEl) {
+    countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ (PDF จริง + สรุปสูตรเข้มพิมพ์ได้ + ข้อสอบท้ายบทเรียน Interactive)`;
+  }
+
+  listEl.innerHTML = htmlBlocks.join('');
+  emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
+}
+
+function openMath15File(chNum, kind, idx) {
+  if (typeof MATH_15_CHAPTERS === 'undefined') return;
+  const ch = MATH_15_CHAPTERS.find((c) => c.ch === Number(chNum));
+  if (!ch) return;
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+  const srcArr = kind === 'summary' ? ch.summaries : ch.exams;
+  const filteredArr = srcArr.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+  const f = filteredArr[Number(idx)];
+  if (!f) return;
+  if (f.isHtml && f.relPath) {
+    window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
+    return;
+  }
+  openPhysics20PdfDirect(ch, kind, f);
+}
+
+function initMath15Events() {
+  document.getElementById('math15GradeChips')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.js-m15-grade');
+    if (!btn) return;
+    math15State.grade = btn.dataset.m15Grade;
+    renderMath15View();
+  });
+
+  document.querySelectorAll('.js-m15-type').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      math15State.type = btn.dataset.m15Type;
+      renderMath15View();
+    });
+  });
+
+  document.getElementById('math15ResetBtn')?.addEventListener('click', () => {
+    math15State.grade = 'all';
+    math15State.type = 'all';
+    archiveState.searchQuery = '';
+    document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
+    renderMath15View();
+  });
+
+  document.getElementById('math15ChaptersList')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-m15-open]');
+    if (!btn) return;
+    const [chNum, kind, idx] = btn.dataset.m15Open.split(':');
+    openMath15File(chNum, kind, idx);
+  });
+}
+
+// ============================================================================
+// ENGLISH 10 CHAPTERS (Grammar • TGAT1 • A-Level PDFs • ข้อสอบท้ายบทเรียน Interactive)
+// ============================================================================
+const english10State = {
+  grade: 'all',
+  type: 'all',
+};
+
+function renderEnglish10View() {
+  const listEl = document.getElementById('english10ChaptersList');
+  const emptyEl = document.getElementById('english10Empty');
+  const countEl = document.getElementById('english10CountText');
+  if (!listEl || typeof ENGLISH_10_CHAPTERS === 'undefined') return;
+
+  document.querySelectorAll('.js-e10-grade').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.e10Grade === english10State.grade);
+  });
+  document.querySelectorAll('.js-e10-type').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.e10Type === english10State.type);
+  });
+
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const showSum = english10State.type === 'all' || english10State.type === 'summary';
+  const showExam = english10State.type === 'all' || english10State.type === 'exam';
+
+  let matchedFiles = 0;
+  let matchedChapters = 0;
+  const htmlBlocks = [];
+
+  for (const ch of ENGLISH_10_CHAPTERS) {
+    if (english10State.grade !== 'all' && ch.grade !== english10State.grade) continue;
+
+    const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+    const sums = ch.summaries.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+    const exams = ch.exams.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+
+    const visibleCount = (showSum ? sums.length : 0) + (showExam ? exams.length : 0);
+    if (q && visibleCount === 0) continue;
+
+    matchedChapters += 1;
+    matchedFiles += visibleCount;
+
+    const renderList = (arr, kind) => {
+      if (!arr.length) return '<p class="text-xs text-slate-500 italic py-2">ไม่มีไฟล์ในหมวดนี้</p>';
+      return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
+        const urls = getPhysicsPdfUrls(f);
+        const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        return `
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-e10-open="${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
+              <a href="${escapeHtml(urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+            </div>
+          </li>`;
+      }).join('')}</ul>`;
+    };
+
+    htmlBlocks.push(`
+      <article class="card overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
+            <span class="badge bg-rose-50 text-rose-700">สรุป ${ch.summaries.length}</span>
+            <span class="badge bg-amber-50 text-amber-800">ข้อสอบ ${ch.exams.length}</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+          ${showSum ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-rose-700 uppercase tracking-wide">📄 01. สรุปไวยากรณ์และเทคนิค (${sums.length} ไฟล์)</p>
+              ${renderList(sums, 'summary')}
+            </div>` : ''}
+          ${showExam ? `
+            <div class="space-y-2">
+              <p class="font-heading text-xs font-semibold text-amber-700 uppercase tracking-wide">📝 02. ข้อสอบท้ายบทเรียนและ A-Level (${exams.length} ไฟล์)</p>
+              ${renderList(exams, 'exam')}
+            </div>` : ''}
+        </div>
+      </article>
+    `);
+  }
+
+  if (countEl) {
+    countEl.textContent = `แสดง ${matchedChapters} หมวด/บทเรียน • รวม ${matchedFiles} ไฟล์ (ข้อสอบจริง A-Level + สรุปเข้มพิมพ์ได้ + ข้อสอบท้ายบท Interactive)`;
+  }
+
+  listEl.innerHTML = htmlBlocks.join('');
+  emptyEl?.classList.toggle('hidden', htmlBlocks.length > 0);
+}
+
+function openEnglish10File(chNum, kind, idx) {
+  if (typeof ENGLISH_10_CHAPTERS === 'undefined') return;
+  const ch = ENGLISH_10_CHAPTERS.find((c) => c.ch === Number(chNum));
+  if (!ch) return;
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+  const srcArr = kind === 'summary' ? ch.summaries : ch.exams;
+  const filteredArr = srcArr.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+  const f = filteredArr[Number(idx)];
+  if (!f) return;
+  if (f.isHtml && f.relPath) {
+    window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
+    return;
+  }
+  openPhysics20PdfDirect(ch, kind, f);
+}
+
+function initEnglish10Events() {
+  document.getElementById('english10GradeChips')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.js-e10-grade');
+    if (!btn) return;
+    english10State.grade = btn.dataset.e10Grade;
+    renderEnglish10View();
+  });
+
+  document.querySelectorAll('.js-e10-type').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      english10State.type = btn.dataset.e10Type;
+      renderEnglish10View();
+    });
+  });
+
+  document.getElementById('english10ResetBtn')?.addEventListener('click', () => {
+    english10State.grade = 'all';
+    english10State.type = 'all';
+    archiveState.searchQuery = '';
+    document.querySelectorAll('.js-exam-search').forEach((i) => { i.value = ''; });
+    renderEnglish10View();
+  });
+
+  document.getElementById('english10ChaptersList')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-e10-open]');
+    if (!btn) return;
+    const [chNum, kind, idx] = btn.dataset.e10Open.split(':');
+    openEnglish10File(chNum, kind, idx);
   });
 }
 
@@ -1434,6 +2116,9 @@ function initPdfTimerAndOmrTools() {
 
     const pct = total ? Math.round((correct / total) * 100) : 0;
     const spent = Math.max(0, pdfToolsState.totalSeconds - pdfToolsState.remainingSeconds);
+    if (window.ExamStats && archiveState.activePdfItem?.id) {
+      window.ExamStats.recordCompletion(archiveState.activePdfItem.id, { timeSpentSec: spent });
+    }
     if (resBox) {
       resBox.className = 'rounded-lg p-3 text-xs border bg-emerald-50 border-emerald-200 text-emerald-950 space-y-1';
       resBox.innerHTML = `

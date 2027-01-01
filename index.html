@@ -162,7 +162,7 @@
 
         <nav class="hidden md:flex items-center gap-3.5 lg:gap-5 font-heading text-sm shrink-0" aria-label="เมนูหลัก">
           <a href="#" data-nav="exams" class="js-nav-link nav-link is-active whitespace-nowrap">คลังข้อสอบ</a>
-          <a href="#" data-nav="books" class="js-nav-link nav-link whitespace-nowrap">สรุป ม.ปลาย</a>
+          <a href="#" data-nav="content" class="js-nav-link nav-link whitespace-nowrap">เนื้อหา</a>
           <a href="#" data-nav="leaderboard" class="js-nav-link nav-link inline-flex items-center gap-1.5 whitespace-nowrap">
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 01-10 0V4zm10 1h2.5a1.5 1.5 0 011.5 1.5V7a3 3 0 01-3 3h-1M7 5H4.5A1.5 1.5 0 003 6.5V7a3 3 0 003 3h1" />
@@ -190,6 +190,13 @@
             class="hidden items-center gap-1.5 min-h-[36px] px-2.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-heading text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer">
             <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
             <span id="navPomodoroTime" class="tabular-nums">25:00</span>
+          </button>
+
+          <!-- ปุ่มเปิดโหมดจับเวลาสอบ & แบ่งเวลาแนะนำ -->
+          <button type="button" id="navTimedExamBtn" aria-label="เปิดโหมดจับเวลาทำข้อสอบ"
+            class="inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-[#681F7A] bg-[#F3ECFA]/80 hover:bg-[#F3ECFA] border border-[#681F7A]/20 font-heading text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+            <span aria-hidden="true">⏱</span>
+            <span class="hidden sm:inline">จับเวลา</span>
           </button>
 
           <!-- ปุ่มเปิดเครื่องมือวางแผนสอบ & คำนวณคะแนน -->
@@ -272,7 +279,7 @@
     <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200/80 bg-white px-4 py-3">
       <nav class="flex flex-col font-heading text-[15px]" aria-label="เมนูหลัก (มือถือ)">
         <a href="#" data-nav="exams" class="js-nav-link mobile-nav-link is-active">คลังข้อสอบ</a>
-        <a href="#" data-nav="books" class="js-nav-link mobile-nav-link">สรุป ม.ปลาย</a>
+        <a href="#" data-nav="content" class="js-nav-link mobile-nav-link">เนื้อหา</a>
         <a href="#" data-nav="leaderboard" class="js-nav-link mobile-nav-link">อันดับคนขยัน</a>
         <a href="#" data-nav="about" class="js-nav-link mobile-nav-link">เกี่ยวกับเรา</a>
         <button type="button" id="mobileToolkitBtn" class="mobile-nav-link w-full text-left cursor-pointer">วางแผนสอบ &amp; คำนวณคะแนน กสพท</button>
@@ -328,8 +335,8 @@
                 <button type="button" role="tab" aria-selected="false" data-catalog-mode="tcas" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
                   TGAT•TPAT3•คณิต (296)
                 </button>
-                <button type="button" role="tab" aria-selected="false" data-catalog-mode="physics20" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
-                  ฟิสิกส์ 20 บท (168)
+                <button type="button" role="tab" aria-selected="false" data-catalog-mode="content" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
+                  เนื้อหา (442)
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
                   คลัง PDF (3,505)
@@ -434,7 +441,7 @@
             <p id="examEmptyDesc" class="text-sm text-slate-500 mt-1"></p>
             <div class="flex flex-wrap justify-center gap-2 mt-5">
               <button type="button" id="examEmptyResetBtn" class="btn btn-ghost">รีเซ็ตตัวกรอง</button>
-              <button type="button" id="examEmptyBooksBtn" class="btn btn-primary">ไปดูชีทสรุป ม.ปลาย</button>
+              <button type="button" id="examEmptyBooksBtn" class="btn btn-primary">ไปดูเนื้อหา ม.ปลาย</button>
             </div>
           </div>
         </div>
@@ -473,12 +480,27 @@
           </div>
         </div>
 
-        <!-- PANEL C: คลังฟิสิกส์ ม.ปลาย ครบ 20 บท (สรุปเนื้อหา + ข้อสอบแยกบท 168 PDF) -->
-        <div id="physics20Panel" class="hidden space-y-6">
+        <!-- PANEL C: ช่องเนื้อหา ม.ปลาย (รวมฟิสิกส์ 20 บท • ชีววิทยา 25 บท • เคมี 14 บท = 349 ไฟล์จริง) -->
+        <div id="contentHubPanel" class="hidden space-y-6">
+          <div class="card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">เนื้อหา สรุป และข้อสอบท้ายบทเรียน ม.ปลาย</h2>
+              <p class="text-sm text-slate-500 mt-0.5">รวมเฉพาะไฟล์ที่มีอยู่จริงครบ 442 ไฟล์ (ฟิสิกส์ 208 • ชีววิทยา 81 • เคมี 60 • คณิตศาสตร์ 62 • ภาษาอังกฤษ 31)</p>
+            </div>
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="เลือกวิชาในช่องเนื้อหา">
+              <button type="button" data-content-subj="physics20" class="js-content-subj pill is-active !min-h-[40px] text-xs sm:text-sm">⚡ ฟิสิกส์ 20 บท (208)</button>
+              <button type="button" data-content-subj="biology25" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">🌿 ชีววิทยา 25 บท (81)</button>
+              <button type="button" data-content-subj="chemistry14" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">🧪 เคมี 14 บท (60)</button>
+              <button type="button" data-content-subj="math15" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">📐 คณิตศาสตร์ 15 บท (62)</button>
+              <button type="button" data-content-subj="english10" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">🇬🇧 ภาษาอังกฤษ 10 บท (31)</button>
+            </div>
+          </div>
+
+        <div id="physics20Panel" class="space-y-6">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <div>
               <h2 class="font-heading text-xl font-semibold title-gradient">ฟิสิกส์ ม.ปลาย ครบ 20 บท (สรุปเนื้อหา + ข้อสอบแยกบท)</h2>
-              <p id="physics20CountText" class="text-sm text-slate-500 mt-0.5">รวม 168 ไฟล์ PDF (สรุปเนื้อหา 78 ไฟล์ • ข้อสอบและเฉลยแยกบท 90 ไฟล์) เปิดอ่านได้ทั้งในเครื่องและออนไลน์</p>
+              <p id="physics20CountText" class="text-sm text-slate-500 mt-0.5">รวม 208 ไฟล์ (PDF 168 ไฟล์ • สรุปสูตรเข้ม 20 บท • ข้อสอบท้ายบทเรียน Interactive 20 บท)</p>
             </div>
             <div class="seg self-start md:self-auto" role="tablist" aria-label="เลือกประเภทเอกสารฟิสิกส์">
               <button type="button" data-p20-type="all" class="js-p20-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
@@ -510,6 +532,127 @@
             <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ฟิสิกส์ที่ตรงกับคำค้นหา</p>
             <button type="button" id="physics20ResetBtn" class="btn btn-ghost">ล้างตัวกรองฟิสิกส์</button>
           </div>
+        </div>
+
+        <!-- PANEL D: คลังชีววิทยา ม.ปลาย ครบ 25 บท (สรุปเนื้อหา + PDF จริง + ข้อสอบท้ายบทเรียน) -->
+        <div id="biology25Panel" class="hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">ชีววิทยา ม.ปลาย ครบ 25 บท (สรุปเนื้อหา + ข้อสอบท้ายบทเรียน)</h2>
+              <p id="biology25CountText" class="text-sm text-slate-500 mt-0.5">รวม 81 ไฟล์ (PDF จริง 31 ไฟล์ • สรุปเข้ม 25 บท • ข้อสอบท้ายบท Interactive 25 บท / 91 ข้อ)</p>
+            </div>
+            <div class="seg self-start md:self-auto" role="tablist" aria-label="เลือกประเภทเอกสารชีววิทยา">
+              <button type="button" data-b25-type="all" class="js-b25-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
+              <button type="button" data-b25-type="summary" class="js-b25-type seg-btn !min-h-[36px] text-xs">เฉพาะสรุปเนื้อหา</button>
+              <button type="button" data-b25-type="exam" class="js-b25-type seg-btn !min-h-[36px] text-xs">เฉพาะข้อสอบและเฉลย</button>
+            </div>
+          </div>
+
+          <div id="biology25GradeChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="กรองชีววิทยาตามระดับชั้น ม.4-ม.6">
+            <button type="button" data-b25-grade="all" class="js-b25-grade pill is-active !min-h-[38px] text-xs">ทั้งหมด (ครบ 25 บท)</button>
+            <button type="button" data-b25-grade="ม.4" class="js-b25-grade pill !min-h-[38px] text-xs">ม.4 (บทที่ 1–7)</button>
+            <button type="button" data-b25-grade="ม.5" class="js-b25-grade pill !min-h-[38px] text-xs">ม.5 (บทที่ 8–17)</button>
+            <button type="button" data-b25-grade="ม.6" class="js-b25-grade pill !min-h-[38px] text-xs">ม.6 (บทที่ 18–25)</button>
+            <button type="button" data-b25-grade="รวม ม.4–ม.6" class="js-b25-grade pill !min-h-[38px] text-xs">คลังข้อสอบรวม</button>
+          </div>
+
+          <div id="biology25ChaptersList" class="space-y-4"></div>
+
+          <div id="biology25Empty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ชีววิทยาที่ตรงกับคำค้นหา</p>
+            <button type="button" id="biology25ResetBtn" class="btn btn-ghost">ล้างตัวกรองชีววิทยา</button>
+          </div>
+        </div>
+
+        <!-- PANEL E: คลังเคมี ม.ปลาย ครบ 14 บท (สรุปเนื้อหา + PDF จริง + ข้อสอบท้ายบทเรียน) -->
+        <div id="chemistry14Panel" class="hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">เคมี ม.ปลาย ครบ 14 บท (สรุปเนื้อหา + ข้อสอบท้ายบทเรียน)</h2>
+              <p id="chemistry14CountText" class="text-sm text-slate-500 mt-0.5">รวม 60 ไฟล์ (PDF จริง 32 ไฟล์ • สรุปเข้ม 14 บท • ข้อสอบท้ายบท Interactive 14 บท / 30 ข้อ)</p>
+            </div>
+            <div class="seg self-start md:self-auto" role="tablist" aria-label="เลือกประเภทเอกสารเคมี">
+              <button type="button" data-c14-type="all" class="js-c14-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
+              <button type="button" data-c14-type="summary" class="js-c14-type seg-btn !min-h-[36px] text-xs">เฉพาะสรุปเนื้อหา</button>
+              <button type="button" data-c14-type="exam" class="js-c14-type seg-btn !min-h-[36px] text-xs">เฉพาะข้อสอบและเฉลย</button>
+            </div>
+          </div>
+
+          <div id="chemistry14GradeChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="กรองเคมีตามระดับชั้น ม.4-ม.6">
+            <button type="button" data-c14-grade="all" class="js-c14-grade pill is-active !min-h-[38px] text-xs">ทั้งหมด (ครบ 14 บท)</button>
+            <button type="button" data-c14-grade="ม.4" class="js-c14-grade pill !min-h-[38px] text-xs">ม.4 (บทที่ 1–6)</button>
+            <button type="button" data-c14-grade="ม.5" class="js-c14-grade pill !min-h-[38px] text-xs">ม.5 (บทที่ 7–11)</button>
+            <button type="button" data-c14-grade="ม.6" class="js-c14-grade pill !min-h-[38px] text-xs">ม.6 (บทที่ 12–14)</button>
+            <button type="button" data-c14-grade="รวม ม.4–ม.6" class="js-c14-grade pill !min-h-[38px] text-xs">แนวข้อสอบรวม</button>
+          </div>
+
+          <div id="chemistry14ChaptersList" class="space-y-4"></div>
+
+          <div id="chemistry14Empty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์เคมีที่ตรงกับคำค้นหา</p>
+            <button type="button" id="chemistry14ResetBtn" class="btn btn-ghost">ล้างตัวกรองเคมี</button>
+          </div>
+        </div>
+
+        <!-- PANEL F: คลังคณิตศาสตร์ ม.ปลาย ครบ 15 บท (สรุปสูตร + PDF จริง + ข้อสอบท้ายบทเรียน) -->
+        <div id="math15Panel" class="hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">คณิตศาสตร์ ม.ปลาย ครบ 15 บท (สรุปสูตร + ข้อสอบท้ายบทเรียน)</h2>
+              <p id="math15CountText" class="text-sm text-slate-500 mt-0.5">รวม 62 ไฟล์ (PDF จริง 32 ไฟล์ • สรุปสูตรเข้ม 15 บท • ข้อสอบท้ายบท Interactive 15 บท / 18 ข้อ)</p>
+            </div>
+            <div class="seg self-start md:self-auto" role="tablist" aria-label="เลือกประเภทเอกสารคณิตศาสตร์">
+              <button type="button" data-m15-type="all" class="js-m15-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
+              <button type="button" data-m15-type="summary" class="js-m15-type seg-btn !min-h-[36px] text-xs">เฉพาะสรุปเนื้อหา</button>
+              <button type="button" data-m15-type="exam" class="js-m15-type seg-btn !min-h-[36px] text-xs">เฉพาะข้อสอบและเฉลย</button>
+            </div>
+          </div>
+
+          <div id="math15GradeChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="กรองคณิตศาสตร์ตามระดับชั้น ม.4-ม.6">
+            <button type="button" data-m15-grade="all" class="js-m15-grade pill is-active !min-h-[38px] text-xs">ทั้งหมด (ครบ 15 บท)</button>
+            <button type="button" data-m15-grade="ม.4" class="js-m15-grade pill !min-h-[38px] text-xs">ม.4 (บทที่ 1–6)</button>
+            <button type="button" data-m15-grade="ม.5" class="js-m15-grade pill !min-h-[38px] text-xs">ม.5 (บทที่ 7–12)</button>
+            <button type="button" data-m15-grade="ม.6" class="js-m15-grade pill !min-h-[38px] text-xs">ม.6 (บทที่ 13–15)</button>
+            <button type="button" data-m15-grade="รวม ม.4–ม.6" class="js-m15-grade pill !min-h-[38px] text-xs">แนวข้อสอบรวม</button>
+          </div>
+
+          <div id="math15ChaptersList" class="space-y-4"></div>
+
+          <div id="math15Empty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์คณิตศาสตร์ที่ตรงกับคำค้นหา</p>
+            <button type="button" id="math15ResetBtn" class="btn btn-ghost">ล้างตัวกรองคณิตศาสตร์</button>
+          </div>
+        </div>
+
+        <!-- PANEL G: คลังภาษาอังกฤษ ม.ปลาย ครบ 10 บท (สรุปไวยากรณ์ + A-Level จริง + ข้อสอบท้ายบทเรียน) -->
+        <div id="english10Panel" class="hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">ภาษาอังกฤษ ม.ปลาย ครบ 10 บท (Grammar • TGAT1 • A-Level)</h2>
+              <p id="english10CountText" class="text-sm text-slate-500 mt-0.5">รวม 31 ไฟล์ (ข้อสอบจริง A-Level 11 PDF • สรุปเข้ม 10 บท • ข้อสอบท้ายบท Interactive 10 บท / 16 ข้อ)</p>
+            </div>
+            <div class="seg self-start md:self-auto" role="tablist" aria-label="เลือกประเภทเอกสารภาษาอังกฤษ">
+              <button type="button" data-e10-type="all" class="js-e10-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
+              <button type="button" data-e10-type="summary" class="js-e10-type seg-btn !min-h-[36px] text-xs">เฉพาะสรุปเนื้อหา</button>
+              <button type="button" data-e10-type="exam" class="js-e10-type seg-btn !min-h-[36px] text-xs">เฉพาะข้อสอบและเฉลย</button>
+            </div>
+          </div>
+
+          <div id="english10GradeChips" class="flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap" aria-label="กรองภาษาอังกฤษตามระดับชั้น ม.4-ม.6">
+            <button type="button" data-e10-grade="all" class="js-e10-grade pill is-active !min-h-[38px] text-xs">ทั้งหมด (ครบ 10 บท)</button>
+            <button type="button" data-e10-grade="ม.4" class="js-e10-grade pill !min-h-[38px] text-xs">ม.4 (บทที่ 1–3)</button>
+            <button type="button" data-e10-grade="ม.5" class="js-e10-grade pill !min-h-[38px] text-xs">ม.5 (บทที่ 4–6)</button>
+            <button type="button" data-e10-grade="ม.6" class="js-e10-grade pill !min-h-[38px] text-xs">ม.6 (บทที่ 7–10)</button>
+            <button type="button" data-e10-grade="รวม ม.4–ม.6" class="js-e10-grade pill !min-h-[38px] text-xs">ข้อสอบจริง A-Level</button>
+          </div>
+
+          <div id="english10ChaptersList" class="space-y-4"></div>
+
+          <div id="english10Empty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ภาษาอังกฤษที่ตรงกับคำค้นหา</p>
+            <button type="button" id="english10ResetBtn" class="btn btn-ghost">ล้างตัวกรองภาษาอังกฤษ</button>
+          </div>
+        </div>
         </div>
 
         <!-- PANEL B: คลังไฟล์ข้อสอบเก่าฉบับจริง 3,505 ไฟล์ (POSN 3-Column Grid + Pagination) -->
@@ -944,7 +1087,7 @@
       <div class="bg-white border-b border-slate-200/80">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-6 sm:pt-12 sm:pb-8">
           <h1 class="font-heading text-2xl sm:text-[32px] font-semibold text-ink leading-tight">กระดานจัดอันดับ PunPlookLoma</h1>
-          <p class="text-[15px] text-slate-600 mt-2 leading-relaxed">ร่วมเก็บแต้มความขยัน ฝึกทำโจทย์ต่อเนื่อง และอัปเลเวลไปด้วยกัน</p>
+          <p class="text-[15px] text-slate-600 mt-2 leading-relaxed">ร่วมเก็บแต้มความขยัน ฝึกทำโจทย์ต่อเนื่อง และอัปเลเวลไปด้วยกัน (เวอร์ชัน Beta)</p>
 
           <div class="seg mt-6 w-full sm:w-auto" role="tablist" aria-label="เลือกประเภทอันดับ">
             <button type="button" role="tab" data-lb-tab="solved" class="js-lb-tab seg-btn is-active flex-1 sm:flex-initial">
@@ -961,7 +1104,7 @@
         <div id="lbLoading" class="py-16 text-center text-sm text-slate-500">กำลังโหลดอันดับ…</div>
 
         <div id="lbContent" class="hidden space-y-6">
-          <div id="lbEmpty" class="hidden card px-6 py-12 text-center text-sm text-slate-500">ยังไม่มีใครขึ้นกระดานเลย เป็นคนแรกกันไหม</div>
+          <div id="lbEmpty" class="hidden card px-6 py-12 text-center text-sm text-slate-500">ยังไม่มีใครขึ้นกระดานเลย (เวอร์ชัน Beta) — รอเปิดใช้งานจริง Version 1</div>
           <div id="lbPodium" class="grid grid-cols-3 gap-2.5 sm:gap-4 items-end pt-6"></div>
           <div id="lbListWrap" class="card overflow-hidden">
             <ol id="lbList" class="divide-y divide-slate-100"></ol>
@@ -1343,6 +1486,23 @@
           <strong class="font-semibold">โหมดพร้อมทดสอบทันที:</strong> ยังไม่ได้ใส่ Firebase API Key จริง — ปุ่ม Google / GitHub / อีเมล จะจำลองการเข้าสู่ระบบและเก็บสถิติไว้ในเบราว์เซอร์นี้อัตโนมัติ (วางค่า <code class="font-mono">firebaseConfig</code> ใน <code class="font-mono">js/firebaseService.js</code> เพื่อเปิดล็อกอินจริง)
         </div>
 
+        <!-- การ์ดเข้าสู่ระบบด่วนจาก Cookie ที่จดจำไว้ -->
+        <div id="rememberedAccountCard" class="hidden rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="remAccAvatar" class="w-9 h-9 rounded-full bg-dolphin text-white font-heading text-sm font-semibold flex items-center justify-center shrink-0"></span>
+              <div class="min-w-0">
+                <p id="remAccName" class="text-sm font-heading font-semibold text-ink truncate"></p>
+                <p id="remAccMeta" class="text-[11px] text-slate-600 truncate"></p>
+              </div>
+            </div>
+            <button type="button" id="forgetCookieAccountBtn" class="text-[11px] text-slate-500 hover:text-rose-600 underline shrink-0 cursor-pointer">ลืมบัญชีนี้</button>
+          </div>
+          <button type="button" id="quickCookieLoginBtn" class="btn btn-primary w-full !min-h-[42px] text-sm">
+            ⚡ เข้าสู่ระบบด่วนในคลิกเดียว (Cookie)
+          </button>
+        </div>
+
         <!-- ทางเลือกเข้าใช้งานด่วน: Google / GitHub / Guest -->
         <div id="quickAuthProvidersWrap" class="space-y-2">
           <button type="button" id="googleLoginBtn" class="btn btn-ghost w-full !min-h-[48px]">
@@ -1448,7 +1608,7 @@
 
           <label class="flex items-center gap-2 text-xs text-slate-600 select-none cursor-pointer pt-0.5">
             <input type="checkbox" id="authRememberMe" checked class="w-4 h-4 rounded accent-[#0284C7]" />
-            <span>จดจำการเข้าสู่ระบบไว้ในเครื่องนี้</span>
+            <span>จดจำข้อมูลผู้ใช้งานและใช้ Cookie เพื่อเข้าสู่ระบบไวขึ้น (30 วัน)</span>
           </label>
 
           <button type="submit" id="emailAuthSubmitBtn" class="btn btn-primary w-full !min-h-[48px]">เข้าสู่ระบบ</button>
@@ -1588,13 +1748,20 @@
     <div class="bg-white w-full max-w-6xl h-[92vh] rounded-xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
       <div class="px-4 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-white">
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
             <span id="pdfModalCatBadge" class="badge badge-sky"></span>
+            <span id="pdfModalStatsBadge" class="inline-flex items-center gap-1"></span>
             <span id="pdfModalSize" class="text-xs text-slate-500 truncate"></span>
           </div>
           <h3 id="pdfModalTitle" class="font-heading text-sm sm:text-base font-semibold text-ink truncate mt-0.5"></h3>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" id="pdfOpenSplitTimerBtn" class="btn btn-ghost !min-h-[38px] !px-3 text-xs border-[#681F7A]/30 text-[#681F7A]" title="เปิดโหมดจับเวลาแบ่งช่วงข้อกา/ข้อเขียน">
+            ⏳ แบ่งเวลา
+          </button>
+          <button type="button" id="pdfModalMarkDoneBtn" class="btn !min-h-[38px] !px-3 text-xs bg-emerald-600 hover:bg-emerald-700 text-white" title="บันทึกว่าทำข้อสอบชุดนี้เสร็จแล้ว">
+            ✅ ทำเสร็จแล้ว
+          </button>
           <button type="button" id="pdfToggleToolsBtn" class="btn btn-accent !min-h-[38px] !px-3 text-xs">
             ⏱ จับเวลา &amp; กระดาษคำตอบ
           </button>
@@ -1695,17 +1862,14 @@
     <span id="chatUnreadBadge" class="hidden px-1.5 py-0.5 rounded-full bg-[#FACC15] text-[#0F172A] text-xs font-bold leading-none">0</span>
   </button>
 
-  <!-- ฉากหลังโปร่งบางเฉพาะจอมือถือ -->
   <div id="chatBackdrop" class="hidden sm:hidden fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-[1px]"></div>
 
-  <!-- แผงห้องแชทเรียลไทม์ (Thailand National Room + Province Room via IP) -->
   <aside
     id="chatDrawer"
     role="dialog"
     aria-label="ห้องแชทพูดคุยและถามตอบโจทย์"
     class="hidden fixed inset-x-0 bottom-0 top-14 sm:inset-auto sm:bottom-5 sm:right-5 z-50 sm:w-[410px] sm:h-[600px] sm:max-h-[calc(100vh-5.5rem)] bg-white sm:rounded-xl border-t sm:border border-slate-200/90 shadow-2xl flex flex-col overflow-hidden"
   >
-    <!-- Header -->
     <div class="px-4 pt-3.5 pb-3 border-b border-slate-200/80 bg-white space-y-2.5">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
@@ -1714,78 +1878,33 @@
             <h3 class="font-heading text-base font-semibold text-ink truncate">แชทพูดคุย &amp; ถาม-ตอบโจทย์</h3>
           </div>
           <p id="chatRoomDescription" class="text-xs text-slate-500 mt-0.5 leading-snug">
-            พูดคุย แลกเปลี่ยนแนวข้อสอบ และหาเพื่อนอ่านหนังสือจากทั่วประเทศ
+            พูดคุย แลกเปลี่ยนแนวข้อสอบ และหาเพื่อนอ่านหนังสือจากทั่วประเทศ (เวอร์ชัน Beta)
           </p>
         </div>
-        <button
-          type="button"
-          id="closeChatDrawerBtn"
-          aria-label="ปิดห้องแชท"
-          class="w-10 h-10 -mr-2 -mt-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 transition-all duration-150 shrink-0 cursor-pointer"
-        >
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button type="button" id="closeChatDrawerBtn" aria-label="ปิดห้องแชท" class="w-10 h-10 -mr-2 -mt-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 transition-all duration-150 shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
-
-      <!-- Room Switcher Tabs: แชทรวมทั้งประเทศ | แชทจังหวัด[ชื่อจังหวัด] -->
       <div class="seg w-full" role="tablist" aria-label="เลือกห้องแชท">
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          data-chat-tab="national"
-          class="js-chat-room-tab seg-btn is-active flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate"
-        >
-          แชทรวมทั้งประเทศ
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-chat-tab="province"
-          class="js-chat-room-tab seg-btn flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate"
-        >
-          <span id="chatProvinceTabLabel">แชทจังหวัดกรุงเทพมหานคร</span>
-        </button>
+        <button type="button" role="tab" aria-selected="true" data-chat-tab="national" class="js-chat-room-tab seg-btn is-active flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate">แชทรวมทั้งประเทศ</button>
+        <button type="button" role="tab" aria-selected="false" data-chat-tab="province" class="js-chat-room-tab seg-btn flex-1 text-xs sm:text-[13px] !min-h-[38px] !px-2.5 truncate"><span id="chatProvinceTabLabel">แชทจังหวัดกรุงเทพมหานคร</span></button>
       </div>
-
-      <!-- Location Indicator Badge + 77 Thai Provinces Override Dropdown -->
       <div class="flex items-center justify-between gap-2 pt-0.5">
         <div class="flex items-center gap-1.5 min-w-0 text-[11px] text-slate-500">
-          <svg class="w-3.5 h-3.5 text-dolphin shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
           <span id="chatGeoStatusText" class="truncate">ตรวจพบพื้นที่จาก IP: กรุงเทพมหานคร</span>
         </div>
-
         <div class="shrink-0">
           <label for="chatProvinceSelect" class="sr-only">เลือกเปลี่ยนจังหวัด</label>
-          <select
-            id="chatProvinceSelect"
-            title="เปลี่ยนจังหวัดด้วยตนเอง (ครบ 77 จังหวัด)"
-            class="h-7 pl-2 pr-6 rounded-md border border-slate-200 bg-[#F8FAFC] hover:border-sky-300 text-xs font-heading text-ink focus:outline-none focus:border-dolphin cursor-pointer"
-          ></select>
+          <select id="chatProvinceSelect" title="เปลี่ยนจังหวัดด้วยตนเอง (ครบ 77 จังหวัด)" class="h-7 pl-2 pr-6 rounded-md border border-slate-200 bg-[#F8FAFC] hover:border-sky-300 text-xs font-heading text-ink focus:outline-none focus:border-dolphin cursor-pointer"></select>
         </div>
       </div>
     </div>
-
-    <!-- Messages Feed (Latest 50 messages) -->
     <div id="chatMessagesList" class="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[#F8FAFC]" aria-live="polite"></div>
-
-    <!-- Bottom Composer / Auth Guard -->
     <div class="p-3 border-t border-slate-200/80 bg-white">
-      <!-- Guest state: อ่านได้อย่างเดียว ต้องล็อกอินก่อนพิมพ์ -->
       <div id="chatGuestPrompt" class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg bg-[#E0F2FE]/70 border border-[#0284C7]/25">
         <span class="text-xs text-ink">อ่านข้อความได้อิสระ ล็อกอินเพื่อร่วมคุย</span>
-        <button type="button" id="chatGuestLoginBtn" class="btn btn-primary !min-h-[36px] !px-3 !text-xs shrink-0">
-          เข้าสู่ระบบเพื่อร่วมพูดคุยกับเพื่อนๆ
-        </button>
+        <button type="button" id="chatGuestLoginBtn" class="btn btn-primary !min-h-[36px] !px-3 !text-xs shrink-0">เข้าสู่ระบบเพื่อร่วมพูดคุยกับเพื่อนๆ</button>
       </div>
-
-      <!-- Logged-in composer -->
       <form id="chatComposerForm" class="hidden space-y-1.5" novalidate>
         <div id="chatQuickTags" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           <button type="button" data-chat-tag="#คณิต " class="px-2 py-0.5 rounded-full bg-surface border border-slate-200 hover:border-sky-300 text-[11px] font-heading text-slate-600 shrink-0 cursor-pointer">#คณิต</button>
@@ -1796,22 +1915,8 @@
         </div>
         <div class="flex items-center gap-2">
           <label for="chatMessageInput" class="sr-only">พิมพ์ข้อความแชท</label>
-          <input
-            type="text"
-            id="chatMessageInput"
-            maxlength="300"
-            autocomplete="off"
-            placeholder="ถามโจทย์ แชร์ทริค หรือทักทายเพื่อน ๆ…"
-            class="input !min-h-[42px] text-sm flex-1"
-          />
-          <button
-            type="submit"
-            id="chatSendBtn"
-            aria-label="ส่งข้อความ"
-            class="btn btn-primary !min-h-[42px] !px-3.5 shrink-0"
-          >
-            ส่ง
-          </button>
+          <input type="text" id="chatMessageInput" maxlength="300" autocomplete="off" placeholder="ถามโจทย์ แชร์ทริค หรือทักทายเพื่อน ๆ…" class="input !min-h-[42px] text-sm flex-1" />
+          <button type="submit" id="chatSendBtn" aria-label="ส่งข้อความ" class="btn btn-primary !min-h-[42px] !px-3.5 shrink-0">ส่ง</button>
         </div>
         <div class="flex items-center justify-between px-0.5">
           <span id="chatStatusHint" class="text-xs text-slate-400">กด Enter เพื่อส่งข้อความ</span>
@@ -1820,6 +1925,8 @@
       </form>
     </div>
   </aside>
+
+  <!-- Toasts -->
 
   <!-- Toasts (วางกลางด้านบนเพื่อไม่ให้ทับเมนูโปรไฟล์ขวาบนและปุ่มแชทขวาล่าง) -->
   <div id="toastContainer" aria-live="polite" class="fixed top-20 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none"></div>
@@ -1832,25 +1939,171 @@
     </div>
   </footer>
 
+  <!-- MODAL: โหมดจับเวลาพร้อมเลือกข้อสอบ & แบ่งเวลาแนะนำ (ข้อกา / ข้อเขียน) -->
+  <div id="timedExamModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="timedExamModalTitle">
+    <div class="bg-white w-full max-w-5xl max-h-[92vh] rounded-xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-white">
+        <div class="min-w-0">
+          <h3 id="timedExamModalTitle" class="font-heading text-base sm:text-lg font-semibold text-ink">⏱ โหมดจับเวลา &amp; แบ่งเวลาทำข้อสอบ</h3>
+          <p class="text-xs text-slate-500 mt-0.5">เลือกข้อสอบ ตั้งเวลารวมและจำนวนข้อ ระบบจะคำนวณเวลาแนะนำสำหรับข้อกา/ข้อเขียนและบันทึกยอดทำเสร็จจริง</p>
+        </div>
+        <button type="button" id="closeTimedExamBtn" aria-label="ปิดหน้าต่างโหมดจับเวลา" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 cursor-pointer shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto grid lg:grid-cols-12 gap-0">
+        <!-- ซ้าย: เลือกข้อสอบ -->
+        <section class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-slate-200 p-4 sm:p-5 bg-[#F7FAFC] flex flex-col gap-3 max-h-[42vh] lg:max-h-[76vh]">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-heading text-sm font-semibold text-ink">1) เลือกข้อสอบ</h4>
+            <span id="tePickerCount" class="text-[11px] text-slate-500">พบ 0 ชุด</span>
+          </div>
+          <div class="space-y-2">
+            <input type="search" id="tePickerSearch" placeholder="ค้นหาชื่อข้อสอบ วิชา หรือบทเรียน..." class="input !min-h-[38px] text-xs" />
+            <select id="tePickerCategory" class="input !min-h-[38px] text-xs">
+              <option value="all">ทุกหมวดข้อสอบ</option>
+              <option value="physics20">ฟิสิกส์ 20 บท</option>
+              <option value="biology25">ชีววิทยา 25 บท</option>
+              <option value="chemistry14">เคมี 14 บท</option>
+              <option value="math15">คณิตศาสตร์ 15 บท</option>
+              <option value="english10">ภาษาอังกฤษ 10 บท</option>
+              <option value="tcas">คลัง TCAS (TGAT / TPAT / A-Level)</option>
+              <option value="mock">ข้อสอบจำลอง Interactive</option>
+            </select>
+          </div>
+          <div id="teExamPickerList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+        </section>
+
+        <!-- ขวา: ตั้งเวลา + แบ่งช่วง + นาฬิกาจับเวลา -->
+        <section class="lg:col-span-7 p-4 sm:p-5 space-y-4">
+          <!-- ชุดข้อสอบที่เลือก -->
+          <div class="rounded-xl border border-slate-200 bg-surface p-3.5 flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 flex-1 space-y-1">
+              <p id="teSelectedCat" class="text-[11px] font-heading font-medium text-[#681F7A]">เลือกข้อสอบด้านซ้ายเพื่อบันทึกยอดดู/ยอดทำเสร็จ</p>
+              <h5 id="teSelectedTitle" class="font-heading text-sm font-semibold text-ink break-words">ยังไม่ได้เลือกข้อสอบ (จับเวลาอิสระได้ทันที)</h5>
+              <div id="teSelectedStats" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
+            </div>
+            <button type="button" id="teOpenSelectedExamBtn" class="hidden btn btn-ghost !min-h-[36px] !px-3 text-xs shrink-0">เปิดข้อสอบ ↗</button>
+          </div>
+
+          <!-- Presets -->
+          <div class="space-y-1.5">
+            <p class="font-heading text-xs font-semibold text-slate-600">2) ตั้งเวลาและสูตรแบ่งเวลาด่วน</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-te-preset="60,40,20,40,20" class="js-te-preset pill is-active !min-h-[34px] !px-3 !text-xs">60น. / 60ข้อ (กา 40 • เขียน 20)</button>
+              <button type="button" data-te-preset="90,25,5,60,30" class="js-te-preset pill !min-h-[34px] !px-3 !text-xs">90น. / 30ข้อ (กา 60 • เขียน 30)</button>
+              <button type="button" data-te-preset="120,40,10,80,40" class="js-te-preset pill !min-h-[34px] !px-3 !text-xs">120น. / 50ข้อ (กา 80 • เขียน 40)</button>
+              <button type="button" data-te-preset="180,25,15,90,90" class="js-te-preset pill !min-h-[34px] !px-3 !text-xs">180น. / 40ข้อ (กา 90 • เขียน 90)</button>
+            </div>
+          </div>
+
+          <!-- Custom Pacing Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <label class="block space-y-1">
+              <span class="text-[11px] font-heading text-slate-600">เวลารวม (นาที)</span>
+              <input type="number" id="teTotalMinutes" min="1" max="360" value="60" class="input !min-h-[38px] text-sm font-semibold tabular-nums" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-heading text-slate-600">จำนวนข้อกา (ปรนัย)</span>
+              <input type="number" id="teMcqCount" min="0" max="300" value="40" class="input !min-h-[38px] text-sm tabular-nums" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-heading text-slate-600">จำนวนข้อเขียน (อัตนัย)</span>
+              <input type="number" id="teWrittenCount" min="0" max="300" value="20" class="input !min-h-[38px] text-sm tabular-nums" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-heading text-[#681F7A]">เวลาช่วงข้อกา (นาที)</span>
+              <input type="number" id="teMcqMinutes" min="0" max="360" value="40" class="input !min-h-[38px] text-sm font-semibold text-[#681F7A] tabular-nums" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-heading text-amber-700">เวลาช่วงข้อเขียน (นาที)</span>
+              <input type="number" id="teWrittenMinutes" min="0" max="360" value="20" class="input !min-h-[38px] text-sm font-semibold text-amber-700 tabular-nums" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-[11px] font-heading text-slate-600">น้ำหนักเวลาข้อเขียน (<span id="teTotalQSummary">60 ข้อ</span>)</span>
+              <select id="teWeightRatio" class="input !min-h-[38px] text-xs">
+                <option value="1" selected>เท่ากัน (1x)</option>
+                <option value="1.5">1.5 เท่า</option>
+                <option value="2">2 เท่า</option>
+                <option value="3">3 เท่า</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Pacing advice box -->
+          <div id="tePacingAdvice" class="rounded-xl p-3 bg-[#F3ECFA]/70 border border-[#681F7A]/20"></div>
+
+          <!-- Visual split preview bar + live progress -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-heading text-slate-500">
+              <span>ช่วงที่ 1: ข้อกา</span>
+              <span>ช่วงที่ 2: ข้อเขียน</span>
+            </div>
+            <div class="relative h-3 w-full rounded-full overflow-hidden bg-slate-200 flex">
+              <div id="tePlanBarMcq" class="h-full bg-[#681F7A]/25 transition-all duration-300" style="width: 67%"></div>
+              <div id="tePlanBarWritten" class="h-full bg-amber-500/25 transition-all duration-300" style="width: 33%"></div>
+              <div id="teLiveProgressFill" class="absolute inset-y-0 left-0 h-full bg-[#681F7A] transition-all duration-500" style="width: 0%"></div>
+              <div id="teLivePhaseMarker" class="absolute inset-y-0 w-0.5 bg-slate-900/70" style="left: 67%"></div>
+            </div>
+          </div>
+
+          <!-- Live Digital Clock -->
+          <div class="rounded-xl border border-slate-200 bg-white p-4 text-center space-y-2 shadow-sm">
+            <div class="flex items-center justify-center gap-2">
+              <span id="teActivePhaseBadge" class="badge bg-[#F3ECFA] text-[#681F7A] border border-[#681F7A]/25">ช่วงที่ 1: ข้อกา (ปรนัย)</span>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-center gap-4">
+              <div>
+                <p class="text-[11px] text-slate-500 font-heading">เวลาคงเหลือรวม</p>
+                <p id="teTotalCountdown" class="font-heading text-4xl sm:text-5xl font-bold text-ink tabular-nums">60:00</p>
+              </div>
+              <div class="border-l border-slate-200 pl-4">
+                <p class="text-[11px] text-slate-500 font-heading">คงเหลือในช่วงนี้</p>
+                <p id="tePhaseCountdown" class="font-heading text-2xl sm:text-3xl font-semibold text-[#681F7A] tabular-nums">40:00</p>
+              </div>
+            </div>
+            <p id="tePhaseHintText" class="text-xs text-slate-600"></p>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="teTimerToggleBtn" class="btn btn-primary flex-1 !min-h-[44px]">▶ เริ่มจับเวลา</button>
+            <button type="button" id="teSkipToWrittenBtn" class="btn btn-ghost !min-h-[44px] !px-3.5 text-xs">ข้ามไปข้อเขียน →</button>
+            <button type="button" id="teTimerResetBtn" class="btn btn-ghost !min-h-[44px] !px-3.5 text-xs">รีเซ็ต</button>
+            <button type="button" id="teMarkDoneBtn" class="btn !min-h-[44px] !px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm">✅ ทำข้อสอบเสร็จแล้ว</button>
+          </div>
+
+          <div id="teCompletionSummary" class="hidden"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts (ลำดับสำคัญ: ข้อมูล → utils → service → ฟีเจอร์ → app) -->
   <script src="./js/examData.js?v=20261230c"></script>
   <script src="./js/booksData.js?v=20261230c"></script>
-  <script src="./js/physics20Data.js?v=20261230c"></script>
+  <script src="./js/physics20Data.js?v=20270101c"></script>
+  <script src="./js/biology25Data.js?v=20270101c"></script>
+  <script src="./js/chemistry14Data.js?v=20270101d"></script>
+  <script src="./js/math15Data.js?v=20270101e"></script>
+  <script src="./js/english10Data.js?v=20270101g"></script>
   <script src="./js/tcasVaultData.js?v=20260101a"></script>
   <script src="./js/realArchiveData.js?v=20261230c"></script>
   <script src="./js/realArchiveUrls.js?v=20270101b"></script>
-  <script src="./js/leaderboardData.js?v=20261230c"></script>
-  <script src="./js/chatData.js?v=20261230c"></script>
+  <script src="./js/leaderboardData.js?v=20270101f"></script>
+  <script src="./js/chatData.js?v=20270101f"></script>
   <script src="./js/utils.js?v=20261230c"></script>
   <script src="./js/firebaseService.js?v=20261230d"></script>
-  <script src="./js/notifications.js?v=20261230c"></script>
+  <script src="./js/notifications.js?v=20270101f"></script>
   <script src="./js/streak.js?v=20261230c"></script>
   <script src="./js/mistakeBank.js?v=20261230c"></script>
-  <script src="./js/leaderboard.js?v=20261230c"></script>
-  <script src="./js/chat.js?v=20261230c"></script>
-  <script src="./js/realArchive.js?v=20270101b"></script>
+  <script src="./js/leaderboard.js?v=20270101f"></script>
+  <script src="./js/chat.js?v=20270101f"></script>
+  <script src="./js/examStatsAndTimer.js?v=20270101h"></script>
+  <script src="./js/realArchive.js?v=20270101h"></script>
   <script src="./js/flashcards.js?v=20261230c"></script>
   <script src="./js/studyToolkit.js?v=20261230c"></script>
-  <script src="./js/app.js?v=20260101a"></script>
+  <script src="./js/app.js?v=20270101h"></script>
 </body>
 </html>

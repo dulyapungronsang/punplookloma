@@ -174,55 +174,7 @@ function containsProfanity(text) {
 // ---------------------------------------------------------------------------
 // Seed Messages สำหรับโหมดทดลอง (Mock Preview Mode)
 // ---------------------------------------------------------------------------
-function buildSeedChatMessages(roomId) {
-  const now = Date.now();
-  if (roomId === 'thailand') {
-    return [
-      {
-        id: 'seed_th_1',
-        uid: 'mock_03',
-        senderName: 'น้ำใส ก.',
-        senderStreak: 41,
-        text: 'ใครกำลังเก็บแคลคูลัส A-Level อยู่บ้าง ข้อหาค่าต่ำสุดสัมบูรณ์บนช่วงปิดอย่าลืมเช็กค่าที่ขอบช่วงกันนะ',
-        createdAtISO: new Date(now - 18 * 60000).toISOString(),
-      },
-      {
-        id: 'seed_th_2',
-        uid: 'mock_05',
-        senderName: 'ไอซ์ สอวน.คอม',
-        senderStreak: 30,
-        text: 'จริงเลย เมื่อกี้เพิ่งลองทำชุดผสม 5 ข้อ ข้อ Recursion ถ้าเขียนไล่จาก base case ขึ้นมาจะเร็วกว่าไล่ย้อนลงเยอะเลย',
-        createdAtISO: new Date(now - 11 * 60000).toISOString(),
-      },
-      {
-        id: 'seed_th_3',
-        uid: 'mock_08',
-        senderName: 'ฟ้าใส ม.5',
-        senderStreak: 27,
-        text: 'ขอบคุณมากเลย กำลังงงข้อ mystery(5) อยู่พอดี เดี๋ยวลองวาดตารางไล่จาก n=1 ดูบ้าง!',
-        createdAtISO: new Date(now - 4 * 60000).toISOString(),
-      },
-    ];
-  }
-
-  const code = roomId.replace(/^province_/, '');
-  const prov = getProvinceByCode(code);
-  return [
-    {
-      id: `seed_${code}_1`,
-      uid: 'mock_01',
-      senderName: 'ปริมประภา ส.',
-      senderStreak: 23,
-      text: `สวัสดีเพื่อน ๆ จังหวัด${prov.name} ช่วงนี้อ่านวิชาไหนกันอยู่ มาแลกเปลี่ยนโจทย์กันได้นะ`,
-      createdAtISO: new Date(now - 25 * 60000).toISOString(),
-    },
-    {
-      id: `seed_${code}_2`,
-      uid: 'mock_12',
-      senderName: 'แพรวา ม.4',
-      senderStreak: 34,
-      text: `รายงานตัวจาก${prov.name}เหมือนกัน! กำลังปั่นเป้าวันละ 10 ข้อเก็บ Streak อยู่ สู้ไปด้วยกันนะ`,
-      createdAtISO: new Date(now - 7 * 60000).toISOString(),
-    },
-  ];
+function buildSeedChatMessages() {
+  // Beta: ล้างข้อความจำลองออกทั้งหมดแล้ว รอเปิดใช้จริง Version 1
+  return [];
 }

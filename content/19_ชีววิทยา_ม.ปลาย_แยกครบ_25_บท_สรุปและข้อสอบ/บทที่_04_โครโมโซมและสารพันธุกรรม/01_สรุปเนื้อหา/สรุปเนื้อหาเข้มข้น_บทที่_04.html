@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปชีววิทยา บทที่ 4 โครโมโซมและสารพันธุกรรม</title>
+  <style>
+    :root { --accent: #059669; --soft: #ecfdf5; --accent-text: #065f46; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "IBM Plex Sans Thai", "Sarabun", "Leelawadee UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+    .hero { background: linear-gradient(135deg, var(--accent), var(--accent-text)); color: #fff; border-radius: 16px; padding: 24px 28px; box-shadow: 0 10px 25px rgba(15,23,42,.12); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip { background: rgba(255,255,255,.2); padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .hero h1 { margin: 4px 0 8px; font-size: clamp(22px, 3vw, 28px); line-height: 1.3; }
+    .hero p { margin: 0; opacity: .94; font-size: 15px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sec { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+    .sec h2 { margin: 0 0 10px; font-size: 18px; color: var(--accent-text); border-bottom: 2px solid var(--soft); padding-bottom: 6px; }
+    .sec ul { margin: 0; padding-left: 20px; }
+    .sec li { margin-bottom: 6px; }
+    .formula-box { background: var(--soft); border-color: var(--accent); }
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .f-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+    .f-eq { font-weight: 700; font-size: 16px; color: var(--accent-text); font-family: "Cambria Math", "Segoe UI", sans-serif; }
+    .f-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--soft); color: var(--accent-text); font-weight: 700; }
+    .trap-box { background: #fffbeb; border-color: #f59e0b; }
+    .trap-box h2 { color: #b45309; border-bottom-color: #fde68a; }
+    @media print { .toolbar { display: none; } body { background: #fff; } .sec { break-inside: avoid; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="meta">
+        <span class="chip">ชีววิทยา ม.ปลาย (สสวท. 2560)</span>
+        <span class="chip">ม.4</span>
+        <span class="chip">ม.4 เล่ม 2</span>
+        <span class="chip">สรุปเนื้อหาเข้มข้น</span>
+      </div>
+      <h1>บทที่ 4 โครโมโซมและสารพันธุกรรม</h1>
+      <p>โครงสร้างโครโมโซมและ DNA การจำลองตัวของ DNA (Replication) การถอดรหัส-แปลรหัส และมิวเทชัน</p>
+    </header>
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+      <a class="btn" href="../02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_04.html">📝 ไปทำข้อสอบท้ายบทเรียน →</a>
+    </div>
+    
+    
+    <section class="sec">
+      <h2>1. โครงสร้าง DNA และกฎของชาร์กาฟฟ์</h2>
+      <ul>
+        <li>เบสกลุ่มเพียวรีน (2 วง): <strong>A, G</strong> • เบสกลุ่มไพริมิดีน (1 วง): <strong>C, T, U</strong></li>
+        <li>การจับคู่สมมาตร (Complementary base pairing): <strong>A=T</strong> (2 พันธะ H) และ <strong>C≡G</strong> (3 พันธะ H)</li>
+        <li>กฎชาร์กาฟฟ์: ใน DNA เกลียวคู่ <strong>%A = %T</strong> และ <strong>%C = %G</strong> เสมอ (A+G = T+C = 50%)</li>
+        <li>สาย DNA ทั้งสองเรียงตัว<strong>สวนทางกัน (Antiparallel)</strong> คือ 5′→3′ คู่กับ 3′→5′</li>
+      </ul>
+    </section>
+  
+
+    <section class="sec">
+      <h2>2. DNA Replication (แบบกึ่งอนุรักษ์ / Semiconservative)</h2>
+      <ul>
+        <li><strong>Helicase:</strong> คลายเกลียวแยกสาย DNA • <strong>SSB protein:</strong> ป้องกันการจับคู่กลับ</li>
+        <li><strong>Primase:</strong> สร้าง RNA primer • <strong>DNA polymerase III:</strong> ต่อเบสใหม่ในทิศทาง <strong>5′→3′ เท่านั้น</strong></li>
+        <li>สาย Leading strand สร้างต่อเนื่อง • สาย Lagging strand สร้างเป็นท่อน ๆ (<strong>Okazaki fragments</strong>) แล้วเชื่อมด้วย <strong>DNA ligase</strong></li>
+      </ul>
+    </section>
+  
+
+    <section class="sec">
+      <h2>3. การแสดงออกของยีน (Central Dogma: DNA → RNA → Protein)</h2>
+      <ul>
+        <li><strong>Transcription (ในนิวเคลียส):</strong> RNA polymerase สร้าง mRNA จากแม่แบบ DNA 5′→3′ (ในยูแคริโอตมีการตัด Intron เหลือ Exon)</li>
+        <li><strong>Translation (ที่ไรโบโซม):</strong> อ่านรหัส 3 เบส (Codon) • Start codon = <strong>AUG (Met)</strong> • Stop codons = <strong>UAA, UAG, UGA</strong></li>
+      </ul>
+    </section>
+  
+
+    <section class="sec">
+      <h2>4. มิวเทชัน (Mutation)</h2>
+      <ul>
+        <li>มิวเทชันระดับยีน: Point mutation (Silent, Missense, Nonsense) และ Frameshift (Insertion/Deletion ไม่หาร 3 ลงตัว)</li>
+        <li>มิวเทชันระดับโครโมโซม: โครงสร้าง (Deletion, Duplication, Inversion, Translocation) และจำนวน (Aneuploidy เช่น 2n+1 ดาวน์ซินโดรมคู่ 21, Polyploidy)</li>
+      </ul>
+    </section>
+  
+    
+    
+    <section class="sec trap-box">
+      <h2>จุดหลอกยอดฮิตในข้อสอบ (A-Level / NETSAT / สอวน.)</h2>
+      <ul>
+        <li><strong>Stop codon (UAA, UAG, UGA)</strong> ไม่มี tRNA มาจับ แต่จับกับ Release factor เพื่อยุติการแปลรหัส</li>
+        <li>DNA polymerase สามารถสังเคราะห์สายใหม่ได้เฉพาะทิศ <strong>5′ → 3′</strong> เท่านั้น (จึงอ่านแม่แบบในทิศ 3′ → 5′)</li>
+      </ul>
+    </section>
+  
+  </div>
+</body>
+</html>

@@ -313,6 +313,110 @@ const PunPlookFirebase = (() => {
     });
   }
 
+  // -------------------------------------------------------------------------
+  // Cookie-Based Fast Auto-Login & Remembered Profile Helpers (30 วัน)
+  // เก็บเฉพาะข้อมูลโปรไฟล์ที่ไม่ใช่ความลับ (ไม่เก็บรหัสผ่านใน Cookie!)
+  // -------------------------------------------------------------------------
+  const COOKIE_SESSION_KEY = 'punplook_auth_session';
+  const COOKIE_LAST_PROFILE_KEY = 'punplook_last_profile';
+  const COOKIE_MAX_DAYS = 30;
+
+  function setAuthCookie(name, obj, days = COOKIE_MAX_DAYS) {
+    try {
+      const encoded = encodeURIComponent(JSON.stringify(obj));
+      if (encoded.length > 3500) return; // ป้องกันเกินขีดจำกัดขนาด Cookie 4KB
+      const maxAge = Math.max(0, Math.floor(days * 86400));
+      const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${name}=${encoded}; path=/; max-age=${maxAge}; SameSite=Lax${secureFlag}`;
+    } catch {
+      // ignore cookie errors (e.g. restricted sandbox)
+    }
+  }
+
+  function getAuthCookie(name) {
+    try {
+      const prefix = `${name}=`;
+      const parts = document.cookie ? document.cookie.split(';') : [];
+      for (const part of parts) {
+        const trimmed = part.trim();
+        if (trimmed.startsWith(prefix)) {
+          return JSON.parse(decodeURIComponent(trimmed.slice(prefix.length)));
+        }
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  function deleteAuthCookie(name) {
+    try {
+      const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax${secureFlag}`;
+    } catch {
+      // ignore
+    }
+  }
+
+  function buildSafeCookieProfile(userObj) {
+    return {
+      uid: userObj.uid,
+      displayName: userObj.displayName || 'นักเรียนปันปลูกโลมา',
+      email: userObj.email || '',
+      photoURL: userObj.photoURL || '',
+      providerId: userObj.providerId || 'password',
+      isAnonymous: Boolean(userObj.isAnonymous),
+      isDemo: Boolean(userObj.isDemo),
+      savedAtISO: new Date().toISOString(),
+    };
+  }
+
+  function saveUserCookies(userObj, rememberMe = true) {
+    if (!userObj) return;
+    const safeProfile = buildSafeCookieProfile(userObj);
+    if (rememberMe) {
+      setAuthCookie(COOKIE_SESSION_KEY, safeProfile, COOKIE_MAX_DAYS);
+      setAuthCookie(COOKIE_LAST_PROFILE_KEY, safeProfile, COOKIE_MAX_DAYS);
+    } else {
+      deleteAuthCookie(COOKIE_SESSION_KEY);
+    }
+  }
+
+  function getRememberedProfile() {
+    const fromCookie = getAuthCookie(COOKIE_LAST_PROFILE_KEY);
+    if (fromCookie?.uid) return fromCookie;
+    try {
+      const raw = localStorage.getItem(COOKIE_LAST_PROFILE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return null;
+  }
+
+  function clearRememberedProfile() {
+    deleteAuthCookie(COOKIE_SESSION_KEY);
+    deleteAuthCookie(COOKIE_LAST_PROFILE_KEY);
+    try {
+      localStorage.removeItem(COOKIE_LAST_PROFILE_KEY);
+    } catch {
+      // ignore
+    }
+  }
+
+  async function quickReloginFromCookie() {
+    const profile = getRememberedProfile();
+    if (!profile) return { ok: false, error: 'ไม่พบข้อมูลบัญชีที่จดจำไว้ใน Cookie' };
+    if (IS_FIREBASE_CONFIGURED && auth && sdk) {
+      if (profile.providerId === 'google.com') return loginWithGoogle(true);
+      if (profile.providerId === 'github.com') return loginWithGithub(true);
+      return { ok: false, reason: 'require_password', email: profile.email || '' };
+    }
+    persistDemoSession(profile, true);
+    notifyListeners(profile);
+    return { ok: true, isDemo: true, provider: profile.providerId, user: profile };
+  }
+
   // โหลด Firebase v10+ Modular SDK จาก Official CDN เมื่อมีการตั้งค่า Key จริง
   async function init() {
     if (IS_FIREBASE_CONFIGURED) {
@@ -330,7 +434,7 @@ const PunPlookFirebase = (() => {
 
         sdk.onAuthStateChanged(auth, (fbUser) => {
           if (fbUser) {
-            notifyListeners({
+            const userPayload = {
               uid: fbUser.uid,
               displayName:
                 fbUser.displayName ||
@@ -341,7 +445,14 @@ const PunPlookFirebase = (() => {
               isAnonymous: Boolean(fbUser.isAnonymous),
               providerId: fbUser.providerData?.[0]?.providerId || (fbUser.isAnonymous ? 'anonymous' : 'password'),
               isDemo: false,
-            });
+            };
+            saveUserCookies(userPayload, true);
+            try {
+              localStorage.setItem(COOKIE_LAST_PROFILE_KEY, JSON.stringify(buildSafeCookieProfile(userPayload)));
+            } catch {
+              // ignore
+            }
+            notifyListeners(userPayload);
           } else {
             notifyListeners(null);
           }
@@ -360,7 +471,19 @@ const PunPlookFirebase = (() => {
     try {
       const saved =
         localStorage.getItem(DEMO_USER_STORAGE_KEY) || sessionStorage.getItem(DEMO_USER_STORAGE_KEY);
-      notifyListeners(saved ? JSON.parse(saved) : null);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        notifyListeners(parsed);
+        return;
+      }
+      // Fast Auto-Login จาก Cookie หากผู้ใช้เคยติ๊ก "จดจำการเข้าสู่ระบบ"
+      const cookieUser = getAuthCookie(COOKIE_SESSION_KEY);
+      if (cookieUser?.uid) {
+        localStorage.setItem(DEMO_USER_STORAGE_KEY, JSON.stringify(cookieUser));
+        notifyListeners(cookieUser);
+        return;
+      }
+      notifyListeners(null);
     } catch {
       notifyListeners(null);
     }
@@ -371,6 +494,14 @@ const PunPlookFirebase = (() => {
     sessionStorage.removeItem(DEMO_USER_STORAGE_KEY);
     const targetStore = rememberMe ? localStorage : sessionStorage;
     targetStore.setItem(DEMO_USER_STORAGE_KEY, JSON.stringify(userObj));
+    saveUserCookies(userObj, rememberMe);
+    if (rememberMe) {
+      try {
+        localStorage.setItem(COOKIE_LAST_PROFILE_KEY, JSON.stringify(buildSafeCookieProfile(userObj)));
+      } catch {
+        // ignore
+      }
+    }
   }
 
   async function applyFirebasePersistence(rememberMe = true) {
@@ -686,6 +817,7 @@ const PunPlookFirebase = (() => {
   }
 
   async function logout() {
+    deleteAuthCookie(COOKIE_SESSION_KEY);
     if (IS_FIREBASE_CONFIGURED && auth && sdk) {
       await sdk.signOut(auth);
       return;
@@ -1341,6 +1473,9 @@ const PunPlookFirebase = (() => {
     loginAsGuest,
     loginWithEmail,
     registerWithEmail,
+    getRememberedProfile,
+    quickReloginFromCookie,
+    clearRememberedProfile,
     sendPasswordReset,
     updateUserDisplayName,
     fetchUserProfileMeta,

@@ -392,12 +392,16 @@ function renderExamList() {
         <p class="text-xs text-slate-500 pt-0.5">
           ${exam.questionIds.length} ข้อ • เวลา ${exam.timeLimitMinutes} นาที • ระดับ <span class="${difficultyTone(exam.difficultyKey)} font-medium">${escapeHtml(exam.difficulty)}</span>
         </p>
+        <div class="flex flex-wrap items-center gap-1 pt-0.5">
+          ${window.ExamStats ? window.ExamStats.renderBadgesHtml(exam.id, true) : ''}
+        </div>
       </div>
 
-      <div class="pt-1">
-        <button type="button" data-start-exam="${exam.id}" class="posn-download-button">
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" data-start-exam="${exam.id}" class="posn-download-button flex-1">
           ${best ? 'ทำข้อสอบอีกครั้ง' : 'เริ่มทำข้อสอบ'}
         </button>
+        <button type="button" data-open-timer="${exam.id}" data-timer-title="${escapeHtml(exam.title)}" data-timer-cat="ข้อสอบจำลอง • ${escapeHtml(exam.subject)}" class="btn btn-ghost !min-h-[38px] !px-2.5 text-xs shrink-0" title="เปิดโหมดจับเวลาแบ่งช่วงข้อสอบนี้">⏱</button>
       </div>
     </article>`;
   }).join('');
@@ -414,6 +418,7 @@ function startExam(examId) {
 function openExamSetupModal(examId) {
   const exam = MOCK_EXAMS.find((e) => e.id === examId) || MOCK_EXAMS[0];
   if (!exam) return;
+  if (window.ExamStats) window.ExamStats.recordView(exam.id);
   state.pendingSetupExamId = exam.id;
   state.setupTimerMode = 'countdown';
   state.setupSolMode = 'after_submit';
@@ -907,6 +912,10 @@ function finalizeExam() {
     ? Math.max(1, state.elapsedSeconds)
     : Math.max(1, state.totalSeconds - state.remainingSeconds);
 
+  if (window.ExamStats && exam && !exam.isMistakePractice && exam.id) {
+    window.ExamStats.recordCompletion(exam.id, { timeSpentSec: spentSec });
+  }
+
   let feedback = 'แม่นมาก พื้นฐานแน่นพร้อมลงสนามจริงแล้ว ลองชุดที่ยากขึ้นดูไหม';
   if (s.percent < 50) feedback = 'ไม่เป็นไรนะ ค่อย ๆ อ่านเฉลยด้านล่างทีละข้อ แล้วกลับมาลองใหม่ รอบหน้าดีขึ้นแน่นอน';
   else if (s.percent < 80) feedback = 'ทำได้ดีเลย เหลืออีกไม่กี่จุด ดูเฉลยข้อที่พลาดแล้วเก็บเทคนิคไว้ใช้รอบหน้า';
@@ -1296,6 +1305,31 @@ function renderAuthNavbarUI(user) {
   document.getElementById('mobileUserName').textContent = user.displayName;
 }
 
+function renderRememberedAccountCard() {
+  const card = document.getElementById('rememberedAccountCard');
+  if (!card || typeof PunPlookFirebase?.getRememberedProfile !== 'function') return;
+  const profile = PunPlookFirebase.getRememberedProfile();
+  if (!profile?.uid) {
+    card.classList.add('hidden');
+    return;
+  }
+  const provLabel =
+    profile.providerId === 'google.com'
+      ? 'Google / Gmail'
+      : profile.providerId === 'github.com'
+      ? 'GitHub'
+      : profile.providerId === 'anonymous'
+      ? 'โหมดทดลองด่วน'
+      : 'อีเมล';
+  const avatarEl = document.getElementById('remAccAvatar');
+  const nameEl = document.getElementById('remAccName');
+  const metaEl = document.getElementById('remAccMeta');
+  if (avatarEl) avatarEl.textContent = (profile.displayName || 'น').trim().charAt(0).toUpperCase();
+  if (nameEl) nameEl.textContent = profile.displayName || 'นักเรียนปันปลูกโลมา';
+  if (metaEl) metaEl.textContent = `${profile.email || 'บัญชีที่จดจำไว้'} • ${provLabel}`;
+  card.classList.remove('hidden');
+}
+
 function openAuthModal(tab = 'login', guardMessage = '') {
   toggleForgotPasswordMode(false);
   setAuthModalTab(tab);
@@ -1308,6 +1342,7 @@ function openAuthModal(tab = 'login', guardMessage = '') {
     guardBox.classList.toggle('hidden', !guardMessage);
   }
   document.getElementById('authDemoNotice')?.classList.toggle('hidden', PunPlookFirebase.isConfigured());
+  renderRememberedAccountCard();
   document.getElementById('mobileMenu')?.classList.add('hidden');
   document.getElementById('authModal')?.classList.remove('hidden');
   setTimeout(() => {
@@ -1761,8 +1796,10 @@ function initEvents() {
       e.preventDefault();
       stopTimer();
       const target = link.dataset.nav;
-      if (target === 'books') switchView('books');
-      else if (target === 'about') switchView('about');
+      if (target === 'content' || target === 'books') {
+        switchView('landing');
+        if (typeof setCatalogMode === 'function') setCatalogMode('content');
+      } else if (target === 'about') switchView('about');
       else if (target === 'leaderboard') openLeaderboardView();
       else goToExamCatalog();
     });
@@ -1861,7 +1898,10 @@ function initEvents() {
     renderSubjectChips();
     renderExamList();
   });
-  document.getElementById('examEmptyBooksBtn')?.addEventListener('click', () => switchView('books'));
+  document.getElementById('examEmptyBooksBtn')?.addEventListener('click', () => {
+    switchView('landing');
+    if (typeof setCatalogMode === 'function') setCatalogMode('content');
+  });
   document.getElementById('heroQuickStartBtn')?.addEventListener('click', () => startExam('exam_mixed_01'));
 
   // ปุ่มบนการ์ดที่ render ใหม่บ่อย ใช้ event delegation ระดับ document ครั้งเดียว
@@ -2186,6 +2226,30 @@ function initEvents() {
     }
   });
 
+  document.getElementById('quickCookieLoginBtn')?.addEventListener('click', async () => {
+    const btn = document.getElementById('quickCookieLoginBtn');
+    btn.disabled = true;
+    const res = await PunPlookFirebase.quickReloginFromCookie();
+    btn.disabled = false;
+    if (res.ok) {
+      closeAuthModal();
+      showToast('⚡ เข้าสู่ระบบด่วนด้วย Cookie สำเร็จ!', 'success');
+    } else if (res.reason === 'require_password') {
+      const emailInput = document.getElementById('authEmailInput');
+      if (emailInput && res.email) emailInput.value = res.email;
+      document.getElementById('authPasswordInput')?.focus();
+      showAuthError('กรอกรหัสผ่านเพื่อยืนยันการเข้าสู่ระบบด้วยอีเมลที่จดจำไว้');
+    } else {
+      showAuthError(res.error || 'ไม่สามารถเข้าสู่ระบบด่วนจาก Cookie ได้');
+    }
+  });
+
+  document.getElementById('forgetCookieAccountBtn')?.addEventListener('click', () => {
+    PunPlookFirebase.clearRememberedProfile();
+    renderRememberedAccountCard();
+    showToast('ล้างข้อมูลบัญชีที่จดจำใน Cookie แล้ว', 'info');
+  });
+
   document.getElementById('togglePasswordVisBtn')?.addEventListener('click', () => {
     const pw = document.getElementById('authPasswordInput');
     const cpw = document.getElementById('authConfirmPasswordInput');
@@ -2269,7 +2333,10 @@ function initEvents() {
   });
   document.getElementById('profileGoPracticeBtn')?.addEventListener('click', () => goToExamCatalog(true));
   document.getElementById('emptyBrowseExamsBtn')?.addEventListener('click', () => goToExamCatalog(true));
-  document.getElementById('emptyBrowseBooksBtn')?.addEventListener('click', () => switchView('books'));
+  document.getElementById('emptyBrowseBooksBtn')?.addEventListener('click', () => {
+    switchView('landing');
+    if (typeof setCatalogMode === 'function') setCatalogMode('content');
+  });
   document.getElementById('mistakeEmptyBrowseBtn')?.addEventListener('click', () => goToExamCatalog(true));
 
   document.getElementById('toggleEditNameBtn')?.addEventListener('click', () => {

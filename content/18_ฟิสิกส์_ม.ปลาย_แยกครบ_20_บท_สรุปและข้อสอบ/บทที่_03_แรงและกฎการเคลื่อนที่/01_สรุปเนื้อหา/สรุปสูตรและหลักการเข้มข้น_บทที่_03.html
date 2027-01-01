@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปฟิสิกส์ บทที่ 3 แรงและกฎการเคลื่อนที่</title>
+  <style>
+    :root { --accent: #5b21b6; --soft: #f5f3ff; --accent-text: #4c1d95; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "IBM Plex Sans Thai", "Sarabun", "Leelawadee UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+    .hero { background: linear-gradient(135deg, var(--accent), var(--accent-text)); color: #fff; border-radius: 16px; padding: 24px 28px; box-shadow: 0 10px 25px rgba(15,23,42,.12); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip { background: rgba(255,255,255,.2); padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .hero h1 { margin: 4px 0 8px; font-size: clamp(22px, 3vw, 28px); line-height: 1.3; }
+    .hero p { margin: 0; opacity: .94; font-size: 15px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sec { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+    .sec h2 { margin: 0 0 10px; font-size: 18px; color: var(--accent-text); border-bottom: 2px solid var(--soft); padding-bottom: 6px; }
+    .sec ul { margin: 0; padding-left: 20px; }
+    .sec li { margin-bottom: 6px; }
+    .formula-box { background: var(--soft); border-color: var(--accent); }
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .f-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+    .f-eq { font-weight: 700; font-size: 16px; color: var(--accent-text); font-family: "Cambria Math", "Segoe UI", sans-serif; }
+    .f-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--soft); color: var(--accent-text); font-weight: 700; }
+    .trap-box { background: #fffbeb; border-color: #f59e0b; }
+    .trap-box h2 { color: #b45309; border-bottom-color: #fde68a; }
+    @media print { .toolbar { display: none; } body { background: #fff; } .sec { break-inside: avoid; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="meta">
+        <span class="chip">ฟิสิกส์ ม.ปลาย (สสวท. 2560)</span>
+        <span class="chip">ม.4</span>
+        <span class="chip">ม.4 เล่ม 1</span>
+        <span class="chip">สรุปเนื้อหาเข้มข้น</span>
+      </div>
+      <h1>บทที่ 3 แรงและกฎการเคลื่อนที่</h1>
+      <p>กฎการเคลื่อนที่ของนิวตัน 3 ข้อ แรงเสียดทาน แรงดึงเชือก พื้นเอียง และแรงโน้มถ่วงสากล</p>
+    </header>
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+      <a class="btn" href="../02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_03.html">📝 ไปทำข้อสอบท้ายบทเรียน →</a>
+    </div>
+    
+    <section class="sec formula-box">
+      <h2>สูตรสำคัญและสัญลักษณ์ที่ต้องแม่น</h2>
+      <div class="formula-grid">
+        <div class="f-card"><div class="f-eq">ΣF = ma</div><div class="f-note">กฎข้อที่ 2 ของนิวตัน</div></div>
+        <div class="f-card"><div class="f-eq">f = µN</div><div class="f-note">แรงเสียดทาน (fₛ,ₘₐₓ = µₛN, fₖ = µₖN)</div></div>
+        <div class="f-card"><div class="f-eq">F = Gm₁m₂ / r²</div><div class="f-note">แรงดึงดูดระหว่างมวล</div></div>
+      </div>
+    </section>
+  
+    
+    <section class="sec">
+      <h2>ประเด็นออกสอบประจำ</h2>
+      <ul>
+        <li>แรงกิริยา-ปฏิกิริยา (Action-Reaction) มีขนาดเท่ากัน ทิศตรงข้าม แต่<strong>กระทำคนละวัตถุ</strong> จึงหักล้างกันไม่ได้</li>
+        <li>บนพื้นเอียงมุม θ: องค์ประกอบขนานพื้น = <strong>mg sin θ</strong>, ตั้งฉากพื้น = <strong>mg cos θ</strong></li>
+      </ul>
+    </section>
+  
+    
+    
+    <section class="sec trap-box">
+      <h2>จุดหลอกยอดฮิตในข้อสอบ (A-Level / NETSAT / สอวน.)</h2>
+      <ul>
+        <li>อย่าใช้ fₛ = µₛN ทุกครั้ง — แรงเสียดทานสถิตเท่ากับแรงที่ดึงจริงจนกว่าจะถึงค่าสูงสุด µₛN</li>
+      </ul>
+    </section>
+  
+  </div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปชีววิทยา บทที่ 2 เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต</title>
+  <style>
+    :root { --accent: #059669; --soft: #ecfdf5; --accent-text: #065f46; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "IBM Plex Sans Thai", "Sarabun", "Leelawadee UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+    .hero { background: linear-gradient(135deg, var(--accent), var(--accent-text)); color: #fff; border-radius: 16px; padding: 24px 28px; box-shadow: 0 10px 25px rgba(15,23,42,.12); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip { background: rgba(255,255,255,.2); padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .hero h1 { margin: 4px 0 8px; font-size: clamp(22px, 3vw, 28px); line-height: 1.3; }
+    .hero p { margin: 0; opacity: .94; font-size: 15px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sec { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+    .sec h2 { margin: 0 0 10px; font-size: 18px; color: var(--accent-text); border-bottom: 2px solid var(--soft); padding-bottom: 6px; }
+    .sec ul { margin: 0; padding-left: 20px; }
+    .sec li { margin-bottom: 6px; }
+    .formula-box { background: var(--soft); border-color: var(--accent); }
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .f-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+    .f-eq { font-weight: 700; font-size: 16px; color: var(--accent-text); font-family: "Cambria Math", "Segoe UI", sans-serif; }
+    .f-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--soft); color: var(--accent-text); font-weight: 700; }
+    .trap-box { background: #fffbeb; border-color: #f59e0b; }
+    .trap-box h2 { color: #b45309; border-bottom-color: #fde68a; }
+    @media print { .toolbar { display: none; } body { background: #fff; } .sec { break-inside: avoid; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="meta">
+        <span class="chip">ชีววิทยา ม.ปลาย (สสวท. 2560)</span>
+        <span class="chip">ม.4</span>
+        <span class="chip">ม.4 เล่ม 1</span>
+        <span class="chip">สรุปเนื้อหาเข้มข้น</span>
+      </div>
+      <h1>บทที่ 2 เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต</h1>
+      <p>น้ำและพันธะไฮโดรเจน สารชีวโมเลกุล 4 กลุ่ม (คาร์โบไฮเดรต โปรตีน ลิพิด กรดนิวคลีอิก) และเอนไซม์</p>
+    </header>
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+      <a class="btn" href="../02_ข้อสอบและเฉลย/ข้อสอบท้ายบทเรียนพร้อมเฉลย_บทที่_02.html">📝 ไปทำข้อสอบท้ายบทเรียน →</a>
+    </div>
+    
+    
+    <section class="sec">
+      <h2>1. คาร์โบไฮเดรต (C:H:O ≈ 1:2:1)</h2>
+      <ul>
+        <li>มอนอแซ็กคาไรด์: กลูโคส ฟรักโทส กาแล็กโทส (C6H12O6), ไรโบส/ดีออกซีไรโบส (5C)</li>
+        <li>ไดแซ็กคาไรด์ (เชื่อมด้วยพันธะ<strong>ไกลโคซิดิก</strong>): มอลโทส (Glu+Glu), ซูโครส (Glu+Fru — <strong>ไม่รีดิวซ์</strong>), แล็กโทส (Glu+Gal)</li>
+        <li>พอลิแซ็กคาไรด์: แป้ง/ไกลโคเจน (สะสมพลังงาน พันธะ α), เซลลูโลส (โครงสร้างผนังเซลล์พืช พันธะ β), ไคทิน (เปลือกแมลง/ผนังเซลล์เห็ดรา)</li>
+      </ul>
+    </section>
+  
+
+    <section class="sec">
+      <h2>2. โปรตีน และเอนไซม์</h2>
+      <ul>
+        <li>หน่วยย่อยคือ<strong>กรดอะมิโน</strong> (20 ชนิด ต่างกันที่หมู่ R) เชื่อมด้วย<strong>พันธะเพปไทด์</strong></li>
+        <li>โครงสร้าง 4 ระดับ: ปฐมภูมิ (ลำดับกรดอะมิโน), ทุติยภูมิ (α-helix/β-sheet ด้วย H-bond), ตติยภูมิ (3D พับม้วน), จตุรภูมิ (≥2 สายพอลิเพปไทด์ เช่น ฮีโมโกลบิน)</li>
+        <li><strong>เอนไซม์</strong> เป็นตัวเร่งปฏิกิริยาชีวภาพ ลดพลังงานกระตุ้น (E<sub>a</sub>) ไม่เปลี่ยนแปลง ΔG และไม่ถูกใช้หมดไป</li>
+        <li>ตัวยับยั้งแข่งขัน (Competitive) แย่งจับที่ Active site เพิ่ม [S] แก้ได้ • ไม่แข่งขัน (Non-competitive) จับที่ Allosteric site ทำให้ V<sub>max</sub> ลดลง</li>
+      </ul>
+    </section>
+  
+
+    <section class="sec">
+      <h2>3. ลิพิด และกรดนิวคลีอิก</h2>
+      <ul>
+        <li>ไตรกลีเซอไรด์ = กลีเซอรอล 1 + กรดไขมัน 3 (พันธะ<strong>เอสเทอร์</strong>) ให้พลังงาน ~9 kcal/g</li>
+        <li>ฟอสโฟลิพิด มีหัวชอบน้ำ (Polar) และหางไม่ชอบน้ำ (Non-polar) เป็นโครงสร้างหลักของเยื่อหุ้มเซลล์ (Bilayer)</li>
+        <li>กรดนิวคลีอิก: DNA (น้ำตาลดีออกซีไรโบส, A-T/C-G, เกลียวคู่) และ RNA (น้ำตาลไรโบส, A-U/C-G, สายเดี่ยว) เชื่อมด้วยพันธะ<strong>ฟอสโฟไดเอสเทอร์</strong></li>
+      </ul>
+    </section>
+  
+    
+    <section class="sec">
+      <h2>การทดสอบสารชีวโมเลกุลที่ออกสอบบ่อย</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>สารที่ทดสอบ</th><th>รีเอเจนต์</th><th>ผลบวก</th></tr></thead>
+          <tbody>
+            <tr><td>น้ำตาลรีดิวซ์ (กลูโคส ฟรักโทส มอลโทส)</td><td>เบเนดิกต์ + ต้มน้ำร้อน</td><td>ตะกอนสีส้มแดง (Cu₂O)</td></tr>
+            <tr><td>แป้ง</td><td>สารละลายไอโอดีน (I₂)</td><td>สีน้ำเงินม่วง</td></tr>
+            <tr><td>โปรตีน (พันธะเพปไทด์ ≥2)</td><td>ไบยูเร็ต (CuSO₄ + NaOH)</td><td>สีม่วง</td></tr>
+            <tr><td>ไขมัน</td><td>เอทานอล + น้ำ / กระดาษซับ</td><td>ขุ่นขาว / โปร่งแสง</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  
+    
+    <section class="sec trap-box">
+      <h2>จุดหลอกยอดฮิตในข้อสอบ (A-Level / NETSAT / สอวน.)</h2>
+      <ul>
+        <li><strong>ซูโครส</strong> เป็นน้ำตาลไดแซ็กคาไรด์ที่ไม่ใช่ reducing sugar จึงให้ผลลบกับสารละลายเบเนดิกต์ (ต้องต้มกับกรด HCl ไฮโดรไลซ์ก่อน)</li>
+        <li>กรดอะมิโนอิสระหรือไดเพปไทด์ให้ผลลบกับไบยูเร็ต เพราะต้องมีพันธะเพปไทด์อย่างน้อย 2 พันธะ (ไตรเพปไทด์ขึ้นไป)</li>
+        <li>เอนไซม์ที่เสียสภาพ (Denature) จากความร้อนหรือ pH สูง/ต่ำ จะเสียโครงสร้าง 3 มิติ แต่<strong>พันธะเพปไทด์ไม่ขาด</strong></li>
+      </ul>
+    </section>
+  
+  </div>
+</body>
+</html>
