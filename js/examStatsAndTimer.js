@@ -222,6 +222,9 @@
       { key: 'c14', cat: 'chemistry14', label: 'เคมี 14 บท', arr: typeof CHEMISTRY_14_CHAPTERS !== 'undefined' ? CHEMISTRY_14_CHAPTERS : [] },
       { key: 'm15', cat: 'math15', label: 'คณิตศาสตร์ 15 บท', arr: typeof MATH_15_CHAPTERS !== 'undefined' ? MATH_15_CHAPTERS : [] },
       { key: 'e10', cat: 'english10', label: 'ภาษาอังกฤษ 10 บท', arr: typeof ENGLISH_10_CHAPTERS !== 'undefined' ? ENGLISH_10_CHAPTERS : [] },
+      { key: 'th6', cat: 'thai6', label: 'ภาษาไทย 6 บท', arr: typeof THAI_6_CHAPTERS !== 'undefined' ? THAI_6_CHAPTERS : [] },
+      { key: 'so5', cat: 'social5', label: 'สังคมศึกษา 5 บท', arr: typeof SOCIAL_5_CHAPTERS !== 'undefined' ? SOCIAL_5_CHAPTERS : [] },
+      { key: 'oc6', cat: 'otherCore6', label: 'TGAT/TPAT3/คอมฯ/ดารา', arr: typeof OTHER_CORE_6_CHAPTERS !== 'undefined' ? OTHER_CORE_6_CHAPTERS : [] },
     ];
 
     for (const src of chapterSources) {

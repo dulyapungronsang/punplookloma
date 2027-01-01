@@ -109,29 +109,26 @@ const contentHubState = {
 };
 
 function setContentSubject(subj) {
-  const validSubj =
-    subj === 'biology25' || subj === 'chemistry14' || subj === 'math15' || subj === 'english10'
-      ? subj
-      : 'physics20';
+  const allowed = ['physics20', 'biology25', 'chemistry14', 'math15', 'english10', 'thai6', 'social5', 'otherCore6'];
+  const validSubj = allowed.includes(subj) ? subj : 'physics20';
   contentHubState.subject = validSubj;
   document.querySelectorAll('.js-content-subj').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.contentSubj === validSubj);
   });
-  document.getElementById('physics20Panel')?.classList.toggle('hidden', validSubj !== 'physics20');
-  document.getElementById('biology25Panel')?.classList.toggle('hidden', validSubj !== 'biology25');
-  document.getElementById('chemistry14Panel')?.classList.toggle('hidden', validSubj !== 'chemistry14');
-  document.getElementById('math15Panel')?.classList.toggle('hidden', validSubj !== 'math15');
-  document.getElementById('english10Panel')?.classList.toggle('hidden', validSubj !== 'english10');
+  allowed.forEach((k) => {
+    document.getElementById(`${k}Panel`)?.classList.toggle('hidden', validSubj !== k);
+  });
   if (validSubj === 'physics20') renderPhysics20View();
   else if (validSubj === 'biology25') renderBiology25View();
   else if (validSubj === 'chemistry14') renderChemistry14View();
   else if (validSubj === 'math15') renderMath15View();
-  else renderEnglish10View();
+  else if (validSubj === 'english10') renderEnglish10View();
+  else renderExtraSubjectView(validSubj);
 }
 
 function setCatalogMode(mode) {
   let valid = mode;
-  if (mode === 'physics20' || mode === 'biology25' || mode === 'chemistry14' || mode === 'math15' || mode === 'english10') {
+  if (['physics20', 'biology25', 'chemistry14', 'math15', 'english10', 'thai6', 'social5', 'otherCore6'].includes(mode)) {
     contentHubState.subject = mode;
     valid = 'content';
   } else if (mode !== 'archive' && mode !== 'tcas' && mode !== 'content') {
@@ -780,6 +777,7 @@ function initRealArchiveEvents() {
 
   // --- English 10 Chapters (31 files: Real A-Level PDFs + Summaries + End-of-Chapter Quizzes) ---
   initEnglish10Events();
+  initExtraSubjectEvents();
 
   // --- Unified Content Hub Subject Switcher ---
   document.querySelectorAll('.js-content-subj').forEach((btn) => {
@@ -1955,6 +1953,138 @@ const pdfToolsState = {
 };
 
 const OMR_CHOICES = ['ก', 'ข', 'ค', 'ง', 'จ'];
+
+// ============================================================================
+// EXTRA CORE SUBJECTS: ภาษาไทย 6 บท • สังคมศึกษา 5 บท • TGAT/TPAT3/คอมฯ/ดาราศาสตร์ 6 หมวด
+// ============================================================================
+const extraSubjectsState = {
+  thai6: { type: 'all' },
+  social5: { type: 'all' },
+  otherCore6: { type: 'all' },
+};
+
+function getExtraSubjectData(subjKey) {
+  if (subjKey === 'thai6' && typeof THAI_6_CHAPTERS !== 'undefined') return THAI_6_CHAPTERS;
+  if (subjKey === 'social5' && typeof SOCIAL_5_CHAPTERS !== 'undefined') return SOCIAL_5_CHAPTERS;
+  if (subjKey === 'otherCore6' && typeof OTHER_CORE_6_CHAPTERS !== 'undefined') return OTHER_CORE_6_CHAPTERS;
+  return [];
+}
+
+function renderExtraSubjectView(subjKey) {
+  const chapters = getExtraSubjectData(subjKey);
+  const listEl = document.getElementById(`${subjKey}ChaptersList`);
+  const emptyEl = document.getElementById(`${subjKey}Empty`);
+  const countEl = document.getElementById(`${subjKey}CountText`);
+  if (!listEl || !chapters.length) return;
+
+  const st = extraSubjectsState[subjKey] || { type: 'all' };
+  document.querySelectorAll(`.js-extra-type[data-extra-subj="${subjKey}"]`).forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.extraType === st.type);
+  });
+
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const showSum = st.type === 'all' || st.type === 'summary';
+  const showExam = st.type === 'all' || st.type === 'exam';
+
+  let matchedChapters = 0;
+  let matchedFiles = 0;
+  const blocks = [];
+
+  for (const ch of chapters) {
+    const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+    const sums = ch.summaries.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+    const exams = ch.exams.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+    const vis = (showSum ? sums.length : 0) + (showExam ? exams.length : 0);
+    if (q && vis === 0) continue;
+
+    matchedChapters += 1;
+    matchedFiles += vis;
+
+    const renderList = (arr, kind) => {
+      if (!arr.length) return '<p class="text-xs text-slate-500 italic py-2">ไม่มีไฟล์ในหมวดนี้</p>';
+      return `<ul class="divide-y divide-slate-200/70">${arr.map((f, idx) => {
+        const urls = getPhysicsPdfUrls(f);
+        const btnLabel = f.isHtml ? (kind === 'exam' ? 'ทำข้อสอบ' : 'เปิดอ่านสรุป') : 'เปิดอ่าน';
+        const statId = `${subjKey}_${ch.ch}_${kind}_${f.fileName}`;
+        return `
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-ink leading-snug break-words">${escapeHtml(f.title)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.source)} • ${formatFileSizeKB(f.sizeKB)}</p>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                ${window.ItemTags ? window.ItemTags.renderHtml({ title: f.title, book: ch.book, source: f.source, grade: ch.grade, kind, fileName: f.fileName }, true) : ''}
+                ${window.ExamStats ? window.ExamStats.renderBadgesHtml(statId, true) : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-extra-open="${subjKey}:${ch.ch}:${kind}:${idx}" class="btn btn-primary !min-h-[34px] !px-3 text-xs">${btnLabel}</button>
+              ${kind === 'exam' ? `<button type="button" data-open-timer="${escapeHtml(statId)}" data-timer-title="${escapeHtml(f.title)}" data-timer-cat="${escapeHtml(ch.book)}" class="btn btn-ghost !min-h-[34px] !px-2 text-xs" title="จับเวลาข้อสอบนี้">⏱</button>` : ''}
+              <a href="${escapeHtml(f.isHtml ? encodeURI(`./content/${f.relPath}`) : urls.downloadUrl)}" target="_blank" rel="noopener" download="${escapeHtml(f.fileName)}" class="btn btn-ghost !min-h-[34px] !px-2.5 text-xs" title="ดาวน์โหลดไฟล์">⬇</a>
+            </div>
+          </li>`;
+      }).join('')}</ul>`;
+    };
+
+    blocks.push(`
+      <article class="card overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-surface border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-heading text-base sm:text-[17px] font-semibold text-ink">${escapeHtml(ch.title)}</h3>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="badge badge-sky">${escapeHtml(ch.book)}</span>
+            <span class="badge bg-indigo-50 text-indigo-700">สรุป ${ch.summaries.length}</span>
+            <span class="badge bg-emerald-50 text-emerald-700">ข้อสอบ ${ch.exams.length}</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 grid ${showSum && showExam ? 'lg:grid-cols-2' : 'grid-cols-1'} gap-5">
+          ${showSum ? `<div class="space-y-2"><p class="font-heading text-xs font-semibold text-indigo-700 uppercase tracking-wide">📄 01. สรุปเนื้อหาเข้มข้น (${sums.length} ไฟล์)</p>${renderList(sums, 'summary')}</div>` : ''}
+          ${showExam ? `<div class="space-y-2"><p class="font-heading text-xs font-semibold text-emerald-700 uppercase tracking-wide">📝 02. ข้อสอบท้ายบทเรียน &amp; ข้อสอบจริง (${exams.length} ไฟล์)</p>${renderList(exams, 'exam')}</div>` : ''}
+        </div>
+      </article>`);
+  }
+
+  if (countEl) countEl.textContent = `แสดง ${matchedChapters} บท/หมวด • รวม ${matchedFiles} ไฟล์ (HTML สรุป+Interactive Quiz + PDF ข้อสอบจริงออนไลน์ CDN)`;
+  listEl.innerHTML = blocks.join('');
+  emptyEl?.classList.toggle('hidden', blocks.length > 0);
+}
+
+function openExtraSubjectFile(subjKey, chNum, kind, idx) {
+  const chapters = getExtraSubjectData(subjKey);
+  const ch = chapters.find((c) => c.ch === Number(chNum));
+  if (!ch) return;
+  const q = (archiveState.searchQuery || '').trim().toLowerCase();
+  const chMatch = !q || ch.title.toLowerCase().includes(q) || ch.book.toLowerCase().includes(q);
+  const srcArr = kind === 'summary' ? ch.summaries : ch.exams;
+  const filteredArr = srcArr.filter((f) => chMatch || f.title.toLowerCase().includes(q) || f.source.toLowerCase().includes(q));
+  const f = filteredArr[Number(idx)];
+  if (!f) return;
+  const statId = `${subjKey}_${ch.ch}_${kind}_${f.fileName}`;
+  if (window.ExamStats) window.ExamStats.recordView(statId);
+  if (f.isHtml && f.relPath) {
+    window.open(encodeURI(`./content/${f.relPath}`), '_blank', 'noopener');
+    return;
+  }
+  openPhysics20PdfDirect(ch, kind, f);
+}
+
+function initExtraSubjectEvents() {
+  document.querySelectorAll('.js-extra-type').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.extraSubj;
+      if (!extraSubjectsState[k]) return;
+      extraSubjectsState[k].type = btn.dataset.extraType;
+      renderExtraSubjectView(k);
+    });
+  });
+
+  ['thai6', 'social5', 'otherCore6'].forEach((k) => {
+    document.getElementById(`${k}ChaptersList`)?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-extra-open]');
+      if (!btn) return;
+      const [subjKey, chNum, kind, idx] = btn.dataset.extraOpen.split(':');
+      openExtraSubjectFile(subjKey, chNum, kind, idx);
+    });
+  });
+}
 
 function normalizeAnswerToken(raw) {
   const s = String(raw || '').trim().toUpperCase();

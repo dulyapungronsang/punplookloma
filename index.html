@@ -336,7 +336,7 @@
                   TGAT•TPAT3•คณิต (296)
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-catalog-mode="content" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
-                  เนื้อหา (442)
+                  เนื้อหา (510)
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-catalog-mode="archive" class="js-catalog-mode seg-btn !text-[11px] sm:!text-[13px] !px-2 sm:!px-3 !leading-tight !py-1.5 whitespace-nowrap">
                   คลัง PDF (3,505)
@@ -485,7 +485,7 @@
           <div class="card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 class="font-heading text-xl font-semibold title-gradient">เนื้อหา สรุป และข้อสอบท้ายบทเรียน ม.ปลาย</h2>
-              <p class="text-sm text-slate-500 mt-0.5">รวมเฉพาะไฟล์ที่มีอยู่จริงครบ 442 ไฟล์ (ฟิสิกส์ 208 • ชีววิทยา 81 • เคมี 60 • คณิตศาสตร์ 62 • ภาษาอังกฤษ 31)</p>
+              <p class="text-sm text-slate-500 mt-0.5">รวมเฉพาะไฟล์ที่มีอยู่จริงครบ 510 ไฟล์ (ฟิสิกส์ 208 • ชีววิทยา 81 • เคมี 60 • คณิตศาสตร์ 62 • อังกฤษ 31 • ไทย 24 • สังคม 20 • TGAT/TPAT/คอมฯ/ดารา 24)</p>
             </div>
             <div class="flex flex-wrap gap-2" role="tablist" aria-label="เลือกวิชาในช่องเนื้อหา">
               <button type="button" data-content-subj="physics20" class="js-content-subj pill is-active !min-h-[40px] text-xs sm:text-sm">⚡ ฟิสิกส์ 20 บท (208)</button>
@@ -493,6 +493,9 @@
               <button type="button" data-content-subj="chemistry14" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">🧪 เคมี 14 บท (60)</button>
               <button type="button" data-content-subj="math15" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">📐 คณิตศาสตร์ 15 บท (62)</button>
               <button type="button" data-content-subj="english10" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">🇬🇧 ภาษาอังกฤษ 10 บท (31)</button>
+              <button type="button" data-content-subj="thai6" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">🇹🇭 ภาษาไทย 6 บท (24)</button>
+              <button type="button" data-content-subj="social5" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">🌍 สังคมศึกษา 5 บท (20)</button>
+              <button type="button" data-content-subj="otherCore6" class="js-content-subj pill !min-h-[40px] text-xs sm:text-sm">🧭 TGAT/TPAT/คอมฯ/ดารา (24)</button>
             </div>
           </div>
 
@@ -651,6 +654,60 @@
           <div id="english10Empty" class="hidden card px-6 py-12 text-center space-y-3">
             <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ภาษาอังกฤษที่ตรงกับคำค้นหา</p>
             <button type="button" id="english10ResetBtn" class="btn btn-ghost">ล้างตัวกรองภาษาอังกฤษ</button>
+          </div>
+        </div>
+
+        <div id="thai6Panel" class="hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">ภาษาไทย ม.ปลาย ครบ 6 บท (A-Level • หลักภาษา • วรรณคดี)</h2>
+              <p id="thai6CountText" class="text-sm text-slate-500 mt-0.5">รวม 24 ไฟล์ (สรุปเข้ม 6 บท • ข้อสอบท้ายบท Interactive 6 บท • PDF ข้อสอบจริง 12 ไฟล์)</p>
+            </div>
+            <div class="seg self-start md:self-auto" role="tablist">
+              <button type="button" data-extra-subj="thai6" data-extra-type="all" class="js-extra-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
+              <button type="button" data-extra-subj="thai6" data-extra-type="summary" class="js-extra-type seg-btn !min-h-[36px] text-xs">เฉพาะสรุปเนื้อหา</button>
+              <button type="button" data-extra-subj="thai6" data-extra-type="exam" class="js-extra-type seg-btn !min-h-[36px] text-xs">เฉพาะข้อสอบและเฉลย</button>
+            </div>
+          </div>
+          <div id="thai6ChaptersList" class="space-y-4"></div>
+          <div id="thai6Empty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ภาษาไทยที่ตรงกับคำค้นหา</p>
+          </div>
+        </div>
+
+        <div id="social5Panel" class="hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">สังคมศึกษา ม.ปลาย ครบ 5 สาระ (ศาสนา • หน้าที่พลเมือง • เศรษฐศาสตร์ • ประวัติ • ภูมิศาสตร์)</h2>
+              <p id="social5CountText" class="text-sm text-slate-500 mt-0.5">รวม 20 ไฟล์ (สรุปเข้ม 5 บท • ข้อสอบท้ายบท Interactive 5 บท • PDF ข้อสอบจริง 10 ไฟล์)</p>
+            </div>
+            <div class="seg self-start md:self-auto" role="tablist">
+              <button type="button" data-extra-subj="social5" data-extra-type="all" class="js-extra-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
+              <button type="button" data-extra-subj="social5" data-extra-type="summary" class="js-extra-type seg-btn !min-h-[36px] text-xs">เฉพาะสรุปเนื้อหา</button>
+              <button type="button" data-extra-subj="social5" data-extra-type="exam" class="js-extra-type seg-btn !min-h-[36px] text-xs">เฉพาะข้อสอบและเฉลย</button>
+            </div>
+          </div>
+          <div id="social5ChaptersList" class="space-y-4"></div>
+          <div id="social5Empty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์สังคมศึกษาที่ตรงกับคำค้นหา</p>
+          </div>
+        </div>
+
+        <div id="otherCore6Panel" class="hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-heading text-xl font-semibold title-gradient">TGAT1–3 • TPAT3 • คอมพิวเตอร์ • ดาราศาสตร์ (6 หมวดสำคัญ)</h2>
+              <p id="otherCore6CountText" class="text-sm text-slate-500 mt-0.5">รวม 24 ไฟล์ (สรุปเข้ม 6 หมวด • ข้อสอบท้ายบท Interactive 6 หมวด • PDF ข้อสอบจริง 12 ไฟล์)</p>
+            </div>
+            <div class="seg self-start md:self-auto" role="tablist">
+              <button type="button" data-extra-subj="otherCore6" data-extra-type="all" class="js-extra-type seg-btn is-active !min-h-[36px] text-xs">เนื้อหา + ข้อสอบ</button>
+              <button type="button" data-extra-subj="otherCore6" data-extra-type="summary" class="js-extra-type seg-btn !min-h-[36px] text-xs">เฉพาะสรุปเนื้อหา</button>
+              <button type="button" data-extra-subj="otherCore6" data-extra-type="exam" class="js-extra-type seg-btn !min-h-[36px] text-xs">เฉพาะข้อสอบและเฉลย</button>
+            </div>
+          </div>
+          <div id="otherCore6ChaptersList" class="space-y-4"></div>
+          <div id="otherCore6Empty" class="hidden card px-6 py-12 text-center space-y-3">
+            <p class="font-heading text-lg font-medium text-ink">ไม่พบไฟล์ในหมวดนี้ที่ตรงกับคำค้นหา</p>
           </div>
         </div>
         </div>
@@ -1968,6 +2025,9 @@
               <option value="chemistry14">เคมี 14 บท</option>
               <option value="math15">คณิตศาสตร์ 15 บท</option>
               <option value="english10">ภาษาอังกฤษ 10 บท</option>
+              <option value="thai6">ภาษาไทย 6 บท</option>
+              <option value="social5">สังคมศึกษา 5 บท</option>
+              <option value="otherCore6">TGAT / TPAT3 / คอมฯ / ดาราศาสตร์</option>
               <option value="tcas">คลัง TCAS (TGAT / TPAT / A-Level)</option>
               <option value="mock">ข้อสอบจำลอง Interactive</option>
             </select>
@@ -2087,7 +2147,10 @@
   <script src="./js/biology25Data.js?v=20270101c"></script>
   <script src="./js/chemistry14Data.js?v=20270101d"></script>
   <script src="./js/math15Data.js?v=20270101e"></script>
-  <script src="./js/english10Data.js?v=20270101g"></script>
+  <script src="./js/english10Data.js?v=20270101j"></script>
+  <script src="./js/thai6Data.js?v=20270101j"></script>
+  <script src="./js/social5Data.js?v=20270101j"></script>
+  <script src="./js/otherCore6Data.js?v=20270101j"></script>
   <script src="./js/tcasVaultData.js?v=20260101a"></script>
   <script src="./js/realArchiveData.js?v=20261230c"></script>
   <script src="./js/realArchiveUrls.js?v=20270101b"></script>
