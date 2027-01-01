@@ -195,51 +195,50 @@
 
           <!-- ปุ่มค้นหาครอบคลุมทั้งระบบ (Ctrl+K) -->
           <button type="button" id="navUniversalSearchBtn" aria-label="ค้นหาทั้งเว็บ (Ctrl+K)" title="ค้นหาทั้งเว็บ (Ctrl+K)"
-            class="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 rounded-lg text-slate-600 bg-slate-100/80 hover:bg-slate-200/80 border border-slate-200/90 font-heading text-[12px] whitespace-nowrap shrink-0 transition cursor-pointer">
+            class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-2.5 rounded-lg text-slate-600 bg-slate-100/80 hover:bg-slate-200/80 border border-slate-200/90 font-heading text-[12px] whitespace-nowrap shrink-0 transition cursor-pointer">
             <span aria-hidden="true">🔍</span>
-            <span class="hidden lg:inline">ค้นหา</span>
-            <kbd class="hidden xl:inline text-[10px] px-1 py-0.5 rounded bg-white border border-slate-200 text-slate-400">Ctrl+K</kbd>
+            <span class="hidden 2xl:inline">ค้นหา</span>
           </button>
 
           <!-- ปุ่มเปิดโหมดจับเวลาสอบ & แบ่งเวลาแนะนำ -->
-          <button type="button" id="navTimedExamBtn" aria-label="เปิดโหมดจับเวลาทำข้อสอบ"
-            class="inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-[#681F7A] bg-[#F3ECFA]/80 hover:bg-[#F3ECFA] border border-[#681F7A]/20 font-heading text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+          <button type="button" id="navTimedExamBtn" aria-label="เปิดโหมดจับเวลาทำข้อสอบ" title="โหมดจับเวลา &amp; แบ่งเวลาแนะนำ"
+            class="inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 rounded-lg text-[#681F7A] bg-[#F3ECFA]/80 hover:bg-[#F3ECFA] border border-[#681F7A]/20 font-heading text-[12px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
             <span aria-hidden="true">⏱</span>
-            <span class="hidden sm:inline">จับเวลา</span>
+            <span class="hidden 2xl:inline">จับเวลา</span>
           </button>
 
           <!-- ปุ่มเปิดระบบคลิปสั้นสอน & Live สดสอน -->
-          <button type="button" id="navMediaHubBtn" aria-label="เปิดคลิปสั้นสอนและ Live สดสอน"
-            class="inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-heading text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+          <button type="button" id="navMediaHubBtn" aria-label="เปิดคลิปสั้นสอนและ Live สดสอน" title="คลิปสั้นสอน &amp; Live สดสอน"
+            class="inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 rounded-lg text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-heading text-[12px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
             <span aria-hidden="true">🎬</span>
-            <span class="hidden sm:inline">คลิป &amp; Live</span>
+            <span class="hidden 2xl:inline">คลิป &amp; Live</span>
           </button>
 
           <!-- ปุ่มเปิดคลังหนังสือเรียน & ตำราฟรีถูกลิขสิทธิ์ครบเล่ม -->
-          <button type="button" id="navBooksHubBtn" aria-label="เปิดคลังหนังสือฟรีถูกลิขสิทธิ์"
-            class="inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-heading text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+          <button type="button" id="navBooksHubBtn" aria-label="เปิดคลังหนังสือ (2,000 เล่ม)" title="คลังหนังสือ 2,000 เล่ม"
+            class="inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-heading text-[12px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
             <span aria-hidden="true">📚</span>
-            <span class="hidden sm:inline">หนังสือ</span>
+            <span class="hidden 2xl:inline">หนังสือ</span>
           </button>
 
           <!-- ปุ่มเปิดเครื่องมือวางแผนสอบ & คำนวณคะแนน -->
           <button type="button" id="navToolkitBtn" aria-label="เปิดเครื่องมือวางแผนสอบและคำนวณคะแนน"
-            class="hidden xl:inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-[13px] whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+            class="hidden 2xl:inline-flex items-center gap-1 min-h-[38px] px-2.5 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-[12px] whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
             <span>วางแผนสอบ</span>
           </button>
 
           <!-- ปุ่มเปิดห้องแชทบน Navbar (พร้อมตัวนับข้อความใหม่) -->
-          <button type="button" id="navChatBtn" aria-label="เปิดห้องแชทพูดคุย"
-            class="relative hidden lg:inline-flex items-center gap-1.5 min-h-[40px] px-2.5 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-[13px] whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+          <button type="button" id="navChatBtn" aria-label="เปิดห้องแชทพูดคุย" title="ห้องแชท (ทั้งประเทศ/จังหวัด/ส่วนตัว/กลุ่ม)"
+            class="relative hidden lg:inline-flex items-center gap-1.5 min-h-[38px] px-2.5 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-[12px] whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
             <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-            <span>ห้องแชท</span>
+            <span class="hidden xl:inline">แชท</span>
             <span id="navChatUnreadBadge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
           </button>
 
           <!-- กระดิ่งศูนย์แจ้งเตือน (In-App Notification Center) -->
-          <div id="navNotifWrap" class="relative">
+          <div id="navNotifWrap" class="relative shrink-0">
             <button type="button" id="navNotifBtn" aria-label="เปิดศูนย์การแจ้งเตือน" aria-expanded="false"
-              class="relative w-10 h-10 rounded-lg flex items-center justify-center text-slate-600 hover:text-ink hover:bg-slate-100 transition-all duration-150 cursor-pointer">
+              class="relative w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:text-ink hover:bg-slate-100 transition-all duration-150 cursor-pointer">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.17V11a6 6 0 00-5-5.91V4a1 1 0 10-2 0v1.09A6 6 0 006 11v3.17c0 .53-.21 1.04-.59 1.43L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
               </svg>
@@ -273,8 +272,8 @@
             <span id="navStreakCount">0 วัน</span>
           </button>
 
-          <div class="hidden md:block">
-            <button type="button" id="navOpenAuthBtn" class="btn btn-primary !px-3.5 text-sm">เข้าสู่ระบบ / สมัครสมาชิก</button>
+          <div class="shrink-0">
+            <button type="button" id="navOpenAuthBtn" class="btn btn-primary !min-h-[38px] !px-3.5 text-xs sm:text-sm">เข้าสู่ระบบ</button>
           </div>
 
           <div id="navUserMenu" class="hidden relative shrink-0">
