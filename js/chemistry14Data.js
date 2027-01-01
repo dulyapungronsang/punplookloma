@@ -511,6 +511,366 @@ const CHEMISTRY_14_CHAPTERS = [
         "source": "chemekruton.wordpress.com",
         "sizeKB": 3024,
         "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี คัดเลือกค่าย1 2560 POSN",
+        "fileName": "สอวน_เคมี_คัดเลือกค่าย1_2560_POSN.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_คัดเลือกค่าย1_2560_POSN.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0444-1863b7.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 693,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี คัดเลือกค่าย1 2561 POSN",
+        "fileName": "สอวน_เคมี_คัดเลือกค่าย1_2561_POSN.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_คัดเลือกค่าย1_2561_POSN.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0445-f0bc02.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 865,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี คัดเลือกค่าย1 2562 POSN",
+        "fileName": "สอวน_เคมี_คัดเลือกค่าย1_2562_POSN.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_คัดเลือกค่าย1_2562_POSN.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0446-bfbfed.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 595,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี คัดเลือกค่าย1 2564 POSN",
+        "fileName": "สอวน_เคมี_คัดเลือกค่าย1_2564_POSN.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_คัดเลือกค่าย1_2564_POSN.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0447-80292f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 3197,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี คัดเลือกค่าย1 2565 POSN",
+        "fileName": "สอวน_เคมี_คัดเลือกค่าย1_2565_POSN.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_คัดเลือกค่าย1_2565_POSN.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0448-a14f20.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 2195,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี คัดเลือกค่าย1 2567 POSN",
+        "fileName": "สอวน_เคมี_คัดเลือกค่าย1_2567_POSN.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_คัดเลือกค่าย1_2567_POSN.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0449-c8e80f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 910,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี คัดเลือกค่าย1 2568 POSN",
+        "fileName": "สอวน_เคมี_คัดเลือกค่าย1_2568_POSN.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_คัดเลือกค่าย1_2568_POSN.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0450-69d215.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 551,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี คัดเลือกค่าย1 2569 POSN",
+        "fileName": "สอวน_เคมี_คัดเลือกค่าย1_2569_POSN.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_คัดเลือกค่าย1_2569_POSN.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0451-e7b714.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 778,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2560 2018 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2560_2018_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2560_2018_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0444-1863b7.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 693,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2560 เคมี สวอน1 60",
+        "fileName": "สอวน_เคมี_ค่าย1_2560_เคมี-สวอน1-60.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2560_เคมี-สวอน1-60.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0452-ba5c15.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 424,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2560 ชุดที่1 เคมี สวอน1 60",
+        "fileName": "สอวน_เคมี_ค่าย1_2560_ชุดที่1_เคมี-สวอน1-60.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2560_ชุดที่1_เคมี-สวอน1-60.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0444-1863b7.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 693,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2561 2019 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2561_2019_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2561_2019_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0445-f0bc02.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 865,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2561 เคมี สวอน1 61",
+        "fileName": "สอวน_เคมี_ค่าย1_2561_เคมี-สวอน1-61.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2561_เคมี-สวอน1-61.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0453-c51399.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 480,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2561 ชุดที่1 เคมี สวอน1 61",
+        "fileName": "สอวน_เคมี_ค่าย1_2561_ชุดที่1_เคมี-สวอน1-61.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2561_ชุดที่1_เคมี-สวอน1-61.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0445-f0bc02.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 865,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2561 ชุดที่2 🪔 เฉลย สอวน เคมี#61",
+        "fileName": "สอวน_เคมี_ค่าย1_2561_ชุดที่2_🪔_เฉลย_สอวน_เคมี#61.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2561_ชุดที่2_🪔_เฉลย_สอวน_เคมี#61.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0454-6b4d33.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 7796,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2562 2020 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2562_2020_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2562_2020_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0446-bfbfed.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 595,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2562 เคมี สวอน1 62",
+        "fileName": "สอวน_เคมี_ค่าย1_2562_เคมี-สวอน1-62.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2562_เคมี-สวอน1-62.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0455-ee87b5.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 273,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2562 ชุดที่1 เคมี สวอน1 62",
+        "fileName": "สอวน_เคมี_ค่าย1_2562_ชุดที่1_เคมี-สวอน1-62.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2562_ชุดที่1_เคมี-สวอน1-62.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0446-bfbfed.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 595,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2564 2022 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2564_2022_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2564_2022_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0447-80292f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 3197,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2564 เคมี สวอน1 64",
+        "fileName": "สอวน_เคมี_ค่าย1_2564_เคมี-สวอน1-64.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2564_เคมี-สวอน1-64.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0456-c35230.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 3197,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2564 ชุดที่1 posn1 64 chem",
+        "fileName": "สอวน_เคมี_ค่าย1_2564_ชุดที่1_posn1-64-chem.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2564_ชุดที่1_posn1-64-chem.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0447-80292f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 3197,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2565 2023 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2565_2023_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2565_2023_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0448-a14f20.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 2195,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2565 เคมี สวอน1 65",
+        "fileName": "สอวน_เคมี_ค่าย1_2565_เคมี-สวอน1-65.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2565_เคมี-สวอน1-65.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0448-a14f20.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 2195,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2565 ชุดที่1 เคมี สวอน1 65",
+        "fileName": "สอวน_เคมี_ค่าย1_2565_ชุดที่1_เคมี-สวอน1-65.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2565_ชุดที่1_เคมี-สวอน1-65.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0448-a14f20.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 2195,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2566 2024 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2566_2024_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2566_2024_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0457-a96fdb.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 635,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2566 ชุดที่1 posn1 66 chem",
+        "fileName": "สอวน_เคมี_ค่าย1_2566_ชุดที่1_posn1-66-chem.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2566_ชุดที่1_posn1-66-chem.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0458-5f51e3.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 1555,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2566 ชุดที่2 เคมี สวอน1 66",
+        "fileName": "สอวน_เคมี_ค่าย1_2566_ชุดที่2_เคมี-สวอน1-66.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2566_ชุดที่2_เคมี-สวอน1-66.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0457-a96fdb.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 635,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2566 ชุดที่3 เฉลยข้อสอบเคมี สอวน 66",
+        "fileName": "สอวน_เคมี_ค่าย1_2566_ชุดที่3_เฉลยข้อสอบเคมี_สอวน_66.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2566_ชุดที่3_เฉลยข้อสอบเคมี_สอวน_66.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0459-b80fb0.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 8148,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2567 2025 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2567_2025_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2567_2025_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0449-c8e80f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 910,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2567 เคมี สอวน1 67",
+        "fileName": "สอวน_เคมี_ค่าย1_2567_เคมี-สอวน1-67.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2567_เคมี-สอวน1-67.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0460-c3513f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 598,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2567 ชุดที่1 เคมี สอวน1 67",
+        "fileName": "สอวน_เคมี_ค่าย1_2567_ชุดที่1_เคมี-สอวน1-67.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2567_ชุดที่1_เคมี-สอวน1-67.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0449-c8e80f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 910,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2568 2026 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2568_2026_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2568_2026_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0450-69d215.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 551,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2568 เคมี สอวน1 68",
+        "fileName": "สอวน_เคมี_ค่าย1_2568_เคมี-สอวน1-68.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2568_เคมี-สอวน1-68.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0461-867424.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 350,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2568 ชุดที่1 เคมี สอวน1 68",
+        "fileName": "สอวน_เคมี_ค่าย1_2568_ชุดที่1_เคมี-สอวน1-68.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2568_ชุดที่1_เคมี-สอวน1-68.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0450-69d215.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 551,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2568 ชุดที่2 05 วิชาคมี",
+        "fileName": "สอวน_เคมี_ค่าย1_2568_ชุดที่2_05-วิชาคมี.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2568_ชุดที่2_05-วิชาคมี.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0450-69d215.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 551,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2569 2027 region",
+        "fileName": "สอวน_เคมี_ค่าย1_2569_2027_region.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2569_2027_region.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0451-e7b714.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 778,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 2569 ชุดที่1 วิชาเคมี 2569",
+        "fileName": "สอวน_เคมี_ค่าย1_2569_ชุดที่1_วิชาเคมี-2569.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_2569_ชุดที่1_วิชาเคมี-2569.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0451-e7b714.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 778,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 sets practice ชุดที่1 เคมี อ.ไมธ์ ฝึกข้อสอบคำนวณ สอวน.",
+        "fileName": "สอวน_เคมี_ค่าย1_sets-practice_ชุดที่1_เคมี_อ.ไมธ์_ฝึกข้อสอบคำนวณ_สอวน..pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_sets-practice_ชุดที่1_เคมี_อ.ไมธ์_ฝึกข้อสอบคำนวณ_สอวน..pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0462-8a6bd1.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 355,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 sets practice ชุดที่2 สอวน ปริมาณสารสัมพันธ์ 100 ข้อ by พี่เฟิร์น",
+        "fileName": "สอวน_เคมี_ค่าย1_sets-practice_ชุดที่2_สอวน_ปริมาณสารสัมพันธ์_100_ข้อ_by_พี่เฟิร์น.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_sets-practice_ชุดที่2_สอวน_ปริมาณสารสัมพันธ์_100_ข้อ_by_พี่เฟิร์น.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0463-f2c71f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 13816,
+        "isHtml": false
+      },
+      {
+        "title": "สอวน เคมี ค่าย1 sets practice ชุดที่3 GIVEAWAY ข้อสอบจำลอง สอวน. เคมี",
+        "fileName": "สอวน_เคมี_ค่าย1_sets-practice_ชุดที่3_GIVEAWAY_ข้อสอบจำลอง_สอวน._เคมี.pdf",
+        "relPath": "01_สอวน_POSN_และโอลิมปิกวิชาการ_ทุกวิชา_ทุกค่าย/03_เคมี_(POSN_Chemistry_&_TChO)/01_คัดเลือกเข้าค่าย1_และ_ค่าย2_สอวน_เคมี/สอวน_เคมี_ค่าย1_sets-practice_ชุดที่3_GIVEAWAY_ข้อสอบจำลอง_สอวน._เคมี.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/archive-01-posn-a/c01-0464-c13c5f.pdf",
+        "source": "คลังข้อสอบจริง (GitHub Releases CDN)",
+        "sizeKB": 4457,
+        "isHtml": false
       }
     ]
   }
