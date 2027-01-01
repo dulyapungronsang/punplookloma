@@ -180,5 +180,59 @@ const ENGLISH_10_CHAPTERS = [
     "title": "บทที่ 10 Reading Comprehension & Cloze Test",
     "summaries": [],
     "exams": []
+  },
+  {
+    "ch": 99,
+    "grade": "ม.4–ม.6",
+    "book": "Grammar & Summary",
+    "title": "คลังสรุป Grammar & Tenses ภาษาอังกฤษ (PDF จริงจากสถาบัน/ครู)",
+    "summaries": [
+      {
+        "title": "english summary 1",
+        "fileName": "english_01_english_summary_1.pdf",
+        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/01_สรุปเนื้อหาเพิ่มเติม_PDFจริง/english_01_english_summary_1.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/english_ext_01_english_01_english_summary_1.pdf",
+        "source": "flinders.edu.au",
+        "sizeKB": 264,
+        "isHtml": false
+      },
+      {
+        "title": "english summary 2",
+        "fileName": "english_02_english_summary_2.pdf",
+        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/01_สรุปเนื้อหาเพิ่มเติม_PDFจริง/english_02_english_summary_2.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/english_ext_02_english_02_english_summary_2.pdf",
+        "source": "wordpress.com",
+        "sizeKB": 98,
+        "isHtml": false
+      },
+      {
+        "title": "english summary 3",
+        "fileName": "english_03_english_summary_3.pdf",
+        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/01_สรุปเนื้อหาเพิ่มเติม_PDFจริง/english_03_english_summary_3.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/english_ext_03_english_03_english_summary_3.pdf",
+        "source": "wordpress.com",
+        "sizeKB": 4468,
+        "isHtml": false
+      },
+      {
+        "title": "english summary 4",
+        "fileName": "english_04_english_summary_4.pdf",
+        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/01_สรุปเนื้อหาเพิ่มเติม_PDFจริง/english_04_english_summary_4.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/english_ext_04_english_04_english_summary_4.pdf",
+        "source": "wordpress.com",
+        "sizeKB": 189,
+        "isHtml": false
+      },
+      {
+        "title": "english summary 5",
+        "fileName": "english_05_english_summary_5.pdf",
+        "relPath": "22_ภาษาอังกฤษ_ม.ปลาย_แยกครบ_10_บท_สรุปและข้อสอบ/01_สรุปเนื้อหาเพิ่มเติม_PDFจริง/english_05_english_summary_5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/english_ext_05_english_05_english_summary_5.pdf",
+        "source": "wordpress.com",
+        "sizeKB": 150,
+        "isHtml": false
+      }
+    ],
+    "exams": []
   }
 ];

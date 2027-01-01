@@ -396,5 +396,122 @@ const CHEMISTRY_14_CHAPTERS = [
       }
     ],
     "exams": []
+  },
+  {
+    "ch": 99,
+    "grade": "ม.4–ม.6",
+    "book": "เคมีเพิ่มเติม",
+    "title": "คลังสรุปและใบงานเคมีเพิ่มเติม (PDF จริงจากครูผู้สอน)",
+    "summaries": [],
+    "exams": [
+      {
+        "title": "1 e0b8ade0b8b0e0b895e0b8ade0b8a1e0b981e0b8a5e0b8b0e0b895e0b8b2e0b8a3e0b8b2e0b887e0b898e0b898e0b8b2e0b895e0b8b8",
+        "fileName": "chemistry_01_1-e0b8ade0b8b0e0b895e0b8ade0b8a1e0b981e0b8a5e0b8b0e0b895e0b8.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_01_1-e0b8ade0b8b0e0b895e0b8ade0b8a1e0b981e0b8a5e0b8b0e0b895e0b8.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_01_chemistry_01_1-e0b8ade0b8b0e0b895e0b8ade0b8a1e0b981e0b8a5e0b8b0e0b895e0b8.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 3914,
+        "isHtml": false
+      },
+      {
+        "title": "2 e0b89ee0b8b1e0b899e0b898e0b8b0e0b980e0b884e0b8a1e0b8b5",
+        "fileName": "chemistry_02_2-e0b89ee0b8b1e0b899e0b898e0b8b0e0b980e0b884e0b8a1e0b8b5.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_02_2-e0b89ee0b8b1e0b899e0b898e0b8b0e0b980e0b884e0b8a1e0b8b5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_02_chemistry_02_2-e0b89ee0b8b1e0b899e0b898e0b8b0e0b980e0b884e0b8a1e0b8b5.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 3841,
+        "isHtml": false
+      },
+      {
+        "title": "4 e0b89be0b8a3e0b8b4e0b8a1e0b8b2e0b893e0b8aae0b8b2e0b8a3e0b8aae0b8b1e0b8a1e0b89ee0b8b1e0b899e0b898e0b98c",
+        "fileName": "chemistry_03_4-e0b89be0b8a3e0b8b4e0b8a1e0b8b2e0b893e0b8aae0b8b2e0b8a3e0b8.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_03_4-e0b89be0b8a3e0b8b4e0b8a1e0b8b2e0b893e0b8aae0b8b2e0b8a3e0b8.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_03_chemistry_03_4-e0b89be0b8a3e0b8b4e0b8a1e0b8b2e0b893e0b8aae0b8b2e0b8a3e0b8.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 2164,
+        "isHtml": false
+      },
+      {
+        "title": "5 e0b882e0b8ade0b887e0b981e0b882e0b987e0b887e0b882e0b8ade0b887e0b980e0b8abe0b8a5e0b8a7e0b881e0b98ae0b8b2e0b88b",
+        "fileName": "chemistry_04_5-e0b882e0b8ade0b887e0b981e0b882e0b987e0b887e0b882e0b8ade0b8.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_04_5-e0b882e0b8ade0b887e0b981e0b882e0b987e0b887e0b882e0b8ade0b8.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_04_chemistry_04_5-e0b882e0b8ade0b887e0b981e0b882e0b987e0b887e0b882e0b8ade0b8.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 2691,
+        "isHtml": false
+      },
+      {
+        "title": "6 e0b8ade0b8b1e0b895e0b8a3e0b8b2e0b881e0b8b2e0b8a3e0b980e0b881e0b8b4e0b894e0b89be0b88fe0b8b4e0b881e0b8b4e0b8a3e0b8b4e0b8a2e0b8b2e0b980",
+        "fileName": "chemistry_05_6-e0b8ade0b8b1e0b895e0b8a3e0b8b2e0b881e0b8b2e0b8a3e0b980e0b8.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_05_6-e0b8ade0b8b1e0b895e0b8a3e0b8b2e0b881e0b8b2e0b8a3e0b980e0b8.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_05_chemistry_05_6-e0b8ade0b8b1e0b895e0b8a3e0b8b2e0b881e0b8b2e0b8a3e0b980e0b8.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 1336,
+        "isHtml": false
+      },
+      {
+        "title": "7 e0b8aae0b8a1e0b894e0b8b8e0b8a5e0b980e0b884e0b8a1e0b8b5",
+        "fileName": "chemistry_06_7-e0b8aae0b8a1e0b894e0b8b8e0b8a5e0b980e0b884e0b8a1e0b8b5.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_06_7-e0b8aae0b8a1e0b894e0b8b8e0b8a5e0b980e0b884e0b8a1e0b8b5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_06_chemistry_06_7-e0b8aae0b8a1e0b894e0b8b8e0b8a5e0b980e0b884e0b8a1e0b8b5.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 1717,
+        "isHtml": false
+      },
+      {
+        "title": "8 e0b881e0b8a3e0b894 e0b980e0b89ae0b8aa",
+        "fileName": "chemistry_07_8-e0b881e0b8a3e0b894-e0b980e0b89ae0b8aa.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_07_8-e0b881e0b8a3e0b894-e0b980e0b89ae0b8aa.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_07_chemistry_07_8-e0b881e0b8a3e0b894-e0b980e0b89ae0b8aa.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 1591,
+        "isHtml": false
+      },
+      {
+        "title": "9 e0b984e0b89fe0b89fe0b989e0b8b2e0b980e0b884e0b8a1e0b8b5",
+        "fileName": "chemistry_08_9-e0b984e0b89fe0b89fe0b989e0b8b2e0b980e0b884e0b8a1e0b8b5.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_08_9-e0b984e0b89fe0b89fe0b989e0b8b2e0b980e0b884e0b8a1e0b8b5.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_08_chemistry_08_9-e0b984e0b89fe0b89fe0b989e0b8b2e0b980e0b884e0b8a1e0b8b5.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 4228,
+        "isHtml": false
+      },
+      {
+        "title": "10 e0b898e0b8b2e0b895e0b8b8e0b981e0b8a5e0b8b0e0b8aae0b8b2e0b8a3e0b89be0b8a3e0b8b0e0b881e0b8ade0b89a",
+        "fileName": "chemistry_09_10-e0b898e0b8b2e0b895e0b8b8e0b981e0b8a5e0b8b0e0b8aae0b8b2e0b.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_09_10-e0b898e0b8b2e0b895e0b8b8e0b981e0b8a5e0b8b0e0b8aae0b8b2e0b.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_09_chemistry_09_10-e0b898e0b8b2e0b895e0b8b8e0b981e0b8a5e0b8b0e0b8aae0b8b2e0b.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 6567,
+        "isHtml": false
+      },
+      {
+        "title": "11 e0b980e0b884e0b8a1e0b8b5e0b8ade0b8b4e0b899e0b897e0b8a3e0b8b5e0b8a2e0b98c",
+        "fileName": "chemistry_10_11-e0b980e0b884e0b8a1e0b8b5e0b8ade0b8b4e0b899e0b897e0b8a3e0b.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_10_11-e0b980e0b884e0b8a1e0b8b5e0b8ade0b8b4e0b899e0b897e0b8a3e0b.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_10_chemistry_10_11-e0b980e0b884e0b8a1e0b8b5e0b8ade0b8b4e0b899e0b897e0b8a3e0b.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 5119,
+        "isHtml": false
+      },
+      {
+        "title": "12 e0b980e0b88ae0b8b7e0b989e0b8ade0b980e0b89ee0b8a5e0b8b4e0b887e0b981e0b8a5e0b8b0e0b88be0b8b2e0b881e0b894e0b8b6e0b881e0b894e0b8b3",
+        "fileName": "chemistry_11_12-e0b980e0b88ae0b8b7e0b989e0b8ade0b980e0b89ee0b8a5e0b8b4e0b.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_11_12-e0b980e0b88ae0b8b7e0b989e0b8ade0b980e0b89ee0b8a5e0b8b4e0b.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_11_chemistry_11_12-e0b980e0b88ae0b8b7e0b989e0b8ade0b980e0b89ee0b8a5e0b8b4e0b.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 2562,
+        "isHtml": false
+      },
+      {
+        "title": "13 e0b8aae0b8b2e0b8a3e0b88ae0b8b5e0b8a7e0b982e0b8a1e0b980e0b8a5e0b881e0b8b8e0b8a5",
+        "fileName": "chemistry_12_13-e0b8aae0b8b2e0b8a3e0b88ae0b8b5e0b8a7e0b982e0b8a1e0b980e0b.pdf",
+        "relPath": "20_เคมี_ม.ปลาย_แยกครบ_14_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/chemistry_12_13-e0b8aae0b8b2e0b8a3e0b88ae0b8b5e0b8a7e0b982e0b8a1e0b980e0b.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/chemistry_ext_12_chemistry_12_13-e0b8aae0b8b2e0b8a3e0b88ae0b8b5e0b8a7e0b982e0b8a1e0b980e0b.pdf",
+        "source": "chemekruton.wordpress.com",
+        "sizeKB": 3024,
+        "isHtml": false
+      }
+    ]
   }
 ];

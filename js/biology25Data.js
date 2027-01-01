@@ -481,5 +481,122 @@ const BIOLOGY_25_CHAPTERS = [
       }
     ],
     "exams": []
+  },
+  {
+    "ch": 99,
+    "grade": "ม.4–ม.6",
+    "book": "ชีววิทยาเพิ่มเติม",
+    "title": "คลังสรุปและใบงานชีววิทยาเพิ่มเติม (PDF จริงจากครูผู้สอน)",
+    "summaries": [],
+    "exams": [
+      {
+        "title": "e0b8a5e0b988e0b8b2e0b8aae0b8b8e0b8941853 01042556",
+        "fileName": "biology_01_e0b8a5e0b988e0b8b2e0b8aae0b8b8e0b8941853_01042556.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_01_e0b8a5e0b988e0b8b2e0b8aae0b8b8e0b8941853_01042556.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_01_biology_01_e0b8a5e0b988e0b8b2e0b8aae0b8b8e0b8941853_01042556.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 3062,
+        "isHtml": false
+      },
+      {
+        "title": "e0b980e0b897e0b8ade0b8a1 2 e0b88ae0b8b5e0b8a7e0b89ae0b8b1e0b899e0b897e0b8b6e0b881e0b89ce0b8a5",
+        "fileName": "biology_02_e0b980e0b897e0b8ade0b8a1-2-e0b88ae0b8b5e0b8a7e0b89ae0b8b1e0b.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_02_e0b980e0b897e0b8ade0b8a1-2-e0b88ae0b8b5e0b8a7e0b89ae0b8b1e0b.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_02_biology_02_e0b980e0b897e0b8ade0b8a1-2-e0b88ae0b8b5e0b8a7e0b89ae0b8b1e0b.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 818,
+        "isHtml": false
+      },
+      {
+        "title": "monrudee0001",
+        "fileName": "biology_03_monrudee0001.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_03_monrudee0001.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_03_biology_03_monrudee0001.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 11455,
+        "isHtml": false
+      },
+      {
+        "title": "wachiraporn0001",
+        "fileName": "biology_04_wachiraporn0001.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_04_wachiraporn0001.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_04_biology_04_wachiraporn0001.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 18318,
+        "isHtml": false
+      },
+      {
+        "title": "ruethai0001",
+        "fileName": "biology_05_ruethai0001.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_05_ruethai0001.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_05_biology_05_ruethai0001.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 13128,
+        "isHtml": false
+      },
+      {
+        "title": "skeletal0001",
+        "fileName": "biology_06_skeletal0001.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_06_skeletal0001.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_06_biology_06_skeletal0001.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 10804,
+        "isHtml": false
+      },
+      {
+        "title": "cir arale0001",
+        "fileName": "biology_07_cir_arale0001.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_07_cir_arale0001.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_07_biology_07_cir_arale0001.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 7689,
+        "isHtml": false
+      },
+      {
+        "title": "behavior0001",
+        "fileName": "biology_08_behavior0001.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_08_behavior0001.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_08_biology_08_behavior0001.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 8888,
+        "isHtml": false
+      },
+      {
+        "title": "sasicha0001",
+        "fileName": "biology_09_sasicha0001.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_09_sasicha0001.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_09_biology_09_sasicha0001.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 11919,
+        "isHtml": false
+      },
+      {
+        "title": "scan0003",
+        "fileName": "biology_10_scan0003.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_10_scan0003.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_10_biology_10_scan0003.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 13400,
+        "isHtml": false
+      },
+      {
+        "title": "artitaya00011",
+        "fileName": "biology_11_artitaya00011.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_11_artitaya00011.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_11_biology_11_artitaya00011.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 13079,
+        "isHtml": false
+      },
+      {
+        "title": "scan0006",
+        "fileName": "biology_12_scan0006.pdf",
+        "relPath": "19_ชีววิทยา_ม.ปลาย_แยกครบ_25_บท_สรุปและข้อสอบ/02_ข้อสอบและแบบฝึกหัดเพิ่มเติม_PDFจริง/biology_12_scan0006.pdf",
+        "onlineUrl": "https://github.com/dulyapungronsang/punplookloma/releases/download/extra-real-pdfs-v1/biology_ext_12_biology_12_scan0006.pdf",
+        "source": "sipsang.wordpress.com",
+        "sizeKB": 8770,
+        "isHtml": false
+      }
+    ]
   }
 ];
