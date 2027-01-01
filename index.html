@@ -199,6 +199,13 @@
             <span class="hidden sm:inline">จับเวลา</span>
           </button>
 
+          <!-- ปุ่มเปิดระบบคลิปสั้นสอน & Live สดสอน -->
+          <button type="button" id="navMediaHubBtn" aria-label="เปิดคลิปสั้นสอนและ Live สดสอน"
+            class="inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-heading text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
+            <span aria-hidden="true">🎬</span>
+            <span class="hidden sm:inline">คลิป &amp; Live</span>
+          </button>
+
           <!-- ปุ่มเปิดเครื่องมือวางแผนสอบ & คำนวณคะแนน -->
           <button type="button" id="navToolkitBtn" aria-label="เปิดเครื่องมือวางแผนสอบและคำนวณคะแนน"
             class="hidden xl:inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-lg text-slate-600 hover:text-ink hover:bg-slate-100 font-heading text-[13px] whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer">
@@ -2143,6 +2150,28 @@
     </div>
   </div>
 
+  <!-- MODAL: ระบบคลิปสั้นสอน (Shorts/Reels) & Live สดสอน -->
+  <div id="mediaHubModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="mediaHubModalTitle">
+    <div class="bg-white w-full max-w-5xl max-h-[92vh] rounded-xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-white">
+        <div class="min-w-0">
+          <h3 id="mediaHubModalTitle" class="font-heading text-base sm:text-lg font-semibold text-ink">🎬 คลิปสั้นสอน &amp; 🔴 Live สดสอน</h3>
+          <p class="text-xs text-slate-500 mt-0.5">แชร์คลิปสั้น YouTube Shorts / MP4 และเปิดห้องสอนสดผ่านกล้อง/แชร์หน้าจอ/ลิงก์ Meet/Zoom</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="seg" role="tablist" aria-label="สลับโหมดคลิปสั้นและ Live">
+            <button type="button" role="tab" aria-selected="true" data-mh-tab="clips" class="js-mh-tab seg-btn is-active !min-h-[36px] text-xs">🎬 คลิปสั้นสอน</button>
+            <button type="button" role="tab" aria-selected="false" data-mh-tab="live" class="js-mh-tab seg-btn !min-h-[36px] text-xs">🔴 Live สดสอน</button>
+          </div>
+          <button type="button" id="closeMediaHubBtn" aria-label="ปิดหน้าต่างคลิปและ Live" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-ink hover:bg-slate-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mediaHubBody" class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#F8FAFC]"></div>
+    </div>
+  </div>
+
   <!-- Scripts (ลำดับสำคัญ: ข้อมูล → utils → service → ฟีเจอร์ → app) -->
   <script src="./js/examData.js?v=20261230c"></script>
   <script src="./js/booksData.js?v=20261230c"></script>
@@ -2167,6 +2196,7 @@
   <script src="./js/leaderboard.js?v=20270101f"></script>
   <script src="./js/chat.js?v=20270101f"></script>
   <script src="./js/chatRooms.js?v=20270101k"></script>
+  <script src="./js/mediaHub.js?v=20270101l"></script>
   <script src="./js/itemTags.js?v=20270101i"></script>
   <script src="./js/examStatsAndTimer.js?v=20270101i"></script>
   <script src="./js/realArchive.js?v=20270101i"></script>
